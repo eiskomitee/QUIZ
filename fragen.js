@@ -7,11 +7,13 @@
    mc(kategorie, schwierigkeit, 'Frage', ['RICHTIG', 'falsch', 'falsch', 'falsch']);
    tf(kategorie, schwierigkeit, 'Aussage', true/false);
    es(kategorie, schwierigkeit, 'Schätzfrage', zahl, 'Einheit');
+   so(kategorie, schwierigkeit, 'Aufgabe', [['Erstes', Wert], ['Zweites', Wert], ['Drittes', Wert], ['Viertes', Wert]]);
 
    - Bei Multiple Choice steht die RICHTIGE Antwort IMMER an erster Stelle
      (das Spiel mischt die Reihenfolge selbst).
    - Schwierigkeit: 1 = leicht (100er-Feld), 2 = mittel (200), 3 = schwer (300)
-   - Kategorien: allg, film, musik, wiss, gesch, essen, spiele, tiere, reality, promis
+   - Kategorien: allg, film, musik, wiss, gesch, essen, spiele, tiere, reality, promis,
+     geo, sport, tech, nostalgie, sprache
    - Spezialkategorien (nur Tafel): hdr, hp
    - Kommazahlen bei Schätzfragen mit Punkt schreiben: 3.8
    ===================================================================== */
@@ -25,6 +27,11 @@ window.KATEGORIEN = {
   essen:  'Essen & Kochen',
   spiele: 'Spiele',
   tiere:  'Tiere',
+  geo: 'Geografie',
+  sport: 'Sport',
+  tech: 'Technik & Internet',
+  nostalgie: '2000er-Nostalgie',
+  sprache: 'Sprache & Sprichwörter',
   reality: 'Reality-TV',
   promis: 'Promis',
   hdr: 'Der Herr der Ringe',
@@ -39,6 +46,7 @@ window.FRAGEN = [];
   var F = window.FRAGEN;
   function mc(k, d, q, a) { F.push({ k: k, d: d, t: 'mc', q: q, a: a }); }
   function tf(k, d, q, ok) { F.push({ k: k, d: d, t: 'tf', q: q, ok: ok }); }
+  function so(k, d, q, items) { F.push({ k: k, d: d, t: 'sort', q: q, items: items }); }
   function es(k, d, q, v, u) { F.push({ k: k, d: d, t: 'est', q: q, v: v, u: u || '' }); }
 
   /* ---------------- ALLGEMEINWISSEN ---------------- */
@@ -676,4 +684,193 @@ window.FRAGEN = [];
   es('promis', 3, 'Wie viele Oscars gewann Daniel Day-Lewis als bester Hauptdarsteller?', 3, 'Oscars');
   es('hdr', 2, 'Wie viele der Ringe der Macht wurden den Elben gegeben?', 3, 'Ringe');
   es('hdr', 2, 'Wie viele der Ringe der Macht wurden den Menschen gegeben?', 9, 'Ringe');
+
+  /* =================== NEUE KATEGORIEN (Stufe 2) =================== */
+
+  /* ---------------- GEOGRAFIE ---------------- */
+  mc('geo', 1, 'Wie heißt die Hauptstadt von Frankreich?', ['Paris', 'Lyon', 'Marseille', 'Nizza']);
+  mc('geo', 1, 'Wie heißt die Hauptstadt von Spanien?', ['Madrid', 'Barcelona', 'Sevilla', 'Valencia']);
+  mc('geo', 1, 'Welcher ist der größte Ozean der Erde?', ['Pazifik', 'Atlantik', 'Indischer Ozean', 'Arktischer Ozean']);
+  mc('geo', 1, 'Auf welchem Kontinent liegt Ägypten?', ['Afrika', 'Asien', 'Europa', 'Australien']);
+  mc('geo', 1, 'Welches ist flächenmäßig das größte Land der Erde?', ['Russland', 'Kanada', 'China', 'USA']);
+  mc('geo', 1, 'Welches Meer liegt zwischen Europa und Afrika?', ['Mittelmeer', 'Nordsee', 'Rotes Meer', 'Schwarzes Meer']);
+  mc('geo', 2, 'Wie heißt die Hauptstadt von Norwegen?', ['Oslo', 'Bergen', 'Stockholm', 'Kopenhagen']);
+  mc('geo', 2, 'Wie heißt die Hauptstadt von Polen?', ['Warschau', 'Krakau', 'Danzig', 'Breslau']);
+  mc('geo', 2, 'Welcher Fluss fließt durch Paris?', ['Seine', 'Loire', 'Rhône', 'Garonne']);
+  mc('geo', 2, 'Welches ist die größte Insel der Welt?', ['Grönland', 'Borneo', 'Madagaskar', 'Neuguinea']);
+  mc('geo', 2, 'Welches ist das flächenmäßig größte Land Südamerikas?', ['Brasilien', 'Argentinien', 'Peru', 'Kolumbien']);
+  mc('geo', 2, 'Welche Wüste liegt in der Mongolei und im Norden Chinas?', ['Gobi', 'Sahara', 'Atacama', 'Kalahari']);
+  mc('geo', 2, 'Wie heißt die Hauptstadt von Ägypten?', ['Kairo', 'Alexandria', 'Luxor', 'Gizeh']);
+  mc('geo', 2, 'Welcher ist der höchste Berg Afrikas?', ['Kilimandscharo', 'Mount Kenya', 'Toubkal', 'Ruwenzori']);
+  mc('geo', 2, 'Welcher Fluss führt weltweit am meisten Wasser?', ['Amazonas', 'Nil', 'Jangtsekiang', 'Kongo']);
+  mc('geo', 3, 'Wie heißt die Hauptstadt von Neuseeland?', ['Wellington', 'Auckland', 'Christchurch', 'Queenstown']);
+  mc('geo', 3, 'Wie heißt die Hauptstadt von Kasachstan?', ['Astana', 'Almaty', 'Taschkent', 'Bischkek']);
+  mc('geo', 3, 'Welcher ist der tiefste See der Welt?', ['Baikalsee', 'Tanganjikasee', 'Kaspisches Meer', 'Oberer See']);
+  mc('geo', 3, 'Welcher Staat ist vollständig von Südafrika umschlossen?', ['Lesotho', 'Eswatini', 'Botswana', 'Namibia']);
+  mc('geo', 3, 'Wie heißt die Hauptstadt von Marokko?', ['Rabat', 'Casablanca', 'Marrakesch', 'Fès']);
+  mc('geo', 3, 'Welcher ist der längste Fluss Europas?', ['Wolga', 'Donau', 'Rhein', 'Dnepr']);
+  tf('geo', 1, 'Die Schweiz hat einen direkten Zugang zum Meer.', false);
+  tf('geo', 1, 'Tokio ist die Hauptstadt von Japan.', true);
+  tf('geo', 2, 'Der Nil fließt von Süden nach Norden.', true);
+  tf('geo', 2, 'Der Bodensee grenzt an drei Länder.', true);
+  tf('geo', 3, 'Island liegt auf zwei Kontinentalplatten.', true);
+  es('geo', 1, 'Wie viele Millionen Menschen leben ungefähr in Deutschland?', 84, 'Mio.');
+  es('geo', 2, 'Wie hoch ist der Mount Everest?', 8849, 'Meter');
+  es('geo', 2, 'Wie viele Nachbarländer hat Deutschland?', 9, 'Länder');
+  es('geo', 3, 'Wie viele Staaten gibt es in Afrika?', 54, 'Staaten');
+  es('geo', 3, 'Durch wie viele Länder fließt die Donau?', 10, 'Länder');
+  es('geo', 3, 'Wie lang ist der Rhein insgesamt?', 1233, 'km');
+  es('geo', 3, 'Wie tief ist der Marianengraben ungefähr?', 11000, 'Meter');
+
+  /* ---------------- SPORT ---------------- */
+  mc('sport', 1, 'Wie viele Spieler einer Basketballmannschaft stehen gleichzeitig auf dem Feld?', ['5', '6', '7', '4']);
+  mc('sport', 1, 'Welche Farbe hat das Trikot des Gesamtführenden der Tour de France?', ['Gelb', 'Grün', 'Rot', 'Weiß']);
+  mc('sport', 1, 'Wie viele Löcher hat ein normaler Golfplatz?', ['18', '12', '9', '21']);
+  mc('sport', 1, 'In welcher Sportart wurde Michael Schumacher Weltmeister?', ['Formel 1', 'Tennis', 'Skispringen', 'Boxen']);
+  mc('sport', 1, 'Welche Sportart wird in Wimbledon gespielt?', ['Tennis', 'Golf', 'Cricket', 'Badminton']);
+  mc('sport', 1, 'Wie heißt die höchste deutsche Fußballliga?', ['Bundesliga', 'Premier League', 'Oberliga', 'Champions League']);
+  mc('sport', 2, 'Welches Land gewann die Fußball-WM 2014?', ['Deutschland', 'Argentinien', 'Brasilien', 'Spanien']);
+  mc('sport', 2, 'Wo fanden die Olympischen Sommerspiele 2024 statt?', ['Paris', 'Los Angeles', 'Tokio', 'London']);
+  mc('sport', 2, 'Wie viele Grand-Slam-Turniere gibt es im Tennis pro Jahr?', ['4', '3', '5', '6']);
+  mc('sport', 2, 'Welcher Fußballer wurde „Der Kaiser“ genannt?', ['Franz Beckenbauer', 'Gerd Müller', 'Lothar Matthäus', 'Oliver Kahn']);
+  mc('sport', 2, 'Wie viele Punkte gibt ein Touchdown im American Football?', ['6', '3', '7', '2']);
+  mc('sport', 2, 'Welcher Boxer nannte sich selbst „The Greatest“?', ['Muhammad Ali', 'Mike Tyson', 'George Foreman', 'Joe Frazier']);
+  mc('sport', 2, 'Wer hält den Weltrekord über 100 Meter der Männer?', ['Usain Bolt', 'Carl Lewis', 'Tyson Gay', 'Yohan Blake']);
+  mc('sport', 2, 'In welcher Stadt steht der Signal Iduna Park?', ['Dortmund', 'Gelsenkirchen', 'München', 'Hamburg']);
+  mc('sport', 3, 'Welches Land gewann 1930 die erste Fußball-WM?', ['Uruguay', 'Brasilien', 'Italien', 'Argentinien']);
+  mc('sport', 3, 'Wie viele Spieler hat eine Rugby-Union-Mannschaft auf dem Feld?', ['15', '11', '13', '12']);
+  mc('sport', 3, 'Wer gewann 2013 das rein deutsche Champions-League-Finale in Wembley?', ['FC Bayern München', 'Borussia Dortmund', 'Bayer Leverkusen', 'Schalke 04']);
+  mc('sport', 3, 'Was ist beim Darts die höchste Punktzahl mit drei Pfeilen?', ['180', '150', '170', '200']);
+  tf('sport', 1, 'Die Olympischen Sommerspiele finden normalerweise alle vier Jahre statt.', true);
+  tf('sport', 2, 'Deutschland ist viermal Fußball-Weltmeister der Männer geworden.', true);
+  tf('sport', 2, 'Tischtennis ist eine olympische Sportart.', true);
+  tf('sport', 2, 'Beim Volleyball darf eine Mannschaft den Ball höchstens dreimal berühren, bevor er übers Netz muss (der Block zählt nicht mit).', true);
+  tf('sport', 3, 'Ein Tennissatz kann mit 6:5 enden.', false);
+  tf('sport', 3, 'Golf war schon vor 2016 einmal olympisch.', true);
+  es('sport', 2, 'In welchem Jahr wurde Deutschland zum ersten Mal Fußball-Weltmeister?', 1954, '');
+  es('sport', 2, 'Wie viele Minuten reine Spielzeit hat ein Eishockeyspiel?', 60, 'Minuten');
+  es('sport', 2, 'Wie viele nummerierte Felder hat eine Dartscheibe?', 20, 'Felder');
+  es('sport', 3, 'Wie hoch hängt ein Basketballkorb?', 305, 'cm');
+  es('sport', 3, 'Wie breit ist ein Fußballtor?', 7.32, 'Meter');
+  es('sport', 3, 'Wie viel wiegt eine Bowlingkugel höchstens?', 7.26, 'kg');
+
+  /* ---------------- TECHNIK & INTERNET ---------------- */
+  mc('tech', 1, 'Wofür steht „WWW“?', ['World Wide Web', 'World Web Window', 'Wide World Wireless', 'Web Wide World']);
+  mc('tech', 1, 'Welche Firma stellt das iPhone her?', ['Apple', 'Samsung', 'Google', 'Nokia']);
+  mc('tech', 1, 'Welches Zeichen steht in jeder E-Mail-Adresse?', ['@', '#', '&', '%']);
+  mc('tech', 1, 'Welches Handy-Betriebssystem stammt von Google?', ['Android', 'iOS', 'Windows Phone', 'Symbian']);
+  mc('tech', 1, 'Wer gründete Facebook?', ['Mark Zuckerberg', 'Jeff Bezos', 'Elon Musk', 'Bill Gates']);
+  mc('tech', 2, 'Wer gründete Microsoft zusammen mit Paul Allen?', ['Bill Gates', 'Steve Jobs', 'Larry Page', 'Steve Wozniak']);
+  mc('tech', 2, 'Wofür steht „USB“?', ['Universal Serial Bus', 'Universal System Board', 'Unified Serial Bridge', 'User Service Bus']);
+  mc('tech', 2, 'Was ist RAM in einem Computer?', ['Arbeitsspeicher', 'Festplatte', 'Prozessor', 'Grafikkarte']);
+  mc('tech', 2, 'Wie viele Bit hat ein Byte?', ['8', '4', '10', '16']);
+  mc('tech', 2, 'In welchem Land wurde Nokia gegründet?', ['Finnland', 'Schweden', 'Norwegen', 'Dänemark']);
+  mc('tech', 2, 'Mit welcher Sprache wird der Aufbau von Webseiten beschrieben?', ['HTML', 'Python', 'SQL', 'C++']);
+  mc('tech', 2, 'Wofür steht das „S“ in „HTTPS“?', ['Secure', 'Server', 'Speed', 'Standard']);
+  mc('tech', 2, 'Welche Firma brachte den Walkman heraus?', ['Sony', 'Philips', 'Panasonic', 'Grundig']);
+  mc('tech', 2, 'Mit welchem Zahlensystem rechnen Computer intern?', ['Dualsystem', 'Dezimalsystem', 'Römische Zahlen', 'Zwölfersystem']);
+  mc('tech', 3, 'Wer gilt als Erfinder des World Wide Web?', ['Tim Berners-Lee', 'Vint Cerf', 'Bill Gates', 'Alan Turing']);
+  mc('tech', 3, 'Wofür steht „PDF“?', ['Portable Document Format', 'Printable Data File', 'Public Document Folder', 'Personal Digital Format']);
+  mc('tech', 3, 'Was bedeutet die Abkürzung „CPU“?', ['Hauptprozessor', 'Bildschirm', 'Netzteil', 'Arbeitsspeicher']);
+  tf('tech', 1, '„LOL“ steht für „Laughing out loud“.', true);
+  tf('tech', 2, 'Amazon begann als Online-Buchhändler.', true);
+  tf('tech', 2, 'Das Internet und das World Wide Web sind genau dasselbe.', false);
+  tf('tech', 3, 'Bluetooth ist nach einem dänischen König benannt.', true);
+  tf('tech', 3, '1947 wurde eine echte Motte in einem Computer gefunden und als „Bug“ dokumentiert.', true);
+  es('tech', 2, 'In welchem Jahr erschien das erste iPhone?', 2007, '');
+  es('tech', 2, 'In welchem Jahr wurde Google gegründet?', 1998, '');
+  es('tech', 2, 'In welchem Jahr ging Facebook online?', 2004, '');
+  es('tech', 2, 'Wie viele Zeichen durfte ein Tweet ursprünglich haben?', 140, 'Zeichen');
+  es('tech', 3, 'Wie viele Zeichen passen in eine klassische SMS?', 160, 'Zeichen');
+  es('tech', 3, 'In welchem Jahr wurde YouTube gegründet?', 2005, '');
+
+  /* ---------------- 2000ER-NOSTALGIE ---------------- */
+  mc('nostalgie', 1, 'Welches Nokia-Handy galt als praktisch unkaputtbar?', ['Nokia 3310', 'Nokia N95', 'Nokia Lumia 920', 'Nokia 8800']);
+  mc('nostalgie', 1, 'Welchen Musikplayer brachte Apple 2001 heraus?', ['iPod', 'iPhone', 'iPad', 'iMac']);
+  mc('nostalgie', 1, 'Welcher grüne Klingelton-Frosch stürmte 2005 die Charts?', ['Crazy Frog', 'Kermit', 'Pepe', 'Frogger']);
+  mc('nostalgie', 1, 'Welche Nintendo-Konsole machte ab 2006 Bewegungssteuerung beliebt?', ['Wii', 'GameCube', 'Switch', 'Nintendo 64']);
+  mc('nostalgie', 1, 'Wer moderierte „TV total“?', ['Stefan Raab', 'Oliver Pocher', 'Harald Schmidt', 'Anke Engelke']);
+  mc('nostalgie', 2, 'Mit welchem Messenger konnte man Freunden einen „Nudge“ (Anstupser) schicken?', ['MSN Messenger', 'WhatsApp', 'Skype', 'Telegram']);
+  mc('nostalgie', 2, 'Welches kleine Krokodil sang sich 2004/05 an die Spitze der Charts?', ['Schnappi', 'Kroko', 'Dino', 'Lacoste']);
+  mc('nostalgie', 2, 'Welche Boyband sang 2000 „Bye Bye Bye“?', ['*NSYNC', 'Backstreet Boys', 'Westlife', 'Take That']);
+  mc('nostalgie', 2, 'Wie hieß das deutsche soziale Netzwerk für Schüler in den 2000ern?', ['SchülerVZ', 'Myspace', 'Lokalisten', 'Xing']);
+  mc('nostalgie', 2, 'Welche Serie über vier Freundinnen in New York lief von 1998 bis 2004?', ['Sex and the City', 'Gossip Girl', 'Girls', 'Desperate Housewives']);
+  mc('nostalgie', 2, 'Welcher Sommerhit von 2002 stammt von Las Ketchup?', ['The Ketchup Song (Aserejé)', 'Macarena', 'Dragostea din tei', 'La Bamba']);
+  mc('nostalgie', 2, 'Wie heißt der „Numa Numa“-Song von O-Zone aus dem Jahr 2004 eigentlich?', ['Dragostea din tei', 'Aserejé', 'Despacito', 'Mambo No. 5']);
+  mc('nostalgie', 2, 'Welches Online-Rollenspiel erschien 2004 und wurde riesig erfolgreich?', ['World of Warcraft', 'Fortnite', 'League of Legends', 'Minecraft']);
+  mc('nostalgie', 2, 'Welches soziale Netzwerk mit Musikprofilen war vor Facebook populär?', ['Myspace', 'TikTok', 'Instagram', 'Snapchat']);
+  mc('nostalgie', 3, 'Welches flache Klapphandy von Motorola war Mitte der 2000er Kult?', ['Razr', 'StarTAC', 'Milestone', 'Moto G']);
+  mc('nostalgie', 3, 'Wer war bei der Heim-WM 2006 Kapitän der deutschen Mannschaft?', ['Michael Ballack', 'Oliver Kahn', 'Philipp Lahm', 'Miroslav Klose']);
+  mc('nostalgie', 3, 'Wie hieß das Löwen-Maskottchen der WM 2006?', ['Goleo VI', 'Footix', 'Zakumi', 'Fuleco']);
+  mc('nostalgie', 3, 'Welcher Klingeltonanbieter warb mit Crazy Frog und Schnappi im Musikfernsehen?', ['Jamba', 'Zattoo', 'Musicload', 'Napster']);
+  tf('nostalgie', 1, 'Die Fußball-WM 2006 fand in Deutschland statt.', true);
+  tf('nostalgie', 2, 'Myspace wurde vor Facebook gegründet.', true);
+  tf('nostalgie', 2, 'Auf dem Nokia 3310 konnte man Snake spielen.', true);
+  tf('nostalgie', 2, 'Der klassische iPod wurde mit einem Klickrad bedient.', true);
+  tf('nostalgie', 3, 'Die Wii kam in Europa vor der PlayStation 3 auf den Markt.', true);
+  es('nostalgie', 2, 'In welchem Jahr kam der erste „Fluch der Karibik“-Film ins Kino?', 2003, '');
+  es('nostalgie', 3, 'In welchem Jahr erschien Windows XP?', 2001, '');
+  es('nostalgie', 3, 'Mit wie vielen Songs „in der Hosentasche“ warb Apple für den ersten iPod?', 1000, 'Songs');
+  es('nostalgie', 3, 'Wie viel kostete eine SMS in Deutschland Anfang der 2000er meist?', 19, 'Cent');
+
+  /* ---------------- SPRACHE & SPRICHWÖRTER ---------------- */
+  mc('sprache', 1, 'Vervollständige: „Morgenstund hat …“', ['Gold im Mund', 'Brot im Mund', 'Kraft im Arm', 'Glück im Haus']);
+  mc('sprache', 1, 'Vervollständige: „Wer zuletzt lacht, …“', ['lacht am besten', 'lacht allein', 'hat verloren', 'lacht zu spät']);
+  mc('sprache', 1, 'Vervollständige: „Der Apfel fällt nicht weit vom …“', ['Stamm', 'Baum', 'Ast', 'Korb']);
+  mc('sprache', 1, 'Vervollständige: „Ohne Fleiß kein …“', ['Preis', 'Schweiß', 'Reis', 'Fleisch']);
+  mc('sprache', 1, 'Vervollständige: „Lügen haben kurze …“', ['Beine', 'Arme', 'Haare', 'Wege']);
+  mc('sprache', 1, 'Vervollständige: „Wer anderen eine Grube gräbt, …“', ['fällt selbst hinein', 'hat Muskeln', 'findet Gold', 'braucht eine Schaufel']);
+  mc('sprache', 2, 'Was bedeutet „jemandem einen Bären aufbinden“?', ['Jemanden anlügen', 'Jemandem helfen', 'Jemanden ärgern', 'Jemanden beschenken']);
+  mc('sprache', 2, 'Was bedeutet „Tomaten auf den Augen haben“?', ['Etwas Offensichtliches nicht sehen', 'Müde sein', 'Verliebt sein', 'Weinen']);
+  mc('sprache', 2, 'Was bedeutet „ins Gras beißen“?', ['Sterben', 'Hunger haben', 'Aufgeben', 'Picknicken']);
+  mc('sprache', 2, 'Was bedeutet „die Katze im Sack kaufen“?', ['Etwas ungeprüft kaufen', 'Zu viel bezahlen', 'Ein Geheimnis verraten', 'Ein Haustier kaufen']);
+  mc('sprache', 2, 'Was bedeutet „Schwein haben“?', ['Glück haben', 'Unordentlich sein', 'Viel essen', 'Pech haben']);
+  mc('sprache', 2, 'Wie nennt man ein Wort mit gegenteiliger Bedeutung?', ['Antonym', 'Synonym', 'Homonym', 'Pseudonym']);
+  mc('sprache', 2, 'Welches dieser Wörter ist ein Palindrom?', ['Rentner', 'Fenster', 'Sonne', 'Treppe']);
+  mc('sprache', 2, 'Zu welcher Wortart gehört „schnell“?', ['Adjektiv', 'Verb', 'Substantiv', 'Präposition']);
+  mc('sprache', 2, 'Was ist ein Anglizismus?', ['Ein aus dem Englischen übernommenes Wort', 'Ein englischer Dialekt', 'Ein Rechtschreibfehler', 'Ein Wort mit vielen Konsonanten']);
+  mc('sprache', 3, 'Was bedeutet „Fersengeld geben“?', ['Fliehen', 'Bezahlen', 'Trinkgeld geben', 'Stolpern']);
+  mc('sprache', 3, 'Was bedeutet „jemandem nicht das Wasser reichen können“?', ['Ihm unterlegen sein', 'Ihm nicht helfen wollen', 'Keinen Durst haben', 'Zu weit weg sein']);
+  mc('sprache', 3, 'Wie nennt man ein Kurzwort aus Anfangsbuchstaben, das wie ein Wort gesprochen wird (z. B. „NATO“)?', ['Akronym', 'Antonym', 'Anagramm', 'Apostroph']);
+  mc('sprache', 3, 'Was bedeutet „etwas auf dem Kerbholz haben“?', ['Etwas verbrochen haben', 'Viel Holz besitzen', 'Gut schnitzen können', 'Etwas vergessen haben']);
+  tf('sprache', 1, '„Handy“ ist im Englischen das übliche Wort für Mobiltelefon.', false);
+  tf('sprache', 2, 'Seit der Rechtschreibreform schreibt man „Schifffahrt“ mit drei f.', true);
+  tf('sprache', 2, '„Sich mit fremden Federn schmücken“ bedeutet, sich fremde Leistungen zuzuschreiben.', true);
+  tf('sprache', 3, '„Kindergarten“ ist auch im Englischen gebräuchlich.', true);
+  es('sprache', 1, 'Wie viele Buchstaben hat das Alphabet ohne Umlaute und ß?', 26, 'Buchstaben');
+  es('sprache', 2, 'Wie viele Amtssprachen hat die Schweiz?', 4, 'Sprachen');
+  es('sprache', 3, 'Wie viele Buchstaben hat „Donaudampfschifffahrtsgesellschaft“?', 34, 'Buchstaben');
+  es('sprache', 3, 'Wie viele Sprachen werden weltweit ungefähr gesprochen?', 7000, 'Sprachen');
+
+  /* =================== SORTIERFRAGEN (Runde 3) ===================
+     so(kategorie, schwierigkeit, 'Aufgabe', [['Erstes', Wert], ['Zweites', Wert], ...])
+     Die Liste steht IN DER RICHTIGEN REIHENFOLGE, der Wert wird bei der Auflösung angezeigt. */
+  so('film', 2, 'Sortiere nach Kinostart: der älteste zuerst', [['Der Pate', 1972], ['Star Wars', 1977], ['Titanic', 1997], ['Avatar', 2009]]);
+  so('film', 2, 'Sortiere nach Kinostart: der älteste zuerst', [['Jurassic Park', 1993], ['Matrix', 1999], ['Inception', 2010], ['Barbie', 2023]]);
+  so('musik', 2, 'Sortiere die Bands nach Gründungsjahr: die älteste zuerst', [['The Beatles', 1960], ['Queen', 1970], ['Nirvana', 1987], ['Tokio Hotel', 2001]]);
+  so('gesch', 1, 'Sortiere die Ereignisse: das früheste zuerst', [['Kolumbus erreicht Amerika', 1492], ['Französische Revolution', 1789], ['Mondlandung', 1969], ['Mauerfall', 1989]]);
+  so('gesch', 3, 'Sortiere die Ereignisse: das früheste zuerst', [['Gründung Roms (Sage)', '753 v. Chr.'], ['Kaiserkrönung Karls des Großen', 800], ['Gutenbergs Buchdruck', 'um 1450'], ['Luthers Thesen', 1517]]);
+  so('gesch', 2, 'Sortiere die Bundeskanzler nach Amtsantritt: der erste zuerst', [['Konrad Adenauer', 1949], ['Willy Brandt', 1969], ['Helmut Kohl', 1982], ['Angela Merkel', 2005]]);
+  so('wiss', 1, 'Sortiere nach Abstand zur Sonne: der nächste zuerst', [['Merkur', '1.'], ['Venus', '2.'], ['Erde', '3.'], ['Mars', '4.']]);
+  so('wiss', 2, 'Sortiere nach Größe: der kleinste Planet zuerst', [['Merkur', '4.879 km'], ['Mars', '6.779 km'], ['Erde', '12.742 km'], ['Jupiter', '139.820 km']]);
+  so('tiere', 1, 'Sortiere nach Gewicht: das leichteste zuerst', [['Kolibri', 'ca. 4 g'], ['Hauskatze', 'ca. 4 kg'], ['Löwe', 'ca. 190 kg'], ['Elefant', 'ca. 6 t']]);
+  so('tiere', 2, 'Sortiere nach Höchstgeschwindigkeit: das langsamste zuerst', [['Weinbergschnecke', '0,005 km/h'], ['Mensch', 'ca. 44 km/h'], ['Rennpferd', 'ca. 70 km/h'], ['Gepard', 'ca. 100 km/h']]);
+  so('geo', 2, 'Sortiere nach Fläche: das kleinste Land zuerst', [['Deutschland', '357.000 km²'], ['Frankreich', '552.000 km²'], ['Indien', '3,3 Mio. km²'], ['Russland', '17,1 Mio. km²']]);
+  so('geo', 1, 'Sortiere die Berge nach Höhe: der niedrigste zuerst', [['Zugspitze', '2.962 m'], ['Mont Blanc', '4.806 m'], ['Kilimandscharo', '5.895 m'], ['Mount Everest', '8.849 m']]);
+  so('geo', 2, 'Sortiere nach Einwohnern: die kleinste Stadt zuerst', [['Bonn', 'ca. 0,3 Mio.'], ['Frankfurt am Main', 'ca. 0,8 Mio.'], ['München', 'ca. 1,5 Mio.'], ['Berlin', 'ca. 3,8 Mio.']]);
+  so('geo', 2, 'Sortiere die Flüsse nach Länge: der kürzeste zuerst', [['Main', '527 km'], ['Elbe', '1.094 km'], ['Rhein', '1.233 km'], ['Donau', '2.857 km']]);
+  so('allg', 3, 'Sortiere die Mengen: die kleinste zuerst', [['Ein Dutzend', 12], ['Ein Schock', 60], ['Ein Gros', 144], ['Ein Tausend', 1000]]);
+  so('spiele', 2, 'Sortiere die Konsolen nach Erscheinen: die älteste zuerst', [['Game Boy', 1989], ['PlayStation', 1994], ['Wii', 2006], ['Nintendo Switch', 2017]]);
+  so('spiele', 2, 'Sortiere die Schachfiguren nach Wert: die schwächste zuerst', [['Bauer', '1 Punkt'], ['Springer', '3 Punkte'], ['Turm', '5 Punkte'], ['Dame', '9 Punkte']]);
+  so('essen', 2, 'Sortiere nach Schärfe: das mildeste zuerst', [['Gemüsepaprika', 'mild'], ['Jalapeño', 'scharf'], ['Habanero', 'sehr scharf'], ['Carolina Reaper', 'extrem scharf']]);
+  so('essen', 2, 'Sortiere nach Kalorien pro 100 g: das kalorienärmste zuerst', [['Gurke', 'ca. 15 kcal'], ['Banane', 'ca. 90 kcal'], ['Brot', 'ca. 250 kcal'], ['Butter', 'ca. 740 kcal']]);
+  so('tech', 2, 'Sortiere nach Gründung: das älteste zuerst', [['Google', 1998], ['Facebook', 2004], ['YouTube', 2005], ['Instagram', 2010]]);
+  so('tech', 1, 'Sortiere die Speichergrößen: die kleinste zuerst', [['Kilobyte', 'KB'], ['Megabyte', 'MB'], ['Gigabyte', 'GB'], ['Terabyte', 'TB']]);
+  so('nostalgie', 2, 'Sortiere nach Erscheinen: das älteste zuerst', [['Nokia 3310', 2000], ['iPod', 2001], ['Wii', 2006], ['iPhone', 2007]]);
+  so('sport', 2, 'Sortiere die Fußball-WM-Gastgeber nach Jahr: der früheste zuerst', [['Deutschland', 2006], ['Südafrika', 2010], ['Brasilien', 2014], ['Russland', 2018]]);
+  so('sport', 3, 'Sortiere die Sommerspiele-Orte nach Jahr: der früheste zuerst', [['Peking', 2008], ['London', 2012], ['Rio de Janeiro', 2016], ['Tokio', '2021']]);
+  so('promis', 2, 'Sortiere nach Geburtsjahr: der älteste Star zuerst', [['Elvis Presley', 1935], ['Madonna', 1958], ['Beyoncé', 1981], ['Billie Eilish', 2001]]);
+  so('reality', 2, 'Sortiere nach dem Start der ersten deutschen Staffel: die älteste Show zuerst', [['Big Brother', 2000], ['DSDS', 2002], ['Dschungelcamp', 2004], ['Germany’s Next Topmodel', 2006]]);
+  so('hp', 2, 'Sortiere die Bände in der richtigen Reihenfolge', [['Der Stein der Weisen', 'Band 1'], ['Die Kammer des Schreckens', 'Band 2'], ['Der Gefangene von Askaban', 'Band 3'], ['Der Feuerkelch', 'Band 4']]);
+  so('hdr', 2, 'Sortiere die Filme nach Kinostart: der älteste zuerst', [['Die Gefährten', 2001], ['Die zwei Türme', 2002], ['Die Rückkehr des Königs', 2003], ['Der Hobbit: Eine unerwartete Reise', 2012]]);
 })();
