@@ -12,7 +12,8 @@
    - Bei Multiple Choice steht die RICHTIGE Antwort IMMER an erster Stelle
      (das Spiel mischt die Reihenfolge selbst).
    - Schwierigkeit: 1 = leicht (100er-Feld), 2 = mittel (200), 3 = schwer (300)
-   - Kategorien: allg, film, musik, wiss, gesch, essen, spiele, tiere, reality, promis,
+   - Kategorien: allg, film, musik, wiss, gesch, essen, spiele (Brett & Karten), gaming (Video-
+     spiele), tiere, reality, promis,
      geo, sport, tech, nostalgie, sprache
    - Spezialkategorien (nur Tafel): hdr, hp
    - Kommazahlen bei Schätzfragen mit Punkt schreiben: 3.8
@@ -25,7 +26,8 @@ window.KATEGORIEN = {
   wiss:   'Wissenschaft',
   gesch:  'Geschichte',
   essen:  'Essen & Kochen',
-  spiele: 'Spiele',
+  spiele: 'Brett- & Kartenspiele',
+  gaming: 'Gaming',
   tiere:  'Tiere',
   geo: 'Geografie',
   sport: 'Sport',
@@ -70,7 +72,6 @@ window.FRAGEN = [];
   tf('allg', 1, 'Die Chinesische Mauer ist mit bloßem Auge vom Mond aus zu sehen.', false);
   tf('allg', 1, 'Der Mount Everest ist der höchste Berg der Erde über dem Meeresspiegel.', true);
   tf('allg', 2, 'Island ist Mitglied der Europäischen Union.', false);
-  tf('allg', 2, 'In Deutschland leben mehr als 80 Millionen Menschen.', true);
   tf('allg', 3, 'Napoleon war für seine Zeit ungewöhnlich klein.', false);
   es('allg', 1, 'Was kostete das Deutschlandticket bei seinem Start im Mai 2023 pro Monat?', 49, '€');
   es('allg', 2, 'Wie hoch ist der Eiffelturm inklusive Antennen?', 330, 'Meter');
@@ -223,31 +224,31 @@ window.FRAGEN = [];
   es('essen', 3, 'Wie viele Liter Milch braucht man ungefähr für 1 kg Hartkäse?', 10, 'Liter');
 
   /* ---------------- SPIELE ---------------- */
-  mc('spiele', 1, 'Wie heißt der berühmte Klempner aus den Nintendo-Spielen?', ['Mario', 'Luigi', 'Wario', 'Toad']);
+  mc('gaming', 1, 'Wie heißt der berühmte Klempner aus den Nintendo-Spielen?', ['Mario', 'Luigi', 'Wario', 'Toad']);
   mc('spiele', 1, 'Wie viele Felder hat ein Schachbrett?', ['64', '81', '100', '49']);
-  mc('spiele', 1, 'Welche Farbe hat Pac-Man?', ['Gelb', 'Rot', 'Grün', 'Blau']);
+  mc('gaming', 1, 'Welche Farbe hat Pac-Man?', ['Gelb', 'Rot', 'Grün', 'Blau']);
   mc('spiele', 1, 'Bei welchem Brettspiel kauft man Straßen und baut Häuser?', ['Monopoly', 'Risiko', 'Catan', 'Cluedo']);
-  mc('spiele', 1, 'Wie heißt der blaue Igel von Sega?', ['Sonic', 'Knuckles', 'Tails', 'Shadow']);
+  mc('gaming', 1, 'Wie heißt der blaue Igel von Sega?', ['Sonic', 'Knuckles', 'Tails', 'Shadow']);
   mc('spiele', 2, 'Welche Schachfigur zieht nur diagonal?', ['Läufer', 'Turm', 'Springer', 'Dame']);
   mc('spiele', 2, 'Wie viele Augen hat ein normaler Würfel insgesamt?', ['21', '18', '24', '36']);
-  mc('spiele', 2, 'Welches Spiel stammt vom schwedischen Studio Mojang?', ['Minecraft', 'Fortnite', 'Roblox', 'Terraria']);
-  mc('spiele', 2, 'Welches Pokémon hat die Nummer 25 im Pokédex?', ['Pikachu', 'Glumanda', 'Bisasam', 'Schiggy']);
-  mc('spiele', 2, 'In welchem Land wurde „Tetris“ entwickelt?', ['Sowjetunion', 'Japan', 'USA', 'Finnland']);
+  mc('gaming', 2, 'Welches Spiel stammt vom schwedischen Studio Mojang?', ['Minecraft', 'Fortnite', 'Roblox', 'Terraria']);
+  mc('gaming', 2, 'Welches Pokémon hat die Nummer 25 im Pokédex?', ['Pikachu', 'Glumanda', 'Bisasam', 'Schiggy']);
+  mc('gaming', 2, 'In welchem Land wurde „Tetris“ entwickelt?', ['Sowjetunion', 'Japan', 'USA', 'Finnland']);
   mc('spiele', 2, 'Wie viele Karten hat ein Skatblatt?', ['32', '52', '36', '40']);
-  mc('spiele', 2, 'Wie heißt die Stadt in „GTA V“?', ['Los Santos', 'Liberty City', 'Vice City', 'San Fierro']);
-  mc('spiele', 3, 'In welchem Jahr erschien der erste Game Boy?', ['1989', '1985', '1992', '1996']);
-  mc('spiele', 3, 'Welches Studio entwickelte „The Witcher 3“?', ['CD Projekt Red', 'Bethesda', 'BioWare', 'Ubisoft']);
+  mc('gaming', 2, 'Wie heißt die Stadt in „GTA V“?', ['Los Santos', 'Liberty City', 'Vice City', 'San Fierro']);
+  mc('gaming', 3, 'In welchem Jahr erschien der erste Game Boy?', ['1989', '1985', '1992', '1996']);
+  mc('gaming', 3, 'Welches Studio entwickelte „The Witcher 3“?', ['CD Projekt Red', 'Bethesda', 'BioWare', 'Ubisoft']);
   mc('spiele', 3, 'Wie viele Spielsteine hat jeder Spieler beim Backgammon?', ['15', '12', '16', '10']);
-  mc('spiele', 3, 'Welche Konsole brachte Sony 1994 in Japan heraus?', ['PlayStation', 'Dreamcast', 'Saturn', 'GameCube']);
+  mc('gaming', 3, 'Welche Konsole brachte Sony 1994 in Japan heraus?', ['PlayStation', 'Dreamcast', 'Saturn', 'GameCube']);
   tf('spiele', 1, 'Bei UNO gibt es eine „+4“-Karte.', true);
   tf('spiele', 1, 'Die Schlossallee ist bei Monopoly die teuerste Straße.', true);
-  tf('spiele', 2, 'Pac-Man wurde in Japan entwickelt.', true);
-  tf('spiele', 2, 'Die Nintendo Switch kam 2017 auf den Markt.', true);
+  tf('gaming', 2, 'Pac-Man wurde in Japan entwickelt.', true);
+  tf('gaming', 2, 'Die Nintendo Switch kam 2017 auf den Markt.', true);
   tf('spiele', 2, 'Ein klassisches Sudoku hat 81 Kästchen.', true);
   tf('spiele', 3, 'Beim Schach steht die Dame zu Beginn auf einem Feld ihrer eigenen Farbe.', true);
   es('spiele', 2, 'Wie viele Felder hat ein Monopoly-Spielbrett?', 40, 'Felder');
-  es('spiele', 2, 'Wie viele Pokémon gab es in der ersten Generation?', 151, 'Pokémon');
-  es('spiele', 3, 'In welchem Jahr erschien „Super Mario Bros.“ für das NES?', 1985, '');
+  es('gaming', 2, 'Wie viele Pokémon gab es in der ersten Generation?', 151, 'Pokémon');
+  es('gaming', 3, 'In welchem Jahr erschien „Super Mario Bros.“ für das NES?', 1985, '');
   es('spiele', 3, 'Wie viele Schnittpunkte hat ein großes Go-Brett (19 × 19)?', 361, 'Punkte');
 
   /* ---------------- TIERE ---------------- */
@@ -258,7 +259,7 @@ window.FRAGEN = [];
   mc('tiere', 1, 'Wie nennt man ein junges Pferd?', ['Fohlen', 'Kalb', 'Lamm', 'Ferkel']);
   mc('tiere', 1, 'Welches ist das schnellste Landtier?', ['Gepard', 'Löwe', 'Antilope', 'Windhund']);
   mc('tiere', 2, 'Wie viele Herzen hat ein Oktopus?', ['3', '1', '2', '8']);
-  mc('tiere', 2, 'Welches dieser Säugetiere kann wirklich fliegen?', ['Fledermaus', 'Flughörnchen', 'Gleitbeutler', 'Flugfisch']);
+  mc('tiere', 2, 'Welches dieser Säugetiere kann wirklich fliegen?', ['Fledermaus', 'Flughörnchen', 'Gleitbeutler', 'Riesengleiter']);
   mc('tiere', 2, 'Wie lange ist eine Elefantenkuh ungefähr trächtig?', ['22 Monate', '9 Monate', '12 Monate', '36 Monate']);
   mc('tiere', 2, 'Welche Farbe hat die Haut eines Eisbären?', ['Schwarz', 'Weiß', 'Rosa', 'Grau']);
   mc('tiere', 2, 'Welcher Vogel kann rückwärts fliegen?', ['Kolibri', 'Specht', 'Schwalbe', 'Eule']);
@@ -347,13 +348,13 @@ window.FRAGEN = [];
   es('essen', 3, 'Bei wie viel Grad Celsius karamellisiert reiner Zucker ungefähr?', 160, '°C');
 
   /* SPIELE */
-  mc('spiele', 1, 'Wie heißt die Prinzessin, die Mario häufig retten muss?', ['Peach', 'Daisy', 'Zelda', 'Rosalina']);
-  mc('spiele', 2, 'Wie heißt der Protagonist der „God of War“-Reihe?', ['Kratos', 'Atreus', 'Joel', 'Geralt']);
-  mc('spiele', 3, 'Welches Studio entwickelte das Rollenspiel „Skyrim“?', ['Bethesda Game Studios', 'CD Projekt Red', 'BioWare', 'Obsidian Entertainment']);
-  mc('spiele', 3, 'Wie heißt die Welt, in der „The Legend of Zelda“ überwiegend spielt?', ['Hyrule', 'Mushroom Kingdom', 'Tamriel', 'Azeroth']);
-  tf('spiele', 2, '„The Last of Us Part II“ erschien vor dem ersten Teil.', false);
-  tf('spiele', 3, 'Das erste „The Sims“-Spiel erschien im Jahr 2000.', true);
-  es('spiele', 3, 'In welchem Jahr erschien die erste PlayStation in Europa?', 1995, '');
+  mc('gaming', 1, 'Wie heißt die Prinzessin, die Mario häufig retten muss?', ['Peach', 'Daisy', 'Zelda', 'Rosalina']);
+  mc('gaming', 2, 'Wie heißt der Protagonist der „God of War“-Reihe?', ['Kratos', 'Atreus', 'Joel', 'Geralt']);
+  mc('gaming', 3, 'Welches Studio entwickelte das Rollenspiel „Skyrim“?', ['Bethesda Game Studios', 'CD Projekt Red', 'BioWare', 'Obsidian Entertainment']);
+  mc('gaming', 3, 'Wie heißt die Welt, in der „The Legend of Zelda“ überwiegend spielt?', ['Hyrule', 'Mushroom Kingdom', 'Tamriel', 'Azeroth']);
+  tf('gaming', 2, '„The Last of Us Part II“ erschien vor dem ersten Teil.', false);
+  tf('gaming', 3, 'Das erste „The Sims“-Spiel erschien im Jahr 2000.', true);
+  es('gaming', 3, 'In welchem Jahr erschien die erste PlayStation in Europa?', 1995, '');
 
   /* TIERE */
   mc('tiere', 1, 'Welches Tier ist das größte heute lebende Landraubtier?', ['Eisbär', 'Löwe', 'Tiger', 'Wolf']);
@@ -361,7 +362,7 @@ window.FRAGEN = [];
   mc('tiere', 2, 'Welches Säugetier legt Eier?', ['Schnabeltier', 'Koala', 'Dachs', 'Otter']);
   mc('tiere', 3, 'Wie heißt die Gruppe von Tieren, zu der Salamander gehören?', ['Schwanzlurche', 'Froschlurche', 'Schuppenkriechtiere', 'Schildkröten']);
   mc('tiere', 3, 'Welcher Vogel besitzt die größte Flügelspannweite unter heute lebenden Vögeln?', ['Wanderalbatros', 'Seeadler', 'Andenkondor', 'Schwan']);
-  tf('tiere', 1, 'Katzen können ihre Krallen teilweise einziehen.', true);
+  tf('tiere', 1, 'Katzen können ihre Krallen einziehen.', true);
   tf('tiere', 2, 'Koalas sind Bären.', false);
   tf('tiere', 3, 'Bei Seepferdchen übernehmen die Männchen das Austragen der Jungtiere.', true);
   es('tiere', 3, 'Wie viele Kammern hat das Herz eines Krokodils?', 4, 'Kammern');
@@ -412,7 +413,6 @@ window.FRAGEN = [];
   tf('hdr', 2, 'Die Gefährten bestehen zu Beginn aus neun Mitgliedern.', true);
   tf('hdr', 3, 'Im Buch wird Saruman nach dem Ende des Ringkriegs im Auenland getötet.', true);
   tf('hdr', 3, 'Der Eine Ring wurde von Sauron im Schicksalsberg geschmiedet.', true);
-  es('hdr', 2, 'Wie viele Mitglieder hat die Gemeinschaft des Ringes?', 9, 'Mitglieder');
   es('hdr', 3, 'Wie viele Ringe der Macht erhalten die Zwergenfürsten?', 7, 'Ringe');
   es('hdr', 3, 'Wie viele Jahre liegt zwischen Bilbos Geburtstagsparty und Frodos Aufbruch aus dem Auenland?', 17, 'Jahre');
 
@@ -593,23 +593,23 @@ window.FRAGEN = [];
   es('essen', 2, 'Wie viel Prozent Alkohol hat ein typisches deutsches Pils ungefähr?', 5, '%');
   es('essen', 3, 'Wie viel Gramm Zucker steckt ungefähr in einem Liter klassischer Cola?', 106, 'Gramm');
 
-  mc('spiele', 1, 'Wie heißt Marios Bruder?', ['Luigi', 'Wario', 'Toad', 'Yoshi']);
+  mc('gaming', 1, 'Wie heißt Marios Bruder?', ['Luigi', 'Wario', 'Toad', 'Yoshi']);
   mc('spiele', 1, 'Bei welchem Spiel muss man vier Steine in eine Reihe bringen?', ['Vier gewinnt', 'Mühle', 'Dame', 'Halma']);
-  mc('spiele', 1, 'Wie heißt der grüne Dinosaurier aus den Mario-Spielen?', ['Yoshi', 'Bowser', 'Rex', 'Birdo']);
-  mc('spiele', 1, 'Welche Firma stellt die Xbox her?', ['Microsoft', 'Sony', 'Nintendo', 'Sega']);
-  mc('spiele', 1, 'Wie heißt die Heldin der „Tomb Raider“-Reihe?', ['Lara Croft', 'Samus Aran', 'Jill Valentine', 'Ellie']);
+  mc('gaming', 1, 'Wie heißt der grüne Dinosaurier aus den Mario-Spielen?', ['Yoshi', 'Bowser', 'Rex', 'Birdo']);
+  mc('gaming', 1, 'Welche Firma stellt die Xbox her?', ['Microsoft', 'Sony', 'Nintendo', 'Sega']);
+  mc('gaming', 1, 'Wie heißt die Heldin der „Tomb Raider“-Reihe?', ['Lara Croft', 'Samus Aran', 'Jill Valentine', 'Ellie']);
   mc('spiele', 2, 'Wie viele Steine hat jeder Spieler bei Mühle?', ['9', '7', '12', '10']);
   mc('spiele', 2, 'Wie heißt der Spielzug, bei dem König und Turm gleichzeitig ziehen?', ['Rochade', 'En passant', 'Gambit', 'Patt']);
-  mc('spiele', 2, 'In welchem Jahr erschien „Pokémon Go“?', ['2016', '2014', '2018', '2012']);
-  mc('spiele', 2, 'Wie heißt der Erzfeind in „The Legend of Zelda“?', ['Ganon', 'Bowser', 'Dr. Wily', 'Ridley']);
+  mc('gaming', 2, 'In welchem Jahr erschien „Pokémon Go“?', ['2016', '2014', '2018', '2012']);
+  mc('gaming', 2, 'Wie heißt der Erzfeind in „The Legend of Zelda“?', ['Ganon', 'Bowser', 'Dr. Wily', 'Ridley']);
   mc('spiele', 3, 'Wer erfand „Die Siedler von Catan“?', ['Klaus Teuber', 'Reiner Knizia', 'Uwe Rosenberg', 'Alex Randolph']);
   tf('spiele', 1, 'Bei „Mensch ärgere dich nicht“ braucht man meist eine Sechs, um eine Figur ins Spiel zu bringen.', true);
   tf('spiele', 2, 'Monopoly wurde in Deutschland erfunden.', false);
-  tf('spiele', 3, 'Mario war in seinem ersten Auftritt in „Donkey Kong“ Zimmermann statt Klempner.', true);
+  tf('gaming', 3, 'Mario war in seinem ersten Auftritt in „Donkey Kong“ Zimmermann statt Klempner.', true);
   es('spiele', 1, 'Wie viele Karten hat ein Pokerblatt ohne Joker?', 52, 'Karten');
   es('spiele', 3, 'Wie viele Steine hat ein klassisches Domino-Spiel (Doppel-Sechs)?', 28, 'Steine');
   es('spiele', 3, 'Wie viele Punkte, auf die man Steine setzen kann, hat ein Mühlebrett?', 24, 'Punkte');
-  es('spiele', 3, 'In welchem Jahr erschien die Vollversion von „Minecraft“?', 2011, '');
+  es('gaming', 3, 'In welchem Jahr erschien die Vollversion von „Minecraft“?', 2011, '');
 
   mc('tiere', 1, 'Welches Tier wird „König der Tiere“ genannt?', ['Löwe', 'Tiger', 'Elefant', 'Adler']);
   mc('tiere', 1, 'Wie nennt man ein junges Schaf?', ['Lamm', 'Zicklein', 'Kalb', 'Welpe']);
@@ -860,7 +860,7 @@ window.FRAGEN = [];
   so('geo', 2, 'Sortiere nach Einwohnern: die kleinste Stadt zuerst', [['Bonn', 'ca. 0,3 Mio.'], ['Frankfurt am Main', 'ca. 0,8 Mio.'], ['München', 'ca. 1,5 Mio.'], ['Berlin', 'ca. 3,8 Mio.']]);
   so('geo', 2, 'Sortiere die Flüsse nach Länge: der kürzeste zuerst', [['Main', '527 km'], ['Elbe', '1.094 km'], ['Rhein', '1.233 km'], ['Donau', '2.857 km']]);
   so('allg', 3, 'Sortiere die Mengen: die kleinste zuerst', [['Ein Dutzend', 12], ['Ein Schock', 60], ['Ein Gros', 144], ['Ein Tausend', 1000]]);
-  so('spiele', 2, 'Sortiere die Konsolen nach Erscheinen: die älteste zuerst', [['Game Boy', 1989], ['PlayStation', 1994], ['Wii', 2006], ['Nintendo Switch', 2017]]);
+  so('gaming', 2, 'Sortiere die Konsolen nach Erscheinen: die älteste zuerst', [['Game Boy', 1989], ['PlayStation', 1994], ['Wii', 2006], ['Nintendo Switch', 2017]]);
   so('spiele', 2, 'Sortiere die Schachfiguren nach Wert: die schwächste zuerst', [['Bauer', '1 Punkt'], ['Springer', '3 Punkte'], ['Turm', '5 Punkte'], ['Dame', '9 Punkte']]);
   so('essen', 2, 'Sortiere nach Schärfe: das mildeste zuerst', [['Gemüsepaprika', 'mild'], ['Jalapeño', 'scharf'], ['Habanero', 'sehr scharf'], ['Carolina Reaper', 'extrem scharf']]);
   so('essen', 2, 'Sortiere nach Kalorien pro 100 g: das kalorienärmste zuerst', [['Gurke', 'ca. 15 kcal'], ['Banane', 'ca. 90 kcal'], ['Brot', 'ca. 250 kcal'], ['Butter', 'ca. 740 kcal']]);
@@ -873,4 +873,528 @@ window.FRAGEN = [];
   so('reality', 2, 'Sortiere nach dem Start der ersten deutschen Staffel: die älteste Show zuerst', [['Big Brother', 2000], ['DSDS', 2002], ['Dschungelcamp', 2004], ['Germany’s Next Topmodel', 2006]]);
   so('hp', 2, 'Sortiere die Bände in der richtigen Reihenfolge', [['Der Stein der Weisen', 'Band 1'], ['Die Kammer des Schreckens', 'Band 2'], ['Der Gefangene von Askaban', 'Band 3'], ['Der Feuerkelch', 'Band 4']]);
   so('hdr', 2, 'Sortiere die Filme nach Kinostart: der älteste zuerst', [['Die Gefährten', 2001], ['Die zwei Türme', 2002], ['Die Rückkehr des Königs', 2003], ['Der Hobbit: Eine unerwartete Reise', 2012]]);
+
+  /* =================== NACHSCHUB 4 (Stufe 2.1) =================== */
+
+  /* ---------------- BRETT- & KARTENSPIELE ---------------- */
+  mc('spiele', 1, 'Bei welchem Kartenspiel sagt man „Mau“, wenn man nur noch eine Karte hat?', ['Mau-Mau', 'Skat', 'Rommé', 'Canasta']);
+  mc('spiele', 1, 'Welche Farbe zieht beim Schach zuerst?', ['Weiß', 'Schwarz', 'Die Farbe, die ausgelost wird', 'Rot']);
+  mc('spiele', 1, 'Bei welchem Spiel legt man aus Buchstabensteinen Wörter auf ein Brett?', ['Scrabble', 'Boggle', 'Tabu', 'Activity']);
+  mc('spiele', 1, 'Bei welchem Spiel muss man Begriffe erklären, ohne bestimmte verbotene Wörter zu sagen?', ['Tabu', 'Activity', 'Pictionary', 'Wer bin ich?']);
+  mc('spiele', 1, 'Wie viele Würfel braucht man für Kniffel?', ['5', '6', '4', '3']);
+  mc('spiele', 1, 'Bei welchem Strategiespiel erobert man mit Armeen die Welt?', ['Risiko', 'Monopoly', 'Halma', 'Catan']);
+  mc('spiele', 1, 'Bei welchem Kartenspiel versucht man, möglichst nah an 21 Punkte zu kommen?', ['Black Jack', 'Poker', 'Rommé', 'Canasta']);
+  mc('spiele', 1, 'Wie heißt bei Rommé die Karte, die jede andere Karte ersetzen kann?', ['Joker', 'Ass', 'Bube', 'Trumpf']);
+  mc('spiele', 1, 'Wie heißt bei Kniffel der Wurf mit fünf gleichen Würfeln?', ['Kniffel', 'Full House', 'Große Straße', 'Chance']);
+  mc('spiele', 2, 'Welche dieser Kartenfarben gibt es im französischen Blatt NICHT?', ['Eichel', 'Herz', 'Karo', 'Pik']);
+  mc('spiele', 2, 'Welche Karte ist beim Skat der höchste Trumpf?', ['Kreuz-Bube', 'Herz-Ass', 'Pik-Dame', 'Karo-König']);
+  mc('spiele', 2, 'Wie viele Personen spielen eine normale Runde Skat?', ['3', '4', '2', '5']);
+  mc('spiele', 2, 'In welchem Spiel gibt es Oberst von Gatow und Professor Bloom?', ['Cluedo', 'Scotland Yard', 'Risiko', 'Das verrückte Labyrinth']);
+  mc('spiele', 2, 'In welchem Spiel jagen Detektive „Mister X“ durch London?', ['Scotland Yard', 'Cluedo', 'Sagaland', 'Risiko']);
+  mc('spiele', 2, 'Welcher dieser Rohstoffe kommt im Grundspiel von „Catan“ NICHT vor?', ['Gold', 'Holz', 'Lehm', 'Erz']);
+  mc('spiele', 2, 'Was ist beim Poker ein „Royal Flush“?', ['Zehn bis Ass in einer Farbe', 'Vier Asse', 'Fünf beliebige Karten einer Farbe', 'Zwei Paare']);
+  mc('spiele', 3, 'Wie heißt beim Schach das Schlagen eines Bauern „im Vorbeigehen“?', ['En passant', 'Rochade', 'Gambit', 'Zugzwang']);
+  mc('spiele', 3, 'Wie viele Augen zählen alle Karten beim Skat zusammen?', ['120', '100', '90', '140']);
+  mc('spiele', 3, 'Wie heißt der bekannteste deutsche Preis für Brettspiele mit dem roten Pöppel-Logo?', ['Spiel des Jahres', 'Goldene Kamera', 'Würfel des Jahres', 'Brettspiel-Oscar']);
+  tf('spiele', 1, 'Bei „Vier gewinnt“ zählen auch diagonale Reihen.', true);
+  tf('spiele', 1, 'Bei „Mensch ärgere dich nicht“ darf man nach einer Sechs nochmal würfeln.', true);
+  tf('spiele', 2, 'Beim Schach wird der König nie geschlagen, das Spiel endet vorher mit Schachmatt.', true);
+  tf('spiele', 2, 'Doppelkopf wird mit zwei Kartensätzen gespielt.', true);
+  tf('spiele', 2, 'Zu einem Skatblatt gehören die Sieben, die Acht und die Neun.', true);
+  tf('spiele', 3, 'Scrabble wurde in Deutschland erfunden.', false);
+  es('spiele', 2, 'Wie viele Karten bekommt jeder Spieler beim Skat?', 10, 'Karten');
+  es('spiele', 3, 'In welchem Jahr erschien „Die Siedler von Catan“?', 1995, '');
+  es('spiele', 3, 'Wie viele Felder hat die Laufbahn bei „Mensch ärgere dich nicht“ (ohne Start- und Zielfelder)?', 40, 'Felder');
+  es('spiele', 3, 'Wie viele Buchstabensteine liegen bei der deutschen Scrabble-Ausgabe im Beutel?', 102, 'Steine');
+  es('spiele', 3, 'Wie viele Karten hat ein Doppelkopfblatt?', 48, 'Karten');
+  so('spiele', 2, 'Sortiere die Poker-Hände: die schwächste zuerst', [['Ein Paar', 'schwach'], ['Drilling', 'mittel'], ['Full House', 'stark'], ['Royal Flush', 'unschlagbar']]);
+  so('spiele', 2, 'Sortiere nach Spielerzahl: das Spiel für die wenigsten zuerst', [['Schach', '2 Spieler'], ['Skat', '3 Spieler'], ['Doppelkopf', '4 Spieler'], ['Werwölfe vom Düsterwald', '8 bis 18 Spieler']]);
+
+  /* ---------------- GAMING ---------------- */
+  mc('gaming', 1, 'Wie heißt der Held der „Zelda“-Spiele?', ['Link', 'Zelda', 'Ganon', 'Epona']);
+  mc('gaming', 1, 'In welchem Battle-Royale-Spiel baut man blitzschnell Wände und Rampen?', ['Fortnite', 'PUBG', 'Apex Legends', 'Call of Duty: Warzone']);
+  mc('gaming', 1, 'Welches Unternehmen stellt die PlayStation her?', ['Sony', 'Microsoft', 'Nintendo', 'Sega']);
+  mc('gaming', 1, 'Welche Farbe hat Luigis Mütze?', ['Grün', 'Rot', 'Blau', 'Gelb']);
+  mc('gaming', 1, 'Wie heißt der Bösewicht, der in den Mario-Spielen die Prinzessin entführt?', ['Bowser', 'Wario', 'Donkey Kong', 'Ganon']);
+  mc('gaming', 1, 'In welchem Spiel verteidigen sich Pflanzen gegen Zombies?', ['Plants vs. Zombies', 'Minecraft', 'Fortnite', 'The Sims']);
+  mc('gaming', 2, 'Wie heißt Sonics fliegender Fuchs-Freund?', ['Tails', 'Knuckles', 'Amy', 'Shadow']);
+  mc('gaming', 2, 'In welcher Spielereihe ist „Master Chief“ der Held?', ['Halo', 'Destiny', 'Gears of War', 'Doom']);
+  mc('gaming', 2, 'Wie nennt man die Verräter in „Among Us“?', ['Impostor', 'Crewmate', 'Saboteur', 'Spion']);
+  mc('gaming', 2, 'Wer erfand Super Mario?', ['Shigeru Miyamoto', 'Hideo Kojima', 'Satoru Iwata', 'Yuji Naka']);
+  mc('gaming', 3, 'Wie heißt die Währung in „Animal Crossing“?', ['Sternis', 'Rubine', 'Münzen', 'Gil']);
+  mc('gaming', 3, 'In welcher Spielereihe liegt die Unterwasserstadt Rapture?', ['BioShock', 'Fallout', 'Half-Life', 'Prey']);
+  mc('gaming', 3, 'Wie heißt der stumme Held von „Half-Life“?', ['Gordon Freeman', 'Master Chief', 'Isaac Clarke', 'Marcus Fenix']);
+  mc('gaming', 3, 'Wie heißt die Hauptfigur der „Metal Gear Solid“-Reihe?', ['Solid Snake', 'Revolver Ocelot', 'Gordon Freeman', 'Marcus Fenix']);
+  tf('gaming', 1, 'Pikachu ist ein Elektro-Pokémon.', true);
+  tf('gaming', 1, 'In „Minecraft“ explodieren Creeper.', true);
+  tf('gaming', 2, 'Die erste Xbox erschien vor der PlayStation 2.', false);
+  tf('gaming', 2, 'Der erste Game Boy hatte ein Farbdisplay.', false);
+  es('gaming', 2, 'Wie viele Spieler starten in einer klassischen Fortnite-Battle-Royale-Runde?', 100, 'Spieler');
+  es('gaming', 2, 'In welchem Jahr erschien die PlayStation 5?', 2020, '');
+  es('gaming', 3, 'In welchem Jahr erschien das Arcade-Spiel „Pong“?', 1972, '');
+  so('gaming', 2, 'Sortiere nach Erscheinen: das älteste Spiel zuerst', [['Pong', 1972], ['Pac-Man', 1980], ['Tetris', 1984], ['Minecraft', 2011]]);
+  so('gaming', 1, 'Sortiere die PlayStations nach Erscheinen: die älteste zuerst', [['PlayStation', 1994], ['PlayStation 2', 2000], ['PlayStation 4', 2013], ['PlayStation 5', 2020]]);
+
+  /* ---------------- SPORT ---------------- */
+  mc('sport', 1, 'Wie viele Spieler einer Volleyballmannschaft stehen auf dem Feld?', ['6', '5', '7', '11']);
+  mc('sport', 1, 'Wie heißt das Endspiel der American-Football-Liga NFL?', ['Super Bowl', 'World Series', 'Stanley Cup', 'Final Four']);
+  mc('sport', 1, 'In welcher Sportart wurde Dirk Nowitzki weltberühmt?', ['Basketball', 'Handball', 'Tennis', 'Eishockey']);
+  mc('sport', 1, 'Welcher Verein ist deutscher Rekordmeister im Fußball?', ['FC Bayern München', 'Borussia Dortmund', '1. FC Nürnberg', 'Hamburger SV']);
+  mc('sport', 2, 'Welcher Deutsche gewann 1985 mit 17 Jahren Wimbledon?', ['Boris Becker', 'Michael Stich', 'Alexander Zverev', 'Tommy Haas']);
+  mc('sport', 2, 'Welche deutsche Tennisspielerin gewann 22 Grand-Slam-Titel im Einzel?', ['Steffi Graf', 'Angelique Kerber', 'Anke Huber', 'Andrea Petković']);
+  mc('sport', 2, 'In welcher Stadt fanden die Olympischen Sommerspiele 1972 statt?', ['München', 'Berlin', 'Rom', 'Montreal']);
+  mc('sport', 2, 'Wie lang ist ein olympisches Schwimmbecken?', ['50 Meter', '25 Meter', '100 Meter', '33 Meter']);
+  mc('sport', 2, 'Wie nennt man es im Golf, wenn der Ball mit einem einzigen Schlag ins Loch geht?', ['Hole-in-One', 'Birdie', 'Eagle', 'Bogey']);
+  mc('sport', 3, 'Wie viele Runden dauert ein WM-Boxkampf der Profis höchstens?', ['12', '10', '15', '8']);
+  mc('sport', 3, 'Welches Trikot trägt der beste Bergfahrer der Tour de France?', ['Das gepunktete Trikot', 'Das grüne Trikot', 'Das gelbe Trikot', 'Das weiße Trikot']);
+  tf('sport', 1, 'Ein Marathon ist länger als 40 Kilometer.', true);
+  tf('sport', 1, 'Die Fußball-Europameisterschaft 2024 fand in Deutschland statt.', true);
+  tf('sport', 2, 'Im Tennis sagt man zu null Punkten auch „Love“.', true);
+  es('sport', 2, 'Wie viele Spieler einer Handballmannschaft stehen inklusive Torwart auf dem Feld?', 7, 'Spieler');
+  es('sport', 2, 'In welchem Jahr fanden die ersten Olympischen Spiele der Neuzeit statt?', 1896, '');
+  es('sport', 3, 'Wie lang ist ein Fußballfeld nach FIFA-Empfehlung für internationale Spiele?', 105, 'Meter');
+  so('sport', 1, 'Sortiere die Laufstrecken: die kürzeste zuerst', [['Sprint', '100 m'], ['Mittelstrecke', '1.500 m'], ['Halbmarathon', '21,1 km'], ['Marathon', '42,2 km']]);
+  so('sport', 2, 'Sortiere die Bälle nach Größe: der kleinste zuerst', [['Tischtennisball', '4 cm'], ['Golfball', '4,3 cm'], ['Tennisball', 'ca. 6,7 cm'], ['Fußball', 'ca. 22 cm']]);
+
+  /* ---------------- TECHNIK & INTERNET ---------------- */
+  mc('tech', 1, 'Wie heißt der Sprachassistent von Apple?', ['Siri', 'Alexa', 'Cortana', 'Bixby']);
+  mc('tech', 1, 'Welches Unternehmen steckt hinter dem Sprachassistenten Alexa?', ['Amazon', 'Google', 'Apple', 'Microsoft']);
+  mc('tech', 1, 'Mit welcher Tastenkombination kopiert man unter Windows markierten Text?', ['Strg + C', 'Strg + V', 'Strg + X', 'Strg + Z']);
+  mc('tech', 1, 'Wie heißt Twitter seit 2023?', ['X', 'Threads', 'Bluesky', 'Tweetly']);
+  mc('tech', 1, 'Wer gründete Apple zusammen mit Steve Wozniak?', ['Steve Jobs', 'Bill Gates', 'Jeff Bezos', 'Larry Page']);
+  mc('tech', 2, 'Wofür steht „WLAN“?', ['Wireless Local Area Network', 'World Link Access Network', 'Wide Line Area Network', 'Web Local Access Node']);
+  mc('tech', 2, 'Wofür steht „GPS“?', ['Global Positioning System', 'General Phone Service', 'Global Power Supply', 'Ground Position Scanner']);
+  mc('tech', 2, 'In welcher Einheit wird die Taktfrequenz eines Prozessors angegeben?', ['Hertz', 'Watt', 'Byte', 'Volt']);
+  mc('tech', 2, 'Was ist „Phishing“?', ['Betrügerisches Abgreifen von Zugangsdaten', 'Eine Angel-App', 'Ein Virenscanner', 'Das Komprimieren von Dateien']);
+  mc('tech', 3, 'Welche Firma brachte 1971 mit dem 4004 den ersten kommerziellen Mikroprozessor heraus?', ['Intel', 'IBM', 'AMD', 'Apple']);
+  tf('tech', 1, 'Ein QR-Code kann eine Internetadresse enthalten.', true);
+  tf('tech', 1, 'Ein Megabyte ist größer als ein Gigabyte.', false);
+  tf('tech', 3, 'Das iPhone war das erste Handy mit Touchscreen.', false);
+  es('tech', 2, 'In welchem Jahr kam das erste iPad heraus?', 2010, '');
+  es('tech', 3, 'In welchem Jahr wurde die erste E-Mail verschickt?', 1971, '');
+  so('tech', 2, 'Sortiere nach Markteinführung: das älteste zuerst', [['Walkman', 1979], ['CD', 1982], ['DVD', 1996], ['Blu-ray', 2006]]);
+
+  /* ---------------- 2000ER-NOSTALGIE ---------------- */
+  mc('nostalgie', 1, 'Womit schaute man in den 2000ern Filme von der Scheibe?', ['DVD-Player', 'Kassettenrekorder', 'Plattenspieler', 'Diaprojektor']);
+  mc('nostalgie', 1, 'Welche Nintendo-Konsole mit zwei Bildschirmen erschien 2004?', ['Nintendo DS', 'Game Boy Color', 'Wii U', 'Virtual Boy']);
+  mc('nostalgie', 1, 'Welche Sängerin landete 2003 mit „Crazy in Love“ einen Welthit?', ['Beyoncé', 'Rihanna', 'Shakira', 'Christina Aguilera']);
+  mc('nostalgie', 1, 'In welchem Pixar-Film von 2007 träumt eine Ratte davon, Koch zu werden?', ['Ratatouille', 'Findet Nemo', 'Cars', 'Oben']);
+  mc('nostalgie', 2, 'Mit welchen Kreiseln wurden ab 2002 auf Schulhöfen Duelle ausgetragen?', ['Beyblades', 'Jo-Jos', 'Tamagotchis', 'Pogs']);
+  mc('nostalgie', 2, 'Welcher Rapper hatte 2003 mit „In da Club“ einen Welthit?', ['50 Cent', 'Eminem', 'Nelly', 'Jay-Z']);
+  mc('nostalgie', 2, 'In welcher Show ab 2006 konnten Kandidaten gegen Stefan Raab antreten?', ['Schlag den Raab', 'TV total', 'Wok-WM', 'Bundesvision Song Contest']);
+  mc('nostalgie', 2, 'Welche Serie über reiche Teenager in Kalifornien lief ab 2003?', ['O.C., California', 'One Tree Hill', 'Gossip Girl', 'Gilmore Girls']);
+  mc('nostalgie', 2, 'Welche Girlgroup sang 2001 „Daylight in Your Eyes“?', ['No Angels', 'Monrose', 'Tic Tac Toe', 'Sugababes']);
+  mc('nostalgie', 3, 'Wer gewann 2006 die erste Staffel von „Germany’s Next Topmodel“?', ['Lena Gercke', 'Barbara Meier', 'Sara Nuru', 'Lena Meyer-Landrut']);
+  mc('nostalgie', 3, 'Welche Band sang zur WM 2006 „’54, ’74, ’90, 2006“?', ['Sportfreunde Stiller', 'Die Fantastischen Vier', 'Revolverheld', 'Silbermond']);
+  mc('nostalgie', 3, 'Welcher Messenger hatte eine Blume als Logo und machte „Uh-oh“?', ['ICQ', 'MSN Messenger', 'AIM', 'Skype']);
+  tf('nostalgie', 1, 'In den 2000ern konnte man Klingeltöne per SMS bestellen.', true);
+  tf('nostalgie', 3, 'Der iPod nano kam 2005 auf den Markt.', true);
+  es('nostalgie', 2, 'In welchem Jahr erschien der erste „Shrek“-Film?', 2001, '');
+  es('nostalgie', 3, 'In welchem Jahr kam die PlayStation 2 in Europa heraus?', 2000, '');
+  es('nostalgie', 3, 'Wie viele Megapixel hatte die Kamera des ersten iPhones?', 2, 'Megapixel');
+  so('nostalgie', 2, 'Sortiere nach Start: das älteste zuerst', [['MSN Messenger', 1999], ['Myspace', 2003], ['YouTube', 2005], ['WhatsApp', 2009]]);
+
+  /* ---------------- SPRACHE & SPRICHWÖRTER ---------------- */
+  mc('sprache', 1, 'Vervollständige: „Übung macht den …“', ['Meister', 'Sieger', 'Lehrer', 'Profi']);
+  mc('sprache', 1, 'Vervollständige: „Reden ist Silber, Schweigen ist …“', ['Gold', 'Bronze', 'Platin', 'Diamant']);
+  mc('sprache', 1, 'Vervollständige: „Wer nicht wagt, der nicht …“', ['gewinnt', 'verliert', 'lacht', 'lebt']);
+  mc('sprache', 1, 'Vervollständige: „Aller guten Dinge sind …“', ['drei', 'zwei', 'vier', 'sieben']);
+  mc('sprache', 1, 'Was wünscht man mit „Hals- und Beinbruch!“?', ['Viel Glück', 'Gute Besserung', 'Vorsicht', 'Gute Nacht']);
+  mc('sprache', 1, 'Welches dieser Wörter ist ein Substantiv?', ['Freude', 'freuen', 'fröhlich', 'froh']);
+  mc('sprache', 2, 'Was bedeutet „jemandem auf den Keks gehen“?', ['Jemanden nerven', 'Jemanden einladen', 'Jemanden trösten', 'Jemandem etwas wegessen']);
+  mc('sprache', 2, 'Was bedeutet „den Nagel auf den Kopf treffen“?', ['Genau das Richtige sagen', 'Sich verletzen', 'Etwas reparieren', 'Wütend werden']);
+  mc('sprache', 2, 'Was bedeutet „etwas durch die Blume sagen“?', ['Etwas vorsichtig andeuten', 'Ein Kompliment machen', 'Laut schimpfen', 'Etwas verschenken']);
+  mc('sprache', 2, 'Was bedeutet „ein Brett vor dem Kopf haben“?', ['Etwas nicht verstehen', 'Kopfschmerzen haben', 'Sehr stur sein', 'Viel arbeiten']);
+  mc('sprache', 2, 'Was bedeutet „jemandem reinen Wein einschenken“?', ['Ihm die Wahrheit sagen', 'Ihn betrunken machen', 'Ihn bewirten', 'Ihn belügen']);
+  mc('sprache', 2, 'Was bedeutet „Perlen vor die Säue werfen“?', ['Etwas Wertvolles an jemanden geben, der es nicht schätzt', 'Geld verschwenden', 'Tiere füttern', 'Schmuck verlieren']);
+  mc('sprache', 3, 'Wie nennt man ein Wort aus den umgestellten Buchstaben eines anderen (z. B. „Lampe“ – „Ampel“)?', ['Anagramm', 'Palindrom', 'Akronym', 'Homonym']);
+  tf('sprache', 2, '„Kummerspeck“ ist Gewicht, das man sich aus Frust angefuttert hat.', true);
+  tf('sprache', 3, 'Den Begriff „Kindergarten“ prägte der Pädagoge Friedrich Fröbel.', true);
+  es('sprache', 1, 'Wie viele Fälle hat die deutsche Grammatik?', 4, 'Fälle');
+  es('sprache', 3, 'Wie viele Buchstaben hat das Wort „Rhabarberbarbara“?', 16, 'Buchstaben');
+  so('sprache', 3, 'Sortiere die Zahlen: die kleinste zuerst', [['Million', '10⁶'], ['Milliarde', '10⁹'], ['Billion', '10¹²'], ['Billiarde', '10¹⁵']]);
+
+  /* ---------------- REALITY-TV ---------------- */
+  mc('reality', 1, 'In welcher Show singen Promis versteckt in großen Kostümen?', ['The Masked Singer', 'The Voice of Germany', 'Let’s Dance', 'Das Supertalent']);
+  mc('reality', 2, 'In welcher Show leben Singles in einer Villa und müssen Paare bilden?', ['Love Island', 'Bauer sucht Frau', 'Der Bachelor', 'Hochzeit auf den ersten Blick']);
+  mc('reality', 2, 'Wer saß von der ersten Staffel an in der Jury von „Das Supertalent“?', ['Dieter Bohlen', 'Bruce Darnell', 'Joachim Llambi', 'Heidi Klum']);
+  tf('reality', 1, '„Bauer sucht Frau“ läuft auf RTL.', true);
+  tf('reality', 2, 'Pietro Lombardi hat eine Staffel von „DSDS“ gewonnen.', true);
+
+  /* ---------------- PROMIS ---------------- */
+  mc('promis', 1, 'Mit wem bildet Klaas Heufer-Umlauf ein bekanntes Moderations-Duo?', ['Joko Winterscheidt', 'Stefan Raab', 'Jan Böhmermann', 'Olli Schulz']);
+  mc('promis', 2, 'Welcher Hollywoodstar ist mit der Anwältin Amal verheiratet?', ['George Clooney', 'Brad Pitt', 'Matt Damon', 'Ben Affleck']);
+  mc('promis', 2, 'Wer spielte Lara Croft im Kinofilm von 2001?', ['Angelina Jolie', 'Alicia Vikander', 'Milla Jovovich', 'Megan Fox']);
+  tf('promis', 1, 'Dwayne „The Rock“ Johnson war früher Wrestler.', true);
+  tf('promis', 1, 'Helene Fischer und Florian Silbereisen waren ein Paar.', true);
+  es('promis', 2, 'Wie alt wurde Elvis Presley?', 42, 'Jahre');
+  es('promis', 3, 'In welchem Jahr wurde Thomas Gottschalk geboren?', 1950, '');
+
+  /* ---------------- GEOGRAFIE ---------------- */
+  mc('geo', 1, 'Wie heißt das höchste Gebirge der Welt?', ['Himalaya', 'Alpen', 'Anden', 'Rocky Mountains']);
+  mc('geo', 2, 'Wie heißt die Hauptstadt von Portugal?', ['Lissabon', 'Porto', 'Faro', 'Coimbra']);
+  mc('geo', 2, 'Welcher Fluss fließt durch Wien?', ['Donau', 'Rhein', 'Inn', 'Elbe']);
+  mc('geo', 2, 'Wie heißt die Hauptstadt von Irland?', ['Dublin', 'Cork', 'Belfast', 'Galway']);
+  mc('geo', 2, 'Wie heißt die Hauptstadt von Island?', ['Reykjavík', 'Akureyri', 'Oslo', 'Tórshavn']);
+  mc('geo', 3, 'Welches Land hat die meisten Einwohner Afrikas?', ['Nigeria', 'Äthiopien', 'Ägypten', 'Südafrika']);
+  tf('geo', 2, 'Grönland gehört zum Königreich Dänemark.', true);
+  tf('geo', 3, 'Mexiko-Stadt liegt höher als 2.000 Meter über dem Meer.', true);
+  es('geo', 2, 'Wie viele Bundesländer hat Österreich?', 9, 'Bundesländer');
+  es('geo', 3, 'Wie hoch ist der Brocken im Harz?', 1141, 'Meter');
+  so('geo', 2, 'Sortiere die Kontinente nach Fläche: der kleinste zuerst', [['Australien', '8,6 Mio. km²'], ['Europa', '10,5 Mio. km²'], ['Nordamerika', '24,7 Mio. km²'], ['Asien', '44,6 Mio. km²']]);
+
+  /* ---------------- WEITERE KATEGORIEN ---------------- */
+  mc('allg', 1, 'Wie viele Seiten hat ein Sechseck?', ['6', '5', '8', '7']);
+  mc('allg', 2, 'Welches Metall ist der Hauptbestandteil von Stahl?', ['Eisen', 'Kupfer', 'Aluminium', 'Zink']);
+  mc('allg', 2, 'Welches Tier ist auf der deutschen 1-Euro-Münze zu sehen?', ['Adler', 'Löwe', 'Eule', 'Bär']);
+  tf('allg', 3, 'Ein Jahr hat 52 volle Wochen und noch ein oder zwei Tage.', true);
+  es('allg', 2, 'Wie viele Minuten hat ein Tag?', 1440, 'Minuten');
+
+  mc('film', 1, 'Wie heißt der Cowboy in „Toy Story“?', ['Woody', 'Buzz', 'Jessie', 'Rex']);
+  mc('film', 1, 'In welchem Film von 1975 terrorisiert ein Hai einen Badeort?', ['Der weiße Hai', 'Deep Blue Sea', 'Meg', 'Open Water']);
+  mc('film', 2, 'In welcher Stadt lebt Batman?', ['Gotham City', 'Metropolis', 'Star City', 'Central City']);
+  tf('film', 1, '„Der König der Löwen“ wurde 2019 neu verfilmt.', true);
+  es('film', 2, 'Wie viele Episoden hat die Star-Wars-Hauptreihe (Episode I bis …)?', 9, 'Episoden');
+
+  mc('musik', 1, 'Wer sang „Thriller“?', ['Michael Jackson', 'Prince', 'Lionel Richie', 'Stevie Wonder']);
+  mc('musik', 2, 'Welche Band spielte „Smoke on the Water“?', ['Deep Purple', 'Led Zeppelin', 'AC/DC', 'Black Sabbath']);
+  mc('musik', 2, 'Welches Stück ist die Hymne der Europäischen Union?', ['Ode an die Freude', 'Die Moldau', 'Bolero', 'Kleine Nachtmusik']);
+  tf('musik', 2, 'Die Band „Die Ärzte“ stammt aus Berlin.', true);
+  es('musik', 2, 'In welchem Jahr starb Elvis Presley?', 1977, '');
+
+  mc('wiss', 1, 'Wie viele Beine hat ein Insekt?', ['6', '8', '4', '10']);
+  mc('wiss', 1, 'Welcher Planet hat die auffälligsten Ringe?', ['Saturn', 'Jupiter', 'Mars', 'Venus']);
+  mc('wiss', 2, 'Wie heißt das ungeladene Teilchen im Atomkern?', ['Neutron', 'Proton', 'Elektron', 'Photon']);
+  tf('wiss', 1, 'Licht ist schneller als Schall.', true);
+  es('wiss', 3, 'Bei wie viel Grad Celsius schmilzt Eisen ungefähr?', 1538, '°C');
+
+  mc('gesch', 2, 'Wer flog 1961 als erster Mensch ins Weltall?', ['Juri Gagarin', 'Neil Armstrong', 'John Glenn', 'Alan Shepard']);
+  mc('gesch', 2, 'Wie hieß der letzte deutsche Kaiser?', ['Wilhelm II.', 'Friedrich III.', 'Wilhelm I.', 'Ludwig II.']);
+  tf('gesch', 2, 'Die Chinesische Mauer wurde innerhalb eines einzigen Jahrhunderts gebaut.', false);
+  es('gesch', 2, 'In welchem Jahr endete der Erste Weltkrieg?', 1918, '');
+
+  mc('essen', 1, 'Aus welchem Land stammen Tacos?', ['Mexiko', 'Spanien', 'Argentinien', 'USA']);
+  mc('essen', 2, 'Was ist Prosecco?', ['Ein italienischer Schaumwein', 'Ein Käse', 'Eine Nudelsorte', 'Ein Schinken']);
+  tf('essen', 1, 'Die Brezel ist ein typisches Gebäck aus Süddeutschland.', true);
+  es('essen', 3, 'Bei wie viel Grad Celsius kocht Wasser auf dem Gipfel der Zugspitze ungefähr?', 90, '°C');
+
+  mc('tiere', 1, 'Welches Tier baut Dämme in Flüssen?', ['Biber', 'Otter', 'Bisamratte', 'Nutria']);
+  mc('tiere', 2, 'Welches ist im Sturzflug das schnellste Tier der Welt?', ['Wanderfalke', 'Gepard', 'Steinadler', 'Mauersegler']);
+  tf('tiere', 2, 'Schweine schwitzen genauso wie Menschen.', false);
+  es('tiere', 3, 'Wie alt kann ein Grönlandwal werden?', 200, 'Jahre');
+
+  mc('hdr', 1, 'Welcher Zauberer verrät Gandalf und verbündet sich mit Sauron?', ['Saruman', 'Radagast', 'Alatar', 'Pallando']);
+  mc('hdr', 2, 'Wie heißt die Elbenherrin von Lothlórien?', ['Galadriel', 'Arwen', 'Lúthien', 'Tauriel']);
+  mc('hdr', 2, 'Wie nennt man die neun Ringgeister auch?', ['Nazgûl', 'Uruk-hai', 'Balrogs', 'Ents']);
+
+  mc('hp', 2, 'Mit welchem Zauberspruch entwaffnet man einen Gegner?', ['Expelliarmus', 'Stupor', 'Alohomora', 'Lumos']);
+  mc('hp', 3, 'Wie heißt Dumbledores Phönix?', ['Fawkes', 'Hedwig', 'Seidenschnabel', 'Krummbein']);
+  es('hp', 2, 'In welchem Jahr kam der letzte Harry-Potter-Film in die Kinos?', 2011, '');
+
+  /* =================== NACHSCHUB 5 (Schwerpunkt Schätzen & Sortieren) =================== */
+  so('allg', 1, 'Sortiere die Münzen nach Wert: die kleinste zuerst', [['1 Cent', '0,01 €'], ['10 Cent', '0,10 €'], ['50 Cent', '0,50 €'], ['2 Euro', '2,00 €']]);
+  so('musik', 1, 'Sortiere die Instrumente nach Größe: das kleinste zuerst', [['Piccoloflöte', 'ca. 32 cm'], ['Geige', 'ca. 60 cm'], ['Cello', 'ca. 120 cm'], ['Kontrabass', 'ca. 190 cm']]);
+  so('film', 2, 'Sortiere die Pixar-Filme nach Kinostart: der älteste zuerst', [['Toy Story', 1995], ['Findet Nemo', 2003], ['Oben', 2009], ['Alles steht Kopf', 2015]]);
+  so('wiss', 1, 'Sortiere die Längeneinheiten: die kleinste zuerst', [['Millimeter', 'mm'], ['Zentimeter', 'cm'], ['Meter', 'm'], ['Kilometer', 'km']]);
+  so('gesch', 2, 'Sortiere die Epochen: die früheste zuerst', [['Antike', 'bis ca. 500'], ['Mittelalter', 'ca. 500–1500'], ['Renaissance', 'ca. 1400–1600'], ['Industrialisierung', 'ab ca. 1800']]);
+  so('essen', 1, 'Sortiere nach Gewicht: das leichteste zuerst', [['Erbse', 'ca. 0,2 g'], ['Erdbeere', 'ca. 15 g'], ['Apfel', 'ca. 150 g'], ['Wassermelone', 'ca. 5 kg']]);
+  so('tiere', 1, 'Sortiere nach Lebenserwartung: das kürzeste Leben zuerst', [['Eintagsfliege', 'Stunden bis Tage'], ['Hamster', '2–3 Jahre'], ['Hund', 'ca. 12 Jahre'], ['Riesenschildkröte', 'über 100 Jahre']]);
+  so('hp', 2, 'Sortiere die Bände: der früheste zuerst', [['Der Feuerkelch', 'Band 4'], ['Der Orden des Phönix', 'Band 5'], ['Der Halbblutprinz', 'Band 6'], ['Die Heiligtümer des Todes', 'Band 7']]);
+  so('hdr', 3, 'Sortiere nach Alter zu Beginn der Reise (Buch): der jüngste zuerst', [['Pippin', '28 Jahre'], ['Frodo', '50 Jahre'], ['Aragorn', '87 Jahre'], ['Gandalf', 'über 2.000 Jahre']]);
+  so('nostalgie', 3, 'Sortiere die Handys nach Erscheinen: das älteste zuerst', [['Nokia 3310', 2000], ['Motorola Razr V3', 2004], ['iPhone', 2007], ['Samsung Galaxy S', 2010]]);
+  so('reality', 2, 'Sortiere nach Start der deutschen Version: die älteste Show zuerst', [['Bauer sucht Frau', 2005], ['Let’s Dance', 2006], ['The Voice of Germany', 2011], ['The Masked Singer', 2019]]);
+
+  es('allg', 2, 'Wie viele Kanten hat ein Würfel?', 12, 'Kanten');
+  es('film', 2, 'In welchem Jahr kam „Findet Nemo“ ins Kino?', 2003, '');
+  es('film', 3, 'Wie lang ist „Titanic“ (1997)?', 194, 'Minuten');
+  es('musik', 3, 'Wie viele Nummer-eins-Hits hatten die Beatles in den US-Charts?', 20, 'Hits');
+  es('wiss', 2, 'Wie viele Monde hat der Mars?', 2, 'Monde');
+  es('wiss', 2, 'Wie viele Zähne hat ein vollständiges Milchgebiss?', 20, 'Zähne');
+  es('gesch', 3, 'In welchem Jahr wurde Martin Luther King ermordet?', 1968, '');
+  es('essen', 2, 'Wie viele Kilokalorien hat eine mittelgroße Banane ungefähr?', 100, 'kcal');
+  es('tiere', 3, 'Wie oft kann das Herz eines Kolibris maximal pro Minute schlagen?', 1200, 'Schläge');
+  es('geo', 2, 'Wie viele Millionen Menschen leben ungefähr in Hamburg?', 1.9, 'Mio.');
+  es('sport', 1, 'Wie lang ist eine Runde auf der Stadion-Laufbahn (Innenbahn)?', 400, 'Meter');
+  es('tech', 2, 'In welchem Jahr erschien WhatsApp?', 2009, '');
+  es('gaming', 2, 'Wie viele verschiedene Steinformen gibt es im klassischen Tetris?', 7, 'Formen');
+
+  mc('sprache', 1, 'Was bedeutet „ins Fettnäpfchen treten“?', ['Sich ungeschickt blamieren', 'Zu viel essen', 'Ausrutschen', 'Geld verlieren']);
+  mc('sprache', 2, 'Was bedeutet „die Kuh vom Eis holen“?', ['Ein Problem lösen', 'Ein Tier retten', 'Etwas Gefährliches tun', 'Zu spät kommen']);
+  mc('sprache', 2, 'Was bedeutet „die Flinte ins Korn werfen“?', ['Aufgeben', 'Jagen gehen', 'Ernten', 'Streit anfangen']);
+  mc('sprache', 3, 'Was bedeutet „Eulen nach Athen tragen“?', ['Etwas Überflüssiges tun', 'Eine weite Reise machen', 'Weisheit verbreiten', 'Etwas schmuggeln']);
+  tf('sprache', 2, '„Bank“ hat zwei Bedeutungen: Sitzbank und Geldinstitut.', true);
+
+  mc('tech', 1, 'Wofür steht die Abkürzung „KI“?', ['Künstliche Intelligenz', 'Kabellose Internetverbindung', 'Kodierte Information', 'Kontrollierte Installation']);
+  mc('tech', 1, 'Was ist Bluetooth?', ['Eine Funktechnik für kurze Entfernungen', 'Eine Zahnpasta-Marke', 'Ein Betriebssystem', 'Ein Bildschirmtyp']);
+  mc('tech', 2, 'Zu welchem Konzern gehört Instagram?', ['Meta', 'Google', 'Microsoft', 'ByteDance']);
+  tf('tech', 1, 'Ein Router verbindet Geräte im Heimnetz mit dem Internet.', true);
+
+  mc('nostalgie', 1, 'Wie heißt der gelbe Schwamm, der in einer Ananas unter dem Meer wohnt?', ['SpongeBob Schwammkopf', 'Patrick Star', 'Thaddäus Tentakel', 'Mr. Krabs']);
+  mc('nostalgie', 2, 'Mit welchem Song war Shakira 2006 überall zu hören?', ['Hips Don’t Lie', 'Waka Waka', 'Whenever, Wherever', 'Chantaje']);
+  tf('nostalgie', 3, '„Matrix Reloaded“ und „Matrix Revolutions“ kamen beide 2003 ins Kino.', true);
+
+  tf('reality', 1, '„Das Supertalent“ läuft auf RTL.', true);
+
+  mc('gaming', 1, 'In welcher Spielereihe fahren Nintendo-Figuren Kart-Rennen?', ['Mario Kart', 'Need for Speed', 'Gran Turismo', 'Crash Bandicoot']);
+  mc('gaming', 1, 'Wie heißt der Gorilla aus den Nintendo-Spielen?', ['Donkey Kong', 'King Kong', 'Diddy Kong', 'Bowser']);
+  mc('gaming', 2, 'In welcher Spielereihe ist Geralt von Riva die Hauptfigur?', ['The Witcher', 'Dark Souls', 'Skyrim', 'Dragon Age']);
+  mc('gaming', 3, 'Welches Pokémon hat die Nummer 1 im Pokédex?', ['Bisasam', 'Pikachu', 'Glumanda', 'Mew']);
+  tf('gaming', 1, 'Fortnite kann man kostenlos spielen.', true);
+
+  mc('hp', 2, 'Welches Getränk trinken die Schüler gern in Hogsmeade?', ['Butterbier', 'Kürbissaft', 'Feuerwhisky', 'Honigmet']);
+  mc('hp', 2, 'Wie heißt Hagrids dreiköpfiger Hund?', ['Fluffy', 'Fang', 'Norbert', 'Seidenschnabel']);
+  mc('hp', 2, 'Wer tötet Albus Dumbledore?', ['Severus Snape', 'Draco Malfoy', 'Bellatrix Lestrange', 'Lord Voldemort']);
+
+  mc('hdr', 1, 'Wie heißt der Drache im „Hobbit“?', ['Smaug', 'Glaurung', 'Ancalagon', 'Scatha']);
+
+  mc('spiele', 1, 'Was muss man bei UNO tun, wenn man keine passende Karte hat?', ['Eine Karte ziehen', 'Eine Runde aussetzen', 'Alle Karten abgeben', 'Neu mischen']);
+  tf('spiele', 1, 'Beim Schach hat jede Seite zu Beginn zwei Läufer.', true);
+
+  mc('sport', 2, 'In welcher Disziplin gibt es den „Fosbury-Flop“?', ['Hochsprung', 'Weitsprung', 'Stabhochsprung', 'Turmspringen']);
+  mc('sport', 2, 'Wie viele Gewinnsätze braucht ein Herr in einem Grand-Slam-Match?', ['3', '2', '4', '5']);
+  tf('sport', 1, 'Beim Basketball zählt ein Treffer von jenseits der Dreierlinie drei Punkte.', true);
+
+  mc('geo', 2, 'Welche Stadt ist Sitz der Schweizer Regierung?', ['Bern', 'Zürich', 'Genf', 'Basel']);
+  mc('geo', 3, 'Welcher ist der größte See, der komplett in Deutschland liegt?', ['Müritz', 'Chiemsee', 'Starnberger See', 'Steinhuder Meer']);
+  tf('geo', 2, 'Die Donau mündet ins Schwarze Meer.', true);
+
+  mc('promis', 2, 'Mit wem ist Heidi Klum seit 2019 verheiratet?', ['Tom Kaulitz', 'Bill Kaulitz', 'Seal', 'Vito Schnabel']);
+  mc('promis', 2, 'Wer spielte den Joker im Film „Joker“ von 2019?', ['Joaquin Phoenix', 'Heath Ledger', 'Jared Leto', 'Jack Nicholson']);
+  tf('promis', 2, 'Til Schweiger spielte im „Tatort“ einen Kommissar.', true);
+
+  /* =================== AUS CHATGPT-LIEFERUNG 3 (geprüft: 124 von 200 übernommen) =================== */
+  mc('allg', 1, 'Wie nennt man einen Winkel, der größer als 90 Grad und kleiner als 180 Grad ist?', ['Stumpfer Winkel', 'Spitzer Winkel', 'Rechter Winkel', 'Vollwinkel']);
+  mc('allg', 2, 'Welches dieser Länder gehört nicht zu den nordischen Ländern?', ['Estland', 'Norwegen', 'Schweden', 'Dänemark']);
+  mc('allg', 1, 'Was bedeutet ein blaues Verkehrsschild mit einem weißen „P“?', ['Parkplatz', 'Parkverbot', 'Fußgängerzone', 'Einbahnstraße']);
+  mc('allg', 2, 'Wie heißt die Maßeinheit für die elektrische Stromstärke?', ['Ampere', 'Volt', 'Watt', 'Ohm']);
+  tf('allg', 2, 'Der Äquator teilt die Erde in eine Nord- und eine Südhalbkugel.', true);
+  tf('allg', 2, 'Ein Quadrat ist immer auch ein Rechteck.', true);
+  tf('allg', 3, 'Die Flagge Dänemarks gilt als eine der ältesten noch verwendeten Nationalflaggen.', true);
+  es('allg', 3, 'Wie viele Nullen hat eine Billion im deutschen Zahlensystem?', 12, 'Nullen');
+  mc('allg', 1, 'Wie nennt man die erwachsene weibliche Form eines Hirsches?', ['Hirschkuh', 'Reh', 'Geiß', 'Stute']);
+  mc('film', 1, 'Wie heißt der Roboter in „Star Wars“, der oft mit C-3PO unterwegs ist?', ['R2-D2', 'BB-8', 'K-2SO', 'IG-11']);
+  mc('film', 3, 'Welcher Regisseur drehte „Goodfellas“?', ['Martin Scorsese', 'Francis Ford Coppola', 'Brian De Palma', 'Stanley Kubrick']);
+  tf('film', 2, 'Der Film „Forrest Gump“ erschien erstmals 1994.', true);
+  tf('film', 3, '„Blade Runner“ basiert auf einem Roman von Philip K. Dick.', true);
+  es('film', 2, 'In welchem Jahr erschien der erste „Der Pate“-Film?', 1972, '');
+  so('film', 2, 'Ordne die Science-Fiction-Filme nach Kinostart: der älteste zuerst', [['E.T.', 1982], ['Jurassic Park', 1993], ['Matrix', 1999], ['Avatar', 2009]]);
+  mc('musik', 1, 'Welches Instrument gehört typischerweise zu einem Schlagzeug?', ['Snare Drum', 'Oboe', 'Fagott', 'Mandoline']);
+  mc('musik', 2, 'Welche Band veröffentlichte das Album „Rumours“?', ['Fleetwood Mac', 'The Eagles', 'ABBA', 'The Clash']);
+  mc('musik', 2, 'Wer sang den Hit „Like a Prayer“?', ['Madonna', 'Cyndi Lauper', 'Whitney Houston', 'Tina Turner']);
+  mc('musik', 2, 'Welche deutsche Band veröffentlichte „Tage wie diese“?', ['Die Toten Hosen', 'Die Ärzte', 'Revolverheld', 'Silbermond']);
+  tf('musik', 1, 'Bob Marley wurde auf Jamaika geboren.', true);
+  tf('musik', 2, 'Das Album „The Joshua Tree“ stammt von U2.', true);
+  tf('musik', 3, 'Claude Debussy komponierte „Clair de Lune“.', true);
+  so('musik', 2, 'Sortiere die Alben nach Veröffentlichung: das älteste zuerst', [['Abbey Road', 1969], ['The Dark Side of the Moon', 1973], ['Nevermind', 1991], ['Back to Black', 2006]]);
+  mc('wiss', 2, 'Welches Vitamin ist besonders wichtig für die Blutgerinnung?', ['Vitamin K', 'Vitamin C', 'Vitamin B1', 'Vitamin D']);
+  mc('wiss', 2, 'Wie nennt man Tiere, die sowohl Pflanzen als auch Fleisch fressen?', ['Allesfresser', 'Pflanzenfresser', 'Fleischfresser', 'Aasfresser']);
+  mc('wiss', 1, 'Wie heißt die kleinste Einheit eines lebenden Organismus?', ['Zelle', 'Atom', 'Gewebe', 'Organ']);
+  tf('wiss', 1, 'Der menschliche Körper besitzt zwei Nieren.', true);
+  tf('wiss', 2, 'Schwarze Löcher können Licht nicht wieder entkommen lassen, sobald es den Ereignishorizont überschritten hat.', true);
+  tf('wiss', 3, 'Ein erwachsener Mensch besitzt normalerweise mehr als 600 Muskeln.', true);
+  mc('gesch', 2, 'Welche antike Stadt gilt als Geburtsort der Olympischen Spiele?', ['Olympia', 'Athen', 'Sparta', 'Korinth']);
+  mc('gesch', 3, 'Welcher englische König unterzeichnete 1215 die Magna Carta?', ['Johann Ohneland', 'Richard Löwenherz', 'Heinrich VIII.', 'Eduard III.']);
+  tf('gesch', 2, 'Die DDR trat 1955 dem Warschauer Pakt bei.', true);
+  tf('gesch', 3, 'Die Schlacht bei Waterloo fand 1815 statt.', true);
+  es('gesch', 3, 'In welchem Jahr wurde die Bastille in Paris gestürmt?', 1789, '');
+  mc('essen', 1, 'Welche Zutat macht ein klassisches Pesto alla Genovese grün?', ['Basilikum', 'Petersilie', 'Spinat', 'Rucola']);
+  mc('essen', 2, 'Aus welcher Milch wird traditioneller Roquefort hergestellt?', ['Schafsmilch', 'Kuhmilch', 'Ziegenmilch', 'Büffelmilch']);
+  mc('essen', 2, 'Was ist die Hauptzutat von Polenta?', ['Maisgrieß', 'Weizengrieß', 'Kartoffelstärke', 'Reismehl']);
+  mc('essen', 3, 'Welche französische Soße gehört zu den fünf klassischen Grundsoßen?', ['Velouté', 'Pesto', 'Tzatziki', 'Guacamole']);
+  mc('essen', 2, 'Welches Gewürz wird aus den getrockneten Narben einer Krokusart gewonnen?', ['Safran', 'Kurkuma', 'Muskat', 'Kardamom']);
+  tf('essen', 1, 'Couscous wird traditionell aus Hartweizengrieß hergestellt.', true);
+  tf('essen', 2, 'Parmesan ist von Natur aus laktosefrei beziehungsweise enthält nur noch Spuren.', true);
+  tf('essen', 3, 'Wasabi aus dem Handel besteht häufig nicht ausschließlich aus echtem Wasabi.', true);
+  es('essen', 2, 'Wie viele Milliliter fasst ein deutscher Esslöffel als Küchenmaß ungefähr?', 15, 'ml');
+  mc('essen', 1, 'Welche Frucht ist die Grundlage von klassischem Cider?', ['Apfel', 'Birne', 'Traube', 'Pflaume']);
+  mc('spiele', 2, 'Welche Farbe hat beim klassischen Roulette die Null?', ['Grün', 'Rot', 'Schwarz', 'Blau']);
+  mc('spiele', 3, 'Wie nennt man beim Bridge die Ansage, die den Vertrag festlegt?', ['Reizung', 'Stich', 'Trumpfzwang', 'Abwurf']);
+  tf('spiele', 1, 'Beim klassischen Schach stehen zu Beginn acht Bauern pro Seite auf dem Brett.', true);
+  tf('spiele', 2, 'Bei Backgammon würfelt man mit zwei Würfeln.', true);
+  tf('spiele', 3, 'Beim Doppelkopf gibt es zwei Kreuz-Damen als sogenannte Alten.', true);
+  es('spiele', 2, 'Wie viele Steine hat jeder Spieler zu Beginn einer Dame-Partie auf einem 8×8-Brett?', 12, 'Steine');
+  mc('gaming', 2, 'Wie heißt die Hauptfigur der „Assassin’s Creed“-Reihe im ersten Spiel?', ['Altaïr Ibn-La’Ahad', 'Ezio Auditore', 'Bayek', 'Eivor']);
+  mc('gaming', 2, 'In welchem Spiel erkundet man die Insel Vvardenfell?', ['The Elder Scrolls III: Morrowind', 'Skyrim', 'Oblivion', 'Fallout 3']);
+  mc('gaming', 3, 'Wie heißt die künstliche Intelligenz in „Portal“?', ['GLaDOS', 'Cortana', 'EDI', 'SHODAN']);
+  mc('gaming', 2, 'Welches Spiel machte den Satz „The cake is a lie“ bekannt?', ['Portal', 'Half-Life 2', 'BioShock', 'Doom']);
+  tf('gaming', 1, 'In „Super Mario“ kann Mario durch einen Pilz größer werden.', true);
+  tf('gaming', 2, '„Red Dead Redemption 2“ spielt größtenteils im Jahr 1899.', true);
+  tf('gaming', 3, '„Elden Ring“ wurde von FromSoftware entwickelt.', true);
+  es('gaming', 2, 'In welchem Jahr erschien „The Legend of Zelda: Ocarina of Time“ erstmals?', 1998, '');
+  mc('tiere', 1, 'Welches Tier ist für seinen schwarz-weißen Streifenlook bekannt?', ['Zebra', 'Okapi', 'Tapir', 'Hyäne']);
+  mc('tiere', 2, 'Wie nennt man die Wissenschaft von Insekten?', ['Entomologie', 'Ornithologie', 'Ichthyologie', 'Herpetologie']);
+  mc('tiere', 3, 'Welcher Hai gilt als größte heute lebende Haiart?', ['Walhai', 'Weißer Hai', 'Hammerhai', 'Tigerhai']);
+  mc('tiere', 2, 'Wie nennt man eine Gruppe Wölfe?', ['Rudel', 'Herde', 'Schwarm', 'Kolonie']);
+  tf('tiere', 3, 'Koalas schlafen häufig bis zu etwa 20 Stunden am Tag.', true);
+  es('tiere', 3, 'Wie viele Halswirbel hat eine Giraffe normalerweise?', 7, 'Wirbel');
+  mc('reality', 2, 'Welcher Sender zeigte die erste deutsche Staffel von „Big Brother“?', ['RTL II', 'ProSieben', 'Sat.1', 'VOX']);
+  mc('reality', 1, 'Wie heißt die Realityshow, in der Promis in einem Haus unter Kamerabeobachtung leben?', ['Promi Big Brother', 'Bares für Rares', 'Wer wird Millionär?', 'Kitchen Impossible']);
+  tf('reality', 1, 'Bei „The Voice of Germany“ gibt es sogenannte Blind Auditions.', true);
+  tf('reality', 2, '„Love Island“ ist ursprünglich ein britisches Reality-TV-Format.', true);
+  tf('reality', 1, '„The Amazing Race“ ist ein Wettbewerbsformat, bei dem Teams reisen und Aufgaben lösen.', true);
+  es('reality', 2, 'In welchem Jahr startete die deutsche Version von „The Voice of Germany“?', 2011, '');
+  es('reality', 3, 'Wie viele Juroren sitzen bei den klassischen Blind Auditions von „The Voice of Germany“ üblicherweise auf den Drehstühlen?', 4, 'Coaches');
+  mc('promis', 1, 'Welcher Schauspieler spielte den Zauberer Gandalf in der „Herr der Ringe“-Filmtrilogie?', ['Ian McKellen', 'Patrick Stewart', 'Michael Gambon', 'Jeremy Irons']);
+  mc('promis', 2, 'Wie heißt die Sängerin mit dem Spitznamen „Material Girl“?', ['Madonna', 'Cher', 'Cyndi Lauper', 'Lady Gaga']);
+  mc('promis', 3, 'Welche Schauspielerin gewann für „La La Land“ den Oscar als beste Hauptdarstellerin?', ['Emma Stone', 'Natalie Portman', 'Jennifer Lawrence', 'Brie Larson']);
+  tf('promis', 2, 'Adele stammt aus Großbritannien.', true);
+  es('promis', 2, 'In welchem Jahr wurde Cher geboren?', 1946, '');
+  es('promis', 3, 'Wie viele Oscars gewann der Schauspieler Jack Nicholson insgesamt?', 3, 'Oscars');
+  so('promis', 2, 'Sortiere die Schauspieler nach Geburtsjahr: der älteste zuerst', [['Morgan Freeman', 1937], ['Al Pacino', 1940], ['Robert De Niro', 1943], ['Tom Hanks', 1956]]);
+  mc('promis', 1, 'Welche Sängerin veröffentlichte den Hit „Umbrella“?', ['Rihanna', 'Shakira', 'Adele', 'Katy Perry']);
+  mc('geo', 1, 'Welcher Fluss fließt durch Rom?', ['Tiber', 'Arno', 'Po', 'Ebro']);
+  mc('geo', 2, 'Welches Land hat die Hauptstadt Ljubljana?', ['Slowenien', 'Slowakei', 'Kroatien', 'Serbien']);
+  mc('geo', 2, 'Auf welchem Kontinent liegt die Atacama-Wüste?', ['Südamerika', 'Afrika', 'Asien', 'Australien']);
+  mc('geo', 3, 'Welcher See ist flächenmäßig der größte Süßwassersee der Welt?', ['Oberer See', 'Victoriasee', 'Baikalsee', 'Tanganjikasee']);
+  mc('geo', 2, 'Welche Meerenge trennt Großbritannien vom europäischen Festland?', ['Ärmelkanal', 'Straße von Gibraltar', 'Bosporus', 'Skagerrak']);
+  es('geo', 2, 'Wie viele Kantone hat die Schweiz?', 26, 'Kantone');
+  so('geo', 2, 'Sortiere die Länder nach Fläche: das kleinste zuerst', [['Belgien', 'ca. 30.500 km²'], ['Deutschland', 'ca. 357.000 km²'], ['Spanien', 'ca. 506.000 km²'], ['Frankreich', 'ca. 551.000 km²']]);
+  tf('sport', 1, 'Beim Tennis wird ein Satz häufig mit mindestens sechs gewonnenen Spielen entschieden.', true);
+  tf('sport', 2, 'Ein Biathlon kombiniert Skilanglauf und Schießen.', true);
+  so('sport', 2, 'Sortiere die Fußball-Weltmeisterschaften nach Austragungsjahr: die früheste zuerst', [['Italien', 1990], ['Frankreich', 1998], ['Südafrika', 2010], ['Brasilien', 2014]]);
+  mc('sport', 1, 'In welcher Sportart wird der Ryder Cup ausgetragen?', ['Golf', 'Tennis', 'Rugby', 'Cricket']);
+  mc('tech', 2, 'Welche Technologie wird für kontaktloses Bezahlen über kurze Distanz häufig genutzt?', ['NFC', 'VHS', 'DSL', 'GPS']);
+  mc('tech', 2, 'Welches Unternehmen entwickelte den Webbrowser Firefox?', ['Mozilla', 'Oracle', 'Adobe', 'IBM']);
+  mc('tech', 2, 'Was bezeichnet man als „Cloud“ im IT-Kontext?', ['Internetbasierte Speicherung und Dienste', 'Ein lokales Kabel', 'Eine Grafikkarte', 'Ein Bildschirmfilter']);
+  tf('tech', 1, 'Eine SSD besitzt keine beweglichen mechanischen Teile wie eine klassische Festplatte.', true);
+  tf('tech', 3, 'IPv6-Adressen bestehen aus 128 Bit.', true);
+  es('tech', 2, 'In welchem Jahr wurde Wikipedia gegründet?', 2001, '');
+  so('tech', 2, 'Sortiere die Mobilfunkgenerationen: die älteste zuerst', [['2G', '1990er'], ['3G', '2000er'], ['4G', '2010er'], ['5G', 'ab 2019']]);
+  mc('tech', 1, 'Welche Taste löscht auf einer üblichen PC-Tastatur das Zeichen links vom Cursor?', ['Backspace', 'Shift', 'Tab', 'Esc']);
+  mc('nostalgie', 1, 'Welche virtuelle Haustier-Konsole war in den 1990ern und 2000ern beliebt?', ['Tamagotchi', 'Game Gear', 'Discman', 'Walkman']);
+  tf('nostalgie', 3, 'Das soziale Netzwerk StudiVZ startete in Deutschland 2005.', true);
+  es('nostalgie', 3, 'Wie viele Staffeln hatte die US-Serie „Lost“ insgesamt?', 6, 'Staffeln');
+  so('nostalgie', 2, 'Sortiere die Geräte nach Markteinführung: das älteste zuerst', [['PlayStation 2', 2000], ['Xbox', 2001], ['Nintendo DS', 2004], ['Wii', 2006]]);
+  mc('nostalgie', 1, 'Welche Plattform war vor allem für kurze Statusmeldungen und „Pokes“ bekannt?', ['Facebook', 'Spotify', 'Netflix', 'Dropbox']);
+  mc('sprache', 2, 'Was ist ein Palindrom?', ['Ein Wort oder Satz, der vorwärts und rückwärts gleich gelesen werden kann', 'Ein Wort mit mehreren Bedeutungen', 'Ein zusammengesetztes Hauptwort', 'Ein Fremdwort ohne Übersetzung']);
+  mc('sprache', 2, 'Welches Wort ist ein Synonym für „beharrlich“?', ['Hartnäckig', 'Zufällig', 'Flüchtig', 'Gleichgültig']);
+  mc('sprache', 3, 'Wie nennt man ein Wort, das den Klang eines Geräusches nachahmt?', ['Onomatopoesie', 'Metapher', 'Hyperbel', 'Ironie']);
+  mc('sprache', 2, 'Was bedeutet „jemandem den Kopf waschen“?', ['Jemanden deutlich zurechtweisen', 'Jemandem die Haare schneiden', 'Jemanden beruhigen', 'Jemanden loben']);
+  tf('sprache', 1, '„Eitel“ kann bedeuten, dass jemand sehr auf sein Äußeres bedacht ist.', true);
+  tf('sprache', 2, 'Ein Oxymoron verbindet zwei Begriffe, die sich scheinbar widersprechen.', true);
+  tf('sprache', 3, '„Das Gleiche“ und „dasselbe“ bedeuten sprachlich immer exakt dasselbe.', false);
+  es('sprache', 2, 'Wie viele Silben hat das Wort „Schokolade“?', 4, 'Silben');
+  mc('hdr', 2, 'Wie heißt die Hauptstadt von Rohan?', ['Edoras', 'Minas Tirith', 'Osgiliath', 'Bruchtal']);
+  mc('hdr', 2, 'Welcher Gegenstand leuchtet blau, wenn Orks in der Nähe sind?', ['Stich', 'Andúril', 'Glamdring', 'Narsil']);
+  mc('hdr', 3, 'Wie heißt Saurons Festung in Mordor?', ['Barad-dûr', 'Orthanc', 'Minas Morgul', 'Helms Klamm']);
+  tf('hdr', 2, 'Boromir gehört zur Gemeinschaft des Ringes.', true);
+  tf('hdr', 3, 'Im Buch „Der Hobbit“ wird Bilbo von Gandalf begleitet.', true);
+  tf('hdr', 2, 'Die Gemeinschaft verlässt Bruchtal am 25. Dezember des Jahres 3018.', true);
+  mc('hp', 2, 'Welches Haus hat einen Dachs als Wappentier?', ['Hufflepuff', 'Gryffindor', 'Ravenclaw', 'Slytherin']);
+  mc('hp', 2, 'Wie heißt der Zauber, mit dem Türen geöffnet werden?', ['Alohomora', 'Lumos', 'Nox', 'Accio']);
+  mc('hp', 3, 'Welcher Drache tritt im ersten Durchgang des Trimagischen Turniers gegen Harry an?', ['Ungarischer Hornschwanz', 'Chinesischer Feuerball', 'Schwedischer Kurzschnäuzler', 'Gemeiner Walisischer Grünling']);
+  tf('hp', 3, 'Der Elderstab ist eines der Heiligtümer des Todes.', true);
+  es('hp', 3, 'Wie viele Prüfungen muss Harry im Trimagischen Turnier bestehen?', 3, 'Aufgaben');
+  so('hp', 2, 'Sortiere die ersten vier Harry-Potter-Filme nach Kinostart: der älteste zuerst', [['Der Stein der Weisen', 2001], ['Die Kammer des Schreckens', 2002], ['Der Gefangene von Askaban', 2004], ['Der Feuerkelch', 2005]]);
+
+  /* =================== SCHWERE FRAGEN (Profi-Niveau) =================== */
+  mc('allg', 3, 'Wie heißt die Hauptstadt von Myanmar?', ['Naypyidaw', 'Yangon', 'Mandalay', 'Bagan']);
+  mc('allg', 3, 'Welches Land hat als einziges eine Nationalflagge, die weder rechteckig noch quadratisch ist?', ['Nepal', 'Bhutan', 'Schweiz', 'Vatikanstadt']);
+  mc('allg', 3, 'Welche Farbe hat ein Flugschreiber („Black Box“) tatsächlich?', ['Orange', 'Schwarz', 'Silber', 'Rot']);
+  tf('allg', 3, 'Der Eiffelturm ist im Sommer einige Zentimeter höher als im Winter.', true);
+  es('allg', 3, 'Wie viele farbige Felder hat ein klassischer Zauberwürfel (3 × 3 × 3) insgesamt?', 54, 'Felder');
+  es('allg', 3, 'Wie viele Amtssprachen hat die Europäische Union?', 24, 'Sprachen');
+
+  mc('film', 3, 'Welcher Film gewann 1929 als erster den Oscar als bester Film?', ['Wings (Flügel aus Stahl)', 'Casablanca', 'Vom Winde verweht', 'Metropolis']);
+  mc('film', 3, 'Welches Wort flüstert Charles Foster Kane in „Citizen Kane“ als Letztes?', ['Rosebud', 'Xanadu', 'Mother', 'Kane']);
+  mc('film', 3, 'In welchem Film fällt der Satz „Ich glaube, das ist der Beginn einer wunderbaren Freundschaft“?', ['Casablanca', 'Vom Winde verweht', 'Der dritte Mann', 'Frühstück bei Tiffany']);
+  mc('film', 3, 'Wer komponierte die Filmmusik zu „Gladiator“ und „Inception“?', ['Hans Zimmer', 'John Williams', 'Howard Shore', 'James Horner']);
+  mc('film', 2, 'Wie heißt das Raumschiff von Han Solo?', ['Millennium Falke', 'Sternenzerstörer', 'X-Wing', 'Todesstern']);
+  tf('film', 3, 'Alfred Hitchcock hat nie einen Oscar als bester Regisseur gewonnen.', true);
+  es('film', 3, 'In welchem Jahr kam Fritz Langs „Metropolis“ in die Kinos?', 1927, '');
+
+  mc('musik', 3, 'Welche dieser Opern stammt von Giuseppe Verdi?', ['Aida', 'Carmen', 'Tosca', 'Die Fledermaus']);
+  mc('musik', 3, 'Unter welchem Namen traten die Beatles ursprünglich auf?', ['The Quarrymen', 'The Silver Birds', 'The Liverpudlians', 'The Cavern Boys']);
+  mc('musik', 3, 'Welche Instrumente bilden ein klassisches Streichquartett?', ['Zwei Violinen, Bratsche, Cello', 'Violine, Bratsche, Cello, Kontrabass', 'Vier Violinen', 'Violine, Cello, Harfe, Gitarre']);
+  mc('musik', 3, 'Wer spielte 1969 in Woodstock als letzter Künstler die US-Nationalhymne auf der E-Gitarre?', ['Jimi Hendrix', 'Carlos Santana', 'Eric Clapton', 'Jimmy Page']);
+  tf('musik', 3, 'Freddie Mercury wurde auf Sansibar geboren.', true);
+  tf('musik', 3, 'Die Beatles sind nie in Deutschland aufgetreten.', false);
+  es('musik', 3, 'Wie viele Sekunden dauert John Cages Stück „4′33″“?', 273, 'Sekunden');
+
+  mc('wiss', 3, 'Welches ist das häufigste Element im Universum?', ['Wasserstoff', 'Helium', 'Sauerstoff', 'Kohlenstoff']);
+  mc('wiss', 3, 'Welches ist das häufigste Element in der Erdkruste?', ['Sauerstoff', 'Silizium', 'Eisen', 'Aluminium']);
+  mc('wiss', 3, 'Welches menschliche Organ kann sich zu großen Teilen selbst nachbilden?', ['Leber', 'Herz', 'Niere', 'Bauchspeicheldrüse']);
+  mc('wiss', 3, 'Wie heißt der kleinste Knochen des Menschen?', ['Steigbügel', 'Amboss', 'Hammer', 'Kuckucksbein']);
+  mc('wiss', 2, 'Wie lautet die chemische Formel von Kochsalz?', ['NaCl', 'KCl', 'NaOH', 'CaCO₃']);
+  mc('wiss', 3, 'Wie heißt die große Nachbargalaxie der Milchstraße?', ['Andromeda', 'Orion', 'Kassiopeia', 'Sombrero']);
+  tf('wiss', 3, 'Ein Tag auf der Venus dauert länger als ein Venus-Jahr.', true);
+  es('wiss', 3, 'Wie viele Knochen hat ein Neugeborenes ungefähr?', 300, 'Knochen');
+  so('wiss', 3, 'Sortiere die Entdeckungen: die früheste zuerst', [['Röntgenstrahlen', 1895], ['Relativitätstheorie', 1905], ['Penicillin', 1928], ['DNA-Doppelhelix', 1953]]);
+
+  mc('gesch', 3, 'Wer erhielt als erste Frau einen Nobelpreis?', ['Marie Curie', 'Bertha von Suttner', 'Lise Meitner', 'Florence Nightingale']);
+  mc('gesch', 3, 'Unter welchem Kaiser begann der Bau des Kolosseums?', ['Vespasian', 'Nero', 'Augustus', 'Trajan']);
+  mc('gesch', 3, 'In welcher Stadt tagte 1919 die Nationalversammlung, die die erste deutsche Demokratie begründete?', ['Weimar', 'Berlin', 'Frankfurt am Main', 'Bonn']);
+  mc('gesch', 3, 'Welcher Bundeskanzler kniete 1970 in Warschau vor dem Ghetto-Mahnmal nieder?', ['Willy Brandt', 'Helmut Schmidt', 'Konrad Adenauer', 'Kurt Georg Kiesinger']);
+  mc('gesch', 3, 'Wer erreichte 1911 als Erster den Südpol?', ['Roald Amundsen', 'Robert Falcon Scott', 'Ernest Shackleton', 'Fridtjof Nansen']);
+  mc('gesch', 3, 'Welches Land kaufte 1867 Alaska von Russland?', ['Die USA', 'Kanada', 'Großbritannien', 'Japan']);
+  tf('gesch', 3, 'Der Hundertjährige Krieg wurde zwischen England und Frankreich geführt.', true);
+  es('gesch', 3, 'In welchem Jahr endete das Weströmische Reich?', 476, 'n. Chr.');
+  so('gesch', 3, 'Sortiere die Herrscher nach Regierungsbeginn: der früheste zuerst', [['Karl der Große', 768], ['Friedrich Barbarossa', 1152], ['Maria Theresia', 1740], ['Wilhelm II.', 1888]]);
+
+  mc('essen', 3, 'Aus welchem Land stammt der Käse Manchego?', ['Spanien', 'Italien', 'Portugal', 'Mexiko']);
+  mc('essen', 3, 'Welches Obst ist die Hauptzutat einer „Tarte Tatin“?', ['Äpfel', 'Birnen', 'Pflaumen', 'Aprikosen']);
+  mc('essen', 3, 'Was bedeutet „Mise en place“ in der Küche?', ['Alle Zutaten vor dem Kochen bereitstellen', 'Das Anrichten auf dem Teller', 'Das Abschmecken am Schluss', 'Das Reinigen der Küche']);
+  mc('essen', 3, 'Welche Hülsenfrucht wird als „Edamame“ gegessen?', ['Junge Sojabohnen', 'Kichererbsen', 'Kidneybohnen', 'Linsen']);
+  tf('essen', 2, 'Der Kaiserschmarrn stammt aus Österreich.', true);
+  tf('essen', 3, 'Ketchup wurde ursprünglich ohne Tomaten hergestellt.', true);
+
+  mc('gaming', 3, 'Wie hieß Mario in seinem allerersten Spiel „Donkey Kong“?', ['Jumpman', 'Mr. Video', 'Plumber', 'Red Hat']);
+  mc('gaming', 3, 'Wer erfand Tetris?', ['Alexei Paschitnow', 'Shigeru Miyamoto', 'Hideo Kojima', 'Sid Meier']);
+  mc('gaming', 3, 'Welches Unternehmen entwickelte „Pac-Man“?', ['Namco', 'Nintendo', 'Sega', 'Atari']);
+  tf('gaming', 3, 'Nintendo wurde ursprünglich als Hersteller von Spielkarten gegründet.', true);
+  es('gaming', 3, 'In welchem Jahr erschien das erste „Grand Theft Auto“?', 1997, '');
+
+  mc('spiele', 3, 'Aus welchem Land stammt das Brettspiel Go ursprünglich?', ['China', 'Japan', 'Korea', 'Indien']);
+  mc('spiele', 3, 'Wie heißt beim Skat das Spiel, bei dem der Alleinspieler keinen einzigen Stich machen darf?', ['Null', 'Grand', 'Ramsch', 'Schneider']);
+  tf('spiele', 3, 'Monopoly geht auf „The Landlord’s Game“ von Elizabeth Magie zurück.', true);
+  es('spiele', 3, 'Wie viele Felder hat ein Sternhalma-Brett?', 121, 'Felder');
+  es('spiele', 3, 'Wie viele Joker enthält ein klassisches Rommé-Spiel mit zwei Kartensätzen?', 6, 'Joker');
+
+  mc('tiere', 3, 'Welches Landtier ist der nächste lebende Verwandte der Wale?', ['Flusspferd', 'Seekuh', 'Elefant', 'Tapir']);
+  tf('tiere', 2, 'Elefanten können nicht springen.', true);
+  mc('tiere', 3, 'Wie heißt die Wissenschaft von den Fischen?', ['Ichthyologie', 'Ornithologie', 'Entomologie', 'Herpetologie']);
+  tf('tiere', 3, 'Oktopusse können mit ihren Saugnäpfen schmecken.', true);
+  tf('tiere', 2, 'Kamele speichern Wasser in ihren Höckern.', false);
+  es('tiere', 3, 'Wie viel kann das Herz eines Blauwals ungefähr wiegen?', 180, 'kg');
+
+  mc('geo', 3, 'Wie heißt die Hauptstadt von Brasilien?', ['Brasília', 'Rio de Janeiro', 'São Paulo', 'Salvador']);
+  mc('geo', 3, 'Welches Land hat die längste Küstenlinie der Welt?', ['Kanada', 'Australien', 'Russland', 'Indonesien']);
+  mc('geo', 3, 'Welcher Fluss bildet einen großen Teil der Grenze zwischen den USA und Mexiko?', ['Rio Grande', 'Colorado', 'Mississippi', 'Missouri']);
+  mc('geo', 3, 'In welchem Land liegt die Stadt Timbuktu?', ['Mali', 'Niger', 'Marokko', 'Sudan']);
+  tf('geo', 2, 'Die Türkei liegt auf zwei Kontinenten.', true);
+  es('geo', 3, 'Wie viele Zeitzonen hat Russland?', 11, 'Zeitzonen');
+
+  mc('sport', 3, 'Wer schoss im WM-Finale 2014 das Siegtor für Deutschland?', ['Mario Götze', 'Thomas Müller', 'André Schürrle', 'Miroslav Klose']);
+  mc('sport', 2, 'In welcher Sportart wird um den Stanley Cup gespielt?', ['Eishockey', 'Basketball', 'Baseball', 'American Football']);
+  mc('sport', 3, 'Welches Land hat die meisten Fußball-WM-Titel der Männer gewonnen?', ['Brasilien', 'Deutschland', 'Italien', 'Argentinien']);
+  tf('sport', 3, 'Beim Curling führt der sogenannte „Skip“ das Team an.', true);
+  es('sport', 3, 'Wie viele Formel-1-Weltmeistertitel gewann Michael Schumacher?', 7, 'Titel');
+
+  mc('tech', 3, 'Wie hieß der erste funktionsfähige, programmierbare Computer von Konrad Zuse (1941)?', ['Z3', 'ENIAC', 'Colossus', 'Mark I']);
+  mc('tech', 3, 'Wofür steht „HTML“?', ['Hypertext Markup Language', 'High Transfer Machine Language', 'Home Tool Markup Language', 'Hyperlink Text Management Logic']);
+  mc('tech', 3, 'Wer gilt als erste Programmiererin der Welt?', ['Ada Lovelace', 'Grace Hopper', 'Marie Curie', 'Hedy Lamarr']);
+  tf('tech', 3, 'Der Begriff „Spam“ für Werbemüll geht auf einen Sketch von Monty Python zurück.', true);
+  es('tech', 3, 'Aus wie vielen Bit besteht eine IPv4-Adresse?', 32, 'Bit');
+
+  mc('nostalgie', 3, 'Wer sang 2001 den Hit „Can’t Get You Out of My Head“?', ['Kylie Minogue', 'Britney Spears', 'Nelly Furtado', 'Sophie Ellis-Bextor']);
+  mc('nostalgie', 3, 'Welcher Film gewann 2004 den Oscar als bester Film?', ['Der Herr der Ringe: Die Rückkehr des Königs', 'Lost in Translation', 'Master and Commander', 'Mystic River']);
+  tf('nostalgie', 2, 'Der erste iPod hatte einen Touchscreen.', false);
+
+  mc('sprache', 2, 'Was bedeutet „etwas auf die lange Bank schieben“?', ['Etwas aufschieben', 'Etwas teilen', 'Etwas verstecken', 'Etwas verschenken']);
+  mc('sprache', 3, 'Wie nennt man Wörter, die gleich klingen, aber verschieden geschrieben werden (z. B. „Lehre“ – „Leere“)?', ['Homophone', 'Synonyme', 'Antonyme', 'Anagramme']);
+  mc('sprache', 3, 'Was bedeutet „sein Licht unter den Scheffel stellen“?', ['Seine Fähigkeiten bescheiden verbergen', 'Strom sparen', 'Andere bloßstellen', 'Früh schlafen gehen']);
+  tf('sprache', 3, 'Laut Duden darf man sowohl „der Joghurt“ als auch „das Joghurt“ sagen.', true);
+  es('sprache', 3, 'Wie viele Buchstaben hat „Kraftfahrzeughaftpflichtversicherung“?', 36, 'Buchstaben');
+
+  mc('promis', 3, 'Wie heißt das erste Studioalbum von Lady Gaga?', ['The Fame', 'Born This Way', 'Artpop', 'Chromatica']);
+  mc('promis', 3, 'Wer spielte Don Vito Corleone in „Der Pate“ (1972)?', ['Marlon Brando', 'Al Pacino', 'Robert De Niro', 'James Caan']);
+  tf('promis', 3, 'Leonardo DiCaprio spielte als Jugendlicher in der Sitcom „Unser lautes Heim“ mit.', true);
+
+  mc('hdr', 3, 'Unter welchem Namen täuschte Sauron die Elbenschmiede von Eregion?', ['Annatar', 'Melkor', 'Gil-galad', 'Celebrimbor']);
+  mc('hdr', 2, 'Wie heißt Bilbos und später Frodos Wohnhöhle im Auenland?', ['Beutelsend', 'Bockland', 'Hobbingen', 'Krickloch']);
+  es('hdr', 3, 'Wie viele Jahre besaß Gollum den Ring ungefähr?', 478, 'Jahre');
+
+  mc('hp', 3, 'Wie lautet Harry Potters zweiter Vorname?', ['James', 'Arthur', 'Sirius', 'Albus']);
+  mc('hp', 3, 'Wie heißt Hermines Verein zum Schutz der Hauselfen?', ['B.Elfe.R.', 'D.A.', 'U.T.Z.', 'Orden des Phönix']);
+  tf('hp', 3, 'Laut der Prophezeiung hätte auch Neville Longbottom der „Auserwählte“ sein können.', true);
 })();

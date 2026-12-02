@@ -269,7 +269,8 @@ var LET = ['A', 'B', 'C', 'D'];
 var LCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5'];
 var PCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5', '#ffb86b', '#f49ac1', '#d4a373', '#9fd3e6'];
 var TIME = { mc: 20, tf: 15, est: 30, sort: 40, blitz: 10 };
-var JOK = { f: '50:50', k: 'Klauen', s: 'Mischen' };
+var JOK = { f: '50:50', k: 'Klauen', p: 'Spion' };
+var BLITZ = [150, 120, 90, 60];
 var ICONS = {
   krone: '<path d="M3 18h18l1-10-5 4-5-7-5 7-5-4z"/>',
   stern: '<path d="M12 2l3 7 7 .6-5.3 4.6 1.6 7.3L12 17.8 5.7 21.5l1.6-7.3L2 9.6 9 9z"/>',
@@ -292,7 +293,7 @@ var ROUNDS = {
   1: { t: 'Aufwärmen', s: '8 Fragen · je 100 Punkte', r: ['Multiple Choice und Wahr oder Falsch', 'Schnell antworten bringt bis zu 20 % Bonus', 'Joker gibt’s ab jetzt auf dem Handy'] },
   2: { t: 'Die Tafel', s: '12 Felder · 100 bis 300 Punkte', r: ['Ihr wählt abwechselnd ein Feld', 'Der Wähler spielt Heimspiel: richtig +50 %, falsch −50 %', 'Die goldene Spalte ist eine Spezialkategorie'] },
   3: { t: 'Schätzen & Sortieren', s: '6 Aufgaben · je 200 Punkte', r: ['Schätzen: Wer am nächsten dran ist, holt die Punkte', 'Sortieren: Tippt die Begriffe in der richtigen Reihenfolge an', 'Letzte Chance für eure Joker'] },
-  4: { t: 'Blitzrunde', s: '10 Fragen · je 100 Punkte · 10 Sekunden', r: ['Kurz und knackig zum Schluss', 'Keine Joker mehr, nur noch Tempo'] }
+  4: { t: 'Blitzrunde', s: '10 Fragen · bis zu 150 Punkte · 10 Sekunden', r: ['Wer zuerst richtig antwortet, holt 150 Punkte', 'Danach gibt’s 120, 90 und 60 Punkte', 'Falsch gibt 0, egal wie schnell – hier kann man nochmal aufholen!'] }
 };
 
 function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'q' + (h >>> 0).toString(36); }
@@ -338,7 +339,7 @@ function send(ev, payload) { if (ch) ch.send({ type: 'broadcast', event: ev, pay
 /* ===================================================================
    SOUND (nur am Fernseher): Effekte + Lounge-Musik, alles synthetisch
    =================================================================== */
-var AU = { ctx: null, mode: LS.get('cq_snd', 2), duck: 0.15 };
+var AU = { ctx: null, mode: LS.get('cq_snd', 2), duck: 0.3 };
 var SND_LABEL = ['Ton: aus', 'Ton: nur Effekte', 'Ton: Musik + Effekte'];
 function auInit() {
   if (AU.ctx) { if (AU.ctx.state === 'suspended') AU.ctx.resume(); return; }
@@ -359,7 +360,7 @@ function applyMode() {
   AU.fx.gain.setTargetAtTime(AU.mode >= 1 ? 0.55 : 0, t, 0.05);
   AU.mus.gain.setTargetAtTime(AU.mode === 2 ? AU.duck : 0, t, 0.4);
 }
-function setDuck(on) { var d = on ? 0.06 : 0.15; if (d !== AU.duck) { AU.duck = d; applyMode(); } }
+function setDuck(on) { var d = on ? 0.16 : 0.3; if (d !== AU.duck) { AU.duck = d; applyMode(); } }
 function cycleSound() { AU.mode = (AU.mode + 2) % 3; LS.set('cq_snd', AU.mode); auInit(); applyMode(); var b = $('sndBtn'); if (b) b.textContent = SND_LABEL[AU.mode]; }
 function tone(f, t0, dur, type, vol, dest, att, rel) {
   var c = AU.ctx, o = c.createOscillator(), g = c.createGain(); att = att || 0.01; rel = rel || 0.12;
@@ -389,6 +390,7 @@ var SFX = {
     n.forEach(function (f, i) { tone(f, t + d[i], 0.16, 'square', 0.08); tone(f / 2, t + d[i], 0.16, 'triangle', 0.14); });
     [523, 659, 784, 1047].forEach(function (f) { tone(f, t + 1.6, 1.4, 'triangle', 0.1, null, 0.02, 0.8); });
   },
+  coin: function (t) { tone(988, t, 0.08, 'square', 0.12); tone(1319, t + 0.08, 0.35, 'square', 0.12); tone(1976, t + 0.16, 0.3, 'sine', 0.1); },
   zap: function (t) { var o = tone(1500, t, 0.32, 'sawtooth', 0.09); o.frequency.exponentialRampToValueAtTime(180, t + 0.32); },
   drum: function (t) { for (var i = 0; i < 14; i++) noise(t + i * 0.05, 0.045, 0.06 + i * 0.012, 260); noise(t + 0.75, 0.35, 0.3, 120); }
 };
@@ -437,7 +439,7 @@ function confetti() {
    =================================================================== */
 var G = null, tvKey = '', toastId = 0;
 function freshStats() { return { ans: 0, ok: 0, best: 0, fast: null, cat: {}, heim: 0, est: 0, klau: 0 }; }
-function newPlayer(name, av, col) { return { name: name, av: av, col: col, score: 0, streak: 0, online: true, last: null, st: freshStats(), j: 'fks' }; }
+function newPlayer(name, av, col) { return { name: name, av: av, col: col, score: 0, streak: 0, online: true, last: null, st: freshStats(), j: 'fkp' }; }
 
 function tvBoot() {
   if (!QS.length) { $('bootMsg').textContent = 'Fragen konnten nicht geladen werden (fragen.js fehlt?).'; return; }
@@ -515,7 +517,7 @@ function isChoice(q) { return q.t === 'mc' || q.t === 'tf'; }
 function startGame() {
   if (!G.order.length || (G.phase !== 'lobby' && G.phase !== 'podium')) return;
   auInit();
-  G.order.forEach(function (id) { var P = G.players[id]; P.score = 0; P.streak = 0; P.last = null; P.st = freshStats(); P.j = 'fks'; });
+  G.order.forEach(function (id) { var P = G.players[id]; P.score = 0; P.streak = 0; P.last = null; P.st = freshStats(); P.j = 'fkp'; });
   var used = {};
   var has = function (k) { return QS.some(function (q) { return q.k === k; }); };
   var normal = Object.keys(CATS).filter(function (k) { return !isSpez(k) && has(k); });
@@ -529,12 +531,13 @@ function startGame() {
     }) };
   });
   var norm = function (q) { return !isSpez(q.k); };
-  G.R1 = pickN(8, function (q) { return norm(q) && isChoice(q) && q.d <= 2; }, used);
+  G.R1 = pickN(4, function (q) { return norm(q) && isChoice(q) && q.d === 1; }, used).concat(pickN(4, function (q) { return norm(q) && isChoice(q) && q.d === 2; }, used));
+  G.R1 = shuffle(G.R1);
   var sorts = pickN(3, function (q) { return norm(q) && q.t === 'sort'; }, used);
   var ests = pickN(6 - sorts.length, function (q) { return norm(q) && q.t === 'est'; }, used);
   G.R3 = [];
   for (var i = 0; i < 6; i++) { var x = i % 2 ? sorts.shift() : ests.shift(); if (!x) x = ests.shift() || sorts.shift(); if (x) G.R3.push(x); }
-  G.R4 = pickN(10, function (q) { return norm(q) && isChoice(q) && q.d === 1; }, used);
+  G.R4 = shuffle(pickN(5, function (q) { return norm(q) && isChoice(q) && q.d === 1; }, used).concat(pickN(5, function (q) { return norm(q) && isChoice(q) && q.d === 2; }, used)));
   if (G.R4.length < 10) G.R4 = G.R4.concat(pickN(10 - G.R4.length, function (q) { return norm(q) && isChoice(q); }, used));
   G.pickN = 0; G.pod = null;
   roundIntro(1);
@@ -550,7 +553,7 @@ function roundIntro(r) {
 function nextQ() {
   if (G.qn >= G.list.length) { showScores(); return; }
   var q = G.list[G.qn]; G.qn++;
-  ask(q, G.round === 3 ? 200 : 100, G.round === 4 ? TIME.blitz : TIME[q.t], null);
+  ask(q, G.round === 3 ? 200 : G.round === 4 ? 150 : 100, G.round === 4 ? TIME.blitz : TIME[q.t], null);
 }
 
 function nextPick() {
@@ -614,18 +617,15 @@ function onJoker(p) {
     var wrong = shuffle([0, 1, 2, 3].filter(function (i) { return i !== Q.c; })).slice(0, 2);
     G.fx[p.pid] = G.fx[p.pid] || {}; G.fx[p.pid].h = wrong;
     txt = P.name + ' nimmt den 50:50-Joker';
-  } else if (p.type === 'k' || p.type === 's') {
+  } else if (p.type === 'k') {
     if (!T || p.target === p.pid || G.sab[p.target]) return;
-    if (p.type === 's') {
-      if (!isChoice(Q) || G.ans[p.target]) return;
-      var n = Q.opts.length, perm; do { perm = shuffle(Array.apply(null, { length: n }).map(function (_, i) { return i; })); } while (n > 1 && perm.join('') === Array.apply(null, { length: n }).map(function (_, i) { return i; }).join(''));
-      G.fx[p.target] = G.fx[p.target] || {}; G.fx[p.target].p = perm;
-      txt = P.name + ' mischt die Knöpfe von ' + T.name + '!';
-    } else {
-      G.klau.push({ from: p.pid, to: p.target });
-      txt = P.name + ' will bei ' + T.name + ' klauen!';
-    }
+    G.klau.push({ from: p.pid, to: p.target });
     G.sab[p.target] = 1;
+    txt = P.name + ' will bei ' + T.name + ' klauen! Klappt, wenn ' + P.name + ' richtig liegt.';
+  } else if (p.type === 'p') {
+    if (!T || p.target === p.pid || !G.ans[p.target]) return;
+    G.fx[p.pid] = G.fx[p.pid] || {}; G.fx[p.pid].spy = { id: p.target, v: G.ans[p.target].v };
+    txt = P.name + ' spioniert bei ' + T.name + '!';
   } else return;
   P.j = P.j.replace(p.type, '');
   G.ev = { id: ++toastId, t: txt };
@@ -644,7 +644,11 @@ function reveal() {
       if (n >= 3) { var rest = guesses.filter(function (x) { return !win[x.id]; }); if (rest.length) { var b2 = rest[0].d; rest.forEach(function (x) { if (x.d === b2) half[x.id] = 1; }); } }
     }
   }
-  var picks = {}, parts = {};
+  var picks = {}, parts = {}, blitz = {}, rank = [];
+  if (G.round === 4 && isChoice(Q)) {
+    G.order.filter(function (id) { return G.ans[id] && G.ans[id].v === Q.c; }).sort(function (x, y) { return G.ans[x].t - G.ans[y].t; })
+      .forEach(function (id, i) { blitz[id] = { pl: i + 1, pts: BLITZ[Math.min(i, BLITZ.length - 1)] }; rank.push({ id: id, pts: blitz[id].pts }); });
+  }
   G.order.forEach(function (id) {
     var P = G.players[id], a = G.ans[id], ok = false, d = 0, bonus = [], part = null;
     if (a) { picks[id] = a.v; P.st.ans++; }
@@ -655,7 +659,8 @@ function reveal() {
     else ok = !!a && a.v === Q.c;
     if (ok) {
       anyOk = true;
-      if (isChoice(Q)) { var tb = Math.round(base * 0.2 * Math.max(0, G.deadline - a.t) / G.dur / 5) * 5; d = base + tb; if (tb) bonus.push('Tempo +' + tb); }
+      if (blitz[id]) { d = blitz[id].pts; bonus.push('Platz ' + blitz[id].pl + ' der Schnellsten'); }
+      else if (isChoice(Q)) { var tb = Math.round(base * 0.2 * Math.max(0, G.deadline - a.t) / G.dur / 5) * 5; d = base + tb; if (tb) bonus.push('Tempo +' + tb); }
       P.streak++;
       if (P.streak >= 3) { d += 50; bonus.push('Serie +50'); }
       P.st.ok++; if (P.streak > P.st.best) P.st.best = P.streak;
@@ -668,18 +673,23 @@ function reveal() {
     P.last = { ok: ok, half: !!half[id], part: part, d: real, b: bonus, v: a ? a.v : null, qid: Q.id };
   });
   /* Punkteklau auswerten */
+  var klauTxt = [];
   G.klau.forEach(function (k) {
     var A = G.players[k.from], B = G.players[k.to]; if (!A || !B || !A.last || !B.last) return;
-    if (A.last.ok && !B.last.ok) {
-      var amt = Math.min(100, B.score); if (!amt) return;
+    if (A.last.ok) {
+      var amt = Math.min(100, B.score);
+      if (!amt) { A.last.b.push('Klau: bei ' + B.name + ' war nichts zu holen'); klauTxt.push(B.name + ' hatte keine Punkte zum Klauen'); return; }
       B.score -= amt; A.score += amt; A.st.klau += amt;
       A.last.d += amt; A.last.b.push('Klau bei ' + B.name + ' +' + amt);
-      B.last.d -= amt; B.last.b.push(A.name + ' hat ' + amt + ' geklaut');
-    } else A.last.b.push('Klau ging daneben');
+      B.last.d -= amt; B.last.b.push(A.name + ' hat dir ' + amt + ' geklaut');
+      klauTxt.push('Klau geglückt! ' + A.name + ' schnappt sich ' + amt + ' Punkte von ' + B.name);
+    } else { A.last.b.push('Klau daneben, du lagst falsch'); klauTxt.push('Klau daneben! ' + A.name + ' lag falsch'); }
   });
-  G.rev = { c: Q.c, p: picks, g: guesses.map(function (x) { return { id: x.id, v: x.v }; }), part: parts, vals: Q.vals || null, names: Q.names || null };
+  if (klauTxt.length) G.ev = { id: ++toastId, t: klauTxt.join(' · '), klau: 1 };
+  G.rev = { rank: rank, c: Q.c, p: picks, g: guesses.map(function (x) { return { id: x.id, v: x.v }; }), part: parts, vals: Q.vals || null, names: Q.names || null };
   G.phase = 'reveal'; G.deadline = 0; setDuck(false); push();
   sfx(anyOk ? 'ok' : 'bad');
+  if (klauTxt.length) setTimeout(function () { sfx('coin'); }, 900);
   later(Q.t === 'est' || Q.t === 'sort' ? 9500 : 7000, function () { if (G.round === 2) nextPick(); else nextQ(); });
 }
 
@@ -820,7 +830,7 @@ function boardHtml(S) {
 
 function questionHtml(S) {
   var q = S.q, rv = S.ph === 'reveal' ? S.rev : null, h = '';
-  h += '<div class="qhead"><span class="chip">' + esc(q.k) + '</span><span class="chip">' + q.base + ' Punkte</span>' +
+  h += '<div class="qhead"><span class="chip">' + esc(q.k) + '</span><span class="chip">' + (S.r === 4 ? 'bis ' : '') + q.base + ' Punkte</span>' +
     (S.heim ? '<span class="chip h">' + avOf(S, S.heim) + 'Heimspiel: ' + esc(nameOf(S, S.heim)) + '</span>' : '') + '</div>';
   h += '<div class="qtext' + (q.t === 'sort' || q.text.length > 90 ? ' sm' : '') + '">' + esc(q.text) + '</div>';
   if (q.t === 'est') {
@@ -847,6 +857,7 @@ function questionHtml(S) {
       return '<div class="' + cls + '" style="animation-delay:' + (0.35 + i * 0.12) + 's"><span class="L" style="background:' + LCOL[i] + '">' + (q.t === 'tf' ? (i ? '✗' : '✓') : LET[i]) + '</span><span>' + esc(o) + '</span>' + who + '</div>';
     }).join('') + '</div>';
   }
+  if (rv && rv.rank && rv.rank.length) h += '<div class="sres">' + rv.rank.map(function (r, i) { var p = pl(S, r.id); return '<div class="full" style="animation:flyin .4s both ' + (0.4 + i * 0.15) + 's">' + avHtml(p.av, p.c) + (i + 1) + '. ' + esc(p.n) + ' +' + r.pts + '</div>'; }).join('') + '</div>';
   if (!rv) h += '<div class="timer"><i data-timer></i></div>';
   return h;
 }
@@ -908,7 +919,7 @@ function renderPhone() {
   if (S.q && myAns[qid] !== undefined && S.got.indexOf(ME.pid) < 0 && S.ph === 'question') send('ans', { pid: ME.pid, qid: qid, v: myAns[qid] });
   if (ME.lastQ !== qid) { ME.lastQ = qid; ME.jt = null; ME.sortSel = []; ME.estDraft = ''; }
   var fx = (S.fx && S.fx[ME.pid]) || {};
-  var key = [S.ph, S.r, qid, answered ? 1 : 0, S.picker, S.host === ME.pid ? 1 : 0, m.j, JSON.stringify(fx), ME.jt, ME.sortSel.join(','), S.sab.join(','),
+  var key = [S.ph, S.r, qid, answered ? 1 : 0, S.picker, S.host === ME.pid ? 1 : 0, m.j, JSON.stringify(fx), ME.jt, (m.j.indexOf('p') >= 0 && !answered ? S.got.join(',') : ''), ME.sortSel.join(','), S.sab.join(','),
     S.ph === 'lobby' ? S.pl.map(function (p) { return p.n + p.av; }).join(',') : '',
     S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : ''].join('|');
   if (key === viewKey) return;
@@ -969,7 +980,13 @@ function questionPhone(S, m, answered, fx) {
   var q = S.q, h = '';
   h += (S.heim === ME.pid ? '<div><span class="badge">Heimspiel: +50 % / −50 %</span></div>' : '') +
     '<p>' + esc(q.k) + ' · ' + q.base + ' Punkte</p><div><span class="lookup">Lies die Frage am Fernseher</span></div>';
-  if (fx.p && !answered) h += '<div><span class="badge" style="background:var(--sky)">Jemand hat deine Knöpfe gemischt!</span></div>';
+  if (fx.spy) {
+    var sp = pl(S, fx.spy.id), sv = fx.spy.v, stxt;
+    if (q.t === 'est') stxt = 'schätzt ' + fmtV(sv) + ' ' + esc(q.u);
+    else if (q.t === 'sort') stxt = 'sortiert: ' + sv.map(function (i) { return esc(q.o[i]); }).join(' → ');
+    else stxt = 'hat ' + esc(q.t === 'tf' ? q.o[sv] : LET[sv] + ': ' + q.o[sv]) + ' getippt';
+    h += '<div class="resbox ok" style="padding:12px;background:#8fb8de26;border-color:var(--sky)"><b>Spion: ' + esc(sp.n) + '</b> ' + stxt + '</div>';
+  }
   if (answered) {
     var v = myAns[q.id], txt = '';
     if (v !== undefined) {
@@ -981,9 +998,9 @@ function questionPhone(S, m, answered, fx) {
   }
   /* Joker-Auswahl Ziel */
   if (ME.jt) {
-    var targets = S.pl.filter(function (p) { return p.id !== ME.pid && S.sab.indexOf(p.id) < 0 && (ME.jt === 'k' || S.got.indexOf(p.id) < 0); });
-    h += '<h2>' + (ME.jt === 'k' ? 'Bei wem willst du klauen?' : 'Wessen Knöpfe mischen?') + '</h2>' +
-      (ME.jt === 'k' ? '<p>Liegst du richtig und dein Ziel falsch, klaust du 100 Punkte.</p>' : '<p>Die Antwortknöpfe deines Ziels werden durcheinandergewürfelt.</p>') +
+    var targets = S.pl.filter(function (p) { return p.id !== ME.pid && (ME.jt === 'k' ? S.sab.indexOf(p.id) < 0 : S.got.indexOf(p.id) >= 0); });
+    h += '<h2>' + (ME.jt === 'k' ? 'Bei wem willst du klauen?' : 'Bei wem willst du spionieren?') + '</h2>' +
+      (ME.jt === 'k' ? '<p>Liegst du bei dieser Frage richtig, klaust du deinem Ziel 100 Punkte – egal, was es antwortet.</p>' : '<p>Du siehst sofort, was dein Ziel getippt hat. Abschreiben erlaubt!</p>') +
       '<div class="tlist">' + (targets.length ? targets.map(function (p) { return '<button data-tg="' + p.id + '">' + avHtml(p.av, p.c) + esc(p.n) + '</button>'; }).join('') : '<p>Gerade ist niemand verfügbar.</p>') + '</div>' +
       '<button class="pbtn sec" id="jCancel">Abbrechen</button>';
     return h;
@@ -992,7 +1009,10 @@ function questionPhone(S, m, answered, fx) {
   if (S.r <= 3 && m.j) {
     if (m.j.indexOf('f') >= 0 && q.t === 'mc' && !fx.h) jb += '<button class="f" data-j="f">50:50</button>';
     if (m.j.indexOf('k') >= 0 && S.pl.length > 1) jb += '<button class="k" data-j="k">Klauen</button>';
-    if (m.j.indexOf('s') >= 0 && S.pl.length > 1 && (q.t === 'mc' || q.t === 'tf')) jb += '<button class="s" data-j="s">Mischen</button>';
+    if (m.j.indexOf('p') >= 0 && S.pl.length > 1 && !fx.spy) {
+      var spyable = S.got.some(function (id) { return id !== ME.pid; });
+      jb += spyable ? '<button class="s" data-j="p">Spion</button>' : '<button class="s" disabled style="opacity:.45">Spion (wartet, bis jemand antwortet)</button>';
+    }
   }
   if (q.t === 'mc' || q.t === 'tf') {
     var order = fx.p || q.o.map(function (_, i) { return i; }), hid = fx.h || [];
