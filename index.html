@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Funktionstest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0b2e;--bg2:#2b1450;--ink:#fff;--mut:#c9b8e8;--a:#ff3d6e;--b:#2ec4ff;--c:#ffc93c;--d:#3ddc84;--ok:#3ddc84;--bad:#ff3d6e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 50% 0%,#4a1f8a 0%,var(--bg) 70%);color:var(--ink);font:18px/1.45 Rubik,system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;color:#1a0b2e;font-weight:800}
+button:focus-visible{outline:5px solid #fff;outline-offset:4px}
+.hide{display:none!important}
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:22px;text-align:center}
+.big{padding:22px 34px;font-size:24px;background:var(--c);min-width:280px}
+.big.alt{background:var(--b)}
+.mut{color:var(--mut)}
+.status{position:fixed;top:12px;right:14px;font-size:14px;padding:6px 12px;border-radius:99px;background:#0006}
+.status.on{color:var(--ok)}.status.off{color:var(--bad)}
+/* TV */
+#tv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4vw;padding:4vw;min-height:100%;align-items:center}
+.joinbox{background:#fff;color:#1a0b2e;border-radius:28px;padding:28px;text-align:center}
+.joinbox h2{font-size:clamp(28px,3vw,44px)}
+#qr{margin:16px auto;width:min(100%,320px);aspect-ratio:1}
+#qr svg{width:100%;height:100%}
+.code{font-family:'Bowlby One',sans-serif;font-size:clamp(48px,6vw,88px);letter-spacing:.12em;color:var(--a)}
+.url{font-size:15px;word-break:break-all;color:#555}
+.stage h1{font-size:clamp(32px,4vw,60px);margin-bottom:18px}
+.players{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px;min-height:50px}
+.chip{background:var(--bg2);border:2px solid #fff3;padding:8px 16px;border-radius:99px;font-weight:600}
+.chip.ans{border-color:var(--c)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ansrow{border-radius:18px;padding:18px 20px;color:#1a0b2e;font-weight:800;font-size:clamp(20px,2vw,30px);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ansrow small{font-size:.7em;font-weight:600}
+.A{background:var(--a)}.B{background:var(--b)}.C{background:var(--c)}.D{background:var(--d)}
+.log{margin-top:20px;font-size:15px;color:var(--mut);text-align:left;max-height:150px;overflow:auto}
+.tvbtns{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.tvbtns button{padding:14px 22px;font-size:18px;background:#fff}
+/* Phone */
+#phone .wrap{justify-content:flex-start;padding-top:56px}
+input{font:inherit;font-size:22px;padding:16px;border-radius:14px;border:3px solid #fff3;background:#fff;color:#1a0b2e;width:min(100%,340px);text-align:center}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(100%,420px)}
+.pbtns button{aspect-ratio:1;font-family:'Bowlby One',sans-serif;font-size:56px;font-weight:400;box-shadow:0 8px 0 #0005;transition:transform .08s}
+.pbtns button:active{transform:translateY(6px);box-shadow:0 2px 0 #0005}
+.pbtns button.sel{outline:6px solid #fff}
+.ping{font-size:15px}
+@media(max-width:800px){#tv{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="conn" class="status off hide">● getrennt</div>
+
+<!-- Startauswahl -->
+<section id="start" class="wrap">
+  <h1 style="font-size:clamp(40px,7vw,80px)">Quiz-Funktionstest</h1>
+  <p class="mut">Testet, ob Fernseher und Handys live miteinander reden.</p>
+  <button class="big" id="btnTv">📺 Das hier ist der Fernseher</button>
+  <button class="big alt" id="btnPhone">📱 Ich spiele mit dem Handy</button>
+  <p class="mut" id="libmsg">Lade…</p>
+</section>
+
+<!-- TV -->
+<section id="tv" class="hide">
+  <div class="joinbox">
+    <h2>Mitspielen!</h2>
+    <div id="qr"></div>
+    <div>Raumcode</div>
+    <div class="code" id="tvCode">----</div>
+    <div class="url" id="tvUrl"></div>
+  </div>
+  <div class="stage">
+    <h1 id="tvQ">Testfrage: Welcher Knopf ist dein Lieblingsknopf?</h1>
+    <div class="mut">Mitspieler (<span id="pCount">0</span>)</div>
+    <div class="players" id="players"><span class="mut">Noch niemand da – QR-Code scannen.</span></div>
+    <div class="grid4" id="tally"></div>
+    <div class="tvbtns">
+      <button id="btnReset">Neue Runde</button>
+    </div>
+    <div class="log" id="log"></div>
+  </div>
+</section>
+
+<!-- Phone -->
+<section id="phone" class="hide">
+  <div class="wrap" id="pJoin">
+    <h1 style="font-size:40px">Beitreten</h1>
+    <input id="inCode" maxlength="4" placeholder="CODE" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em">
+    <input id="inName" maxlength="14" placeholder="Dein Name" autocomplete="off">
+    <button class="big" id="btnJoin">Los geht's</button>
+    <p class="mut" id="pErr"></p>
+  </div>
+  <div class="wrap hide" id="pPlay">
+    <h2 id="pHello" style="font-size:30px"></h2>
+    <p class="mut" id="pMsg">Tipp auf einen Knopf – er sollte sofort auf dem Fernseher erscheinen.</p>
+    <div class="pbtns">
+      <button class="A" data-a="A">A</button><button class="B" data-a="B">B</button>
+      <button class="C" data-a="C">C</button><button class="D" data-a="D">D</button>
+    </div>
+    <p class="ping mut" id="pPing">Verzögerung: –</p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(function(){
+var SB_URL='https://ecxnoyrnsozvfbbgzhuu.supabase.co';
+var SB_KEY='sb_publishable_dJAiYEcRWJbt0DQiaznLIQ_b7tTECNh';
+var $=function(id){return document.getElementById(id)};
+var sb=null, ch=null;
+var LET=['A','B','C','D'];
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function show(id){['start','tv','phone'].forEach(function(s){$(s).classList.toggle('hide',s!==id)})}
+function setConn(on){var c=$('conn');c.classList.remove('hide');c.className='status '+(on?'on':'off');c.textContent=on?'● verbunden':'● getrennt'}
+
+try{
+  sb=window.supabase.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:20}}});
+  $('libmsg').textContent='Bereit.';
+}catch(e){$('libmsg').textContent='Fehler beim Laden: '+e.message}
+
+function joinChannel(code,key,onReady){
+  ch=sb.channel('quiztest-'+code,{config:{broadcast:{self:false},presence:{key:key}}});
+  return ch;
+}
+
+/* ---------- TV ---------- */
+function startTv(){
+  show('tv');
+  var code='';var chars='ABCDEFGHJKLMNPQRSTUVWXYZ';
+  for(var i=0;i<4;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+  var url=location.origin+location.pathname+'?code='+code;
+  $('tvCode').textContent=code;$('tvUrl').textContent=url;
+  try{var qr=qrcode(0,'M');qr.addData(url);qr.make();$('qr').innerHTML=qr.createSvgTag({cellSize:8,margin:2,scalable:true});}catch(e){$('qr').textContent='QR-Fehler'}
+  var answers={};var players={};
+  function render(){
+    var names=Object.keys(players);
+    $('pCount').textContent=names.length;
+    $('players').innerHTML=names.length?names.map(function(k){return '<span class="chip'+(answers[k]?' ans':'')+'">'+esc(players[k])+(answers[k]?' ✓':'')+'</span>'}).join(''):'<span class="mut">Noch niemand da – QR-Code scannen.</span>';
+    $('tally').innerHTML=LET.map(function(l){
+      var who=Object.keys(answers).filter(function(k){return answers[k]===l}).map(function(k){return esc(players[k]||'?')});
+      return '<div class="ansrow '+l+'"><span>'+l+'</span><small>'+(who.join(', ')||'–')+'</small></div>';
+    }).join('');
+  }
+  function log(t){var d=new Date();$('log').insertAdjacentHTML('afterbegin','<div>'+d.toLocaleTimeString()+' – '+esc(t)+'</div>')}
+  render();
+  joinChannel(code,'tv');
+  ch.on('presence',{event:'sync'},function(){
+    var st=ch.presenceState();players={};
+    Object.keys(st).forEach(function(k){if(k!=='tv'&&st[k][0])players[k]=st[k][0].name});
+    render();
+  });
+  ch.on('presence',{event:'join'},function(p){if(p.key!=='tv'&&p.newPresences[0])log(p.newPresences[0].name+' ist beigetreten')});
+  ch.on('presence',{event:'leave'},function(p){if(p.key!=='tv'&&p.leftPresences[0])log(p.leftPresences[0].name+' ist weg')});
+  ch.on('broadcast',{event:'answer'},function(m){
+    var p=m.payload;answers[p.id]=p.a;if(!players[p.id])players[p.id]=p.name;render();
+    log(p.name+' hat '+p.a+' gedrückt');
+  });
+  ch.on('broadcast',{event:'ping'},function(m){ch.send({type:'broadcast',event:'pong',payload:m.payload})});
+  ch.subscribe(function(s){setConn(s==='SUBSCRIBED');if(s==='SUBSCRIBED'){ch.track({name:'TV'});log('Fernseher verbunden, Raum '+code)}});
+  $('btnReset').onclick=function(){answers={};render();ch.send({type:'broadcast',event:'reset',payload:{}});log('Neue Runde gestartet')};
+}
+
+/* ---------- Phone ---------- */
+function startPhone(code){
+  show('phone');
+  if(code)$('inCode').value=code;
+  try{$('inName').value=localStorage.getItem('qt_name')||''}catch(e){}
+  ($('inName').value?$('btnJoin'):(code?$('inName'):$('inCode'))).focus();
+  $('btnJoin').onclick=function(){
+    var c=$('inCode').value.trim().toUpperCase(),n=$('inName').value.trim();
+    if(c.length!==4){$('pErr').textContent='Der Code hat 4 Buchstaben.';return}
+    if(!n){$('pErr').textContent='Bitte einen Namen eingeben.';return}
+    try{localStorage.setItem('qt_name',n)}catch(e){}
+    var id='p'+Math.random().toString(36).slice(2,9);
+    $('pErr').textContent='Verbinde…';
+    joinChannel(c,id);
+    ch.on('broadcast',{event:'reset'},function(){
+      document.querySelectorAll('.pbtns button').forEach(function(b){b.classList.remove('sel')});
+      $('pMsg').textContent='Neue Runde! Tipp wieder auf einen Knopf.';
+      if(navigator.vibrate)navigator.vibrate(80);
+    });
+    ch.on('broadcast',{event:'pong'},function(m){
+      if(m.payload.id===id)$('pPing').textContent='Verzögerung Handy → TV → Handy: '+(Date.now()-m.payload.t)+' ms';
+    });
+    ch.subscribe(function(s){
+      setConn(s==='SUBSCRIBED');
+      if(s==='SUBSCRIBED'){
+        ch.track({name:n});
+        $('pJoin').classList.add('hide');$('pPlay').classList.remove('hide');
+        $('pHello').textContent='Hi '+n+'!';
+      }else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){$('pErr').textContent='Verbindung fehlgeschlagen ('+s+').'}
+    });
+    document.querySelectorAll('.pbtns button').forEach(function(b){
+      b.onclick=function(){
+        document.querySelectorAll('.pbtns button').forEach(function(x){x.classList.remove('sel')});
+        b.classList.add('sel');
+        if(navigator.vibrate)navigator.vibrate(30);
+        ch.send({type:'broadcast',event:'answer',payload:{id:id,name:n,a:b.dataset.a}});
+        ch.send({type:'broadcast',event:'ping',payload:{id:id,t:Date.now()}});
+        $('pMsg').textContent='Gesendet: '+b.dataset.a+' – steht das jetzt auf dem Fernseher?';
+      };
+    });
+  };
+}
+
+$('btnTv').onclick=startTv;
+$('btnPhone').onclick=function(){startPhone('')};
+var m=location.search.match(/code=([A-Za-z]{4})/);
+if(m)startPhone(m[1].toUpperCase()); else $('btnTv').focus();
+})();
+</script>
+</body>
+</html>
