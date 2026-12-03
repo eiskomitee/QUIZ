@@ -116,10 +116,6 @@ body.tv{font-size:clamp(14px,1.25vw,44px)}
 .opt.ok:after{content:"✓";position:absolute;right:-.4em;top:-.5em;background:#fff;color:var(--ok);border-radius:50%;width:1.3em;height:1.3em;display:flex;align-items:center;justify-content:center;font-size:.9em;font-weight:800;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 .opt.no{opacity:.32;transform:scale(.97);animation:none}
 .rv .qtext,.rv .qhead{animation:none}
-@keyframes qin{0%{transform:translateY(.4em)}100%{transform:none}}
-@keyframes qin2{0%{transform:translateY(.6em) scale(.96)}100%{transform:none}}
-body.tv .qhead,body.tv .qtext{animation-name:qin}
-body.tv .opt:not(.ok):not(.no),body.tv .clue,body.tv .estbox,body.tv .sitem,body.tv .bc.v{animation-name:qin2}
 .timer{height:.75em;background:var(--bg2);border-radius:99px;overflow:hidden}
 .timer i{display:block;height:100%;width:100%;background:var(--peach);border-radius:99px;transform-origin:left;transition:background .3s}
 .timer.hurry i{background:var(--coral)}.timer.hurry{animation:pulse .5s ease-in-out infinite alternate}
