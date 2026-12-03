@@ -47,8 +47,6 @@ section{position:relative;z-index:1}
 body.tv{font-size:clamp(14px,1.25vw,44px)}
 #tv{height:100vh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;position:relative}
 /* OLED-Schutz: Logo und Punkteleiste etwas gedämpft, Bildschirmschoner bei Stillstand */
-.tvhead .logo{opacity:.75}
-.strip{opacity:.88}
 #saver{position:fixed;inset:0;z-index:40;background:#000;display:none}
 #axel{position:fixed;left:-3vh;bottom:0;height:24vh;aspect-ratio:700/512;z-index:30;pointer-events:none;transform:translateY(105%);transition:transform .45s ease-in-out}
 #axel.on{transform:translateY(0)}
@@ -372,7 +370,7 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 <div class="confetti" id="confetti"></div>
 
 <script src="fragen.js"></script>
-<script src="stimme.js"></script>
+<!-- stimme.js vorübergehend aus (LG-Test) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
