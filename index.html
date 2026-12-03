@@ -419,13 +419,14 @@ var MODES = {
   brett: { t: 'Treffer-Brett', s: '3 Bretter · jeder Treffer mehr wert', mus: 1, nj: 1, r: ['10 Begriffe – 6 oder 7 davon passen zur Frage', 'Ihr tippt reihum einen Begriff an, wer hinten liegt, fängt an', 'Treffer bringen 50, 75, 100 … Punkte. Daneben oder zu langsam: raus für dieses Brett'] },
   poker: { t: 'Zahlen-Poker', s: '5 Schätzfragen · Einsatz 50, 100 oder 200', mus: 1, nj: 1, r: ['Erst setzen (10 Sekunden), dann schätzen (25 Sekunden)', 'Am nächsten dran: Einsatz doppelt zurück – alle anderen verlieren ihren Einsatz', 'Genau getroffen bringt +100 extra. Wer unsicher ist, setzt lieber wenig!'] },
   nenner: { t: 'Der gemeinsame Nenner', s: '6 Rätsel · je 200 Punkte', mus: 1, r: ['Vier Hinweise auf einmal – was haben sie gemeinsam?', 'Mal eine Person oder Sache, mal ein Wort, das überall passt', 'Schnell sein bringt bis zu 20 % Bonus'] },
+  fan: { t: 'Fan-Check', s: 'Fragen aus euren Wunschkategorien · 200 / 100 Punkte', mus: 1, nj: 1, r: ['Jeder bekommt Fragen aus seiner Wunschkategorie – nur der Fan antwortet', 'Alle anderen tippen: Weiß er’s oder blamiert er sich?', 'Fan richtig: 200 Punkte · richtig getippt: 100 Punkte'] },
   blitz: { t: 'Blitzrunde', s: '10 Fragen · bis zu 150 Punkte · 10 Sekunden', mus: 2, nj: 1, r: ['Wer zuerst richtig antwortet, holt 150 Punkte', 'Danach gibt’s 120, 90 und 60 Punkte', 'Falsch gibt 0, egal wie schnell – hier kann man nochmal aufholen!'] }
 };
-var MODE_KEYS = ['warm', 'tafel', 'schaetz', 'poker', 'hinweis', 'nenner', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett', 'blitz'];
-var POOL = ['tafel', 'schaetz', 'poker', 'hinweis', 'nenner', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett'];
+var MODE_KEYS = ['warm', 'tafel', 'schaetz', 'poker', 'hinweis', 'nenner', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett', 'fan', 'blitz'];
+var POOL = ['tafel', 'schaetz', 'poker', 'hinweis', 'nenner', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett', 'fan'];
 var DEF_PLAN = ['warm', 'zufall', 'zufall', 'blitz'];
 var PRESETS = { kurz: ['warm', 'zufall', 'blitz'], normal: ['warm', 'zufall', 'zufall', 'blitz'], gross: ['warm', 'zufall', 'zufall', 'zufall', 'zufall', 'blitz'] };
-var MINUTES = { warm: 4, tafel: 9, schaetz: 5, hinweis: 5, hoeher: 4, leiter: 4, luege: 4, zuordnen: 5, brett: 6, blitz: 3, poker: 5, nenner: 4, zufall: 5 };
+var MINUTES = { warm: 4, tafel: 9, schaetz: 5, hinweis: 5, hoeher: 4, leiter: 4, luege: 4, zuordnen: 5, brett: 6, blitz: 3, poker: 5, nenner: 4, fan: 4, zufall: 5 };
 var POKER_BETS = [50, 100, 200], POKER_BET = 10000, POKER_EST = 25000;
 function planMin(p) { return p.reduce(function (a, m) { return a + (MINUTES[m] || 5); }, 0); }
 var BR_TURN = 15000;
@@ -863,6 +864,7 @@ function snap() {
     vt: G.vote ? { id: G.vote.id, act: G.vote.act, by: G.vote.by, yes: Object.keys(G.vote.yes), rem: Math.max(0, G.vote.end - Date.now()) } : null,
     got: Object.keys(G.ans), fx: G.fx, sab: Object.keys(G.sab), ev: G.ev,
     cfg: { off: Object.keys(G.cfg.off), plan: G.cfg.plan, vo: VO.on ? 1 : 0 },
+    fan: G.mode === 'fan' ? G.fan : null,
     pl: G.order.map(function (id) { var p = G.players[id]; return { id: id, n: p.name, av: p.av, c: p.col, s: p.score, o: p.online, l: p.last, j: p.j, w: p.wish || '', lad: p.lad || 0, cd: p.mcd && p.mcd > Date.now() ? 1 : 0 }; })
   };
   if (G.mode === 'tafel') { s.qn = 12 - boardLeft().length; s.qt = 12; } else if (G.list) { s.qn = G.qn; s.qt = G.list.length; }
@@ -946,12 +948,15 @@ function startGame() {
     if (!free.length) free = shuffle(POOL.filter(function (x) { return x !== modes[i - 1]; }));
     modes[i] = free[0];
   }
-  G.modes = modes; G.board = null; G.L = {};
+  G.modes = modes; G.board = null; G.L = {}; G.FAN = {};
   /* Ab 5 Runden gibt es jeden Joker zweimal */
   if (modes.length >= 5) G.order.forEach(function (id) { G.players[id].j = 'ffkkpp'; });
   var avoid = {}, prev = [];
   modes.forEach(function (m, i) { if (m === 'tafel') { var b = buildBoard(used, prev); G.L[i + 1] = { board: b }; b.forEach(function (c) { avoid[c.k] = 1; prev.push(c.k); }); } });
-  modes.forEach(function (m, i) { if (m !== 'tafel') G.L[i + 1] = buildList(m, used, norm, avoid); });
+  modes.forEach(function (m, i) {
+    if (m === 'fan') { var fb = buildFan(used); G.L[i + 1] = fb.q; G.FAN[i + 1] = fb.f; }
+    else if (m !== 'tafel') G.L[i + 1] = buildList(m, used, norm, avoid);
+  });
   G.pod = null; G.lead = null;
   say('spiel_start', 3);
   roundIntro(1);
@@ -991,6 +996,26 @@ function pickSpread(ds, f, used, avoid) {
   return out;
 }
 
+/* Fan-Check: jeder Spieler bekommt Fragen aus seiner Wunschkategorie (sonst zugelost), abwechselnd, Schwierigkeit steigt */
+function buildFan(used) {
+  var off = G.cfg.off, ids = G.order.slice(), per = ids.length <= 2 ? 3 : 2, ds = per === 3 ? [2, 2, 3] : [2, 3];
+  var avail = function (k) { return CATS[k] && !off[k] && QS.filter(function (q) { return q.k === k && isChoice(q) && !used[q.id]; }).length >= per; };
+  var pool = shuffle(SPEZ.filter(avail)), out = [], fans = [], took = {};
+  ids.forEach(function (id) {
+    var P = G.players[id], w = P.wish;
+    if (w && avail(w)) { P.fanK = w; P.fanR = 0; }
+    else { var free = pool.filter(function (k) { return !took[k]; }); P.fanK = (free.length ? free : pool)[0] || null; P.fanR = 1; }
+    if (P.fanK) took[P.fanK] = 1;
+  });
+  for (var j = 0; j < per; j++) ids.forEach(function (id) {
+    var k = G.players[id].fanK; if (!k) return;
+    var f = function (x) { return x.k === k && isChoice(x); };
+    var q = pickN(1, function (x) { return f(x) && x.d === ds[j]; }, used)[0] || pickN(1, f, used)[0];
+    if (q) { out.push(q); fans.push(id); }
+  });
+  return { q: out, f: fans };
+}
+
 function buildList(m, used, norm, avoid) {
   var ch = function (q) { return norm(q) && isChoice(q); };
   if (m === 'warm') return shuffle(pickSpread([1, 1, 1, 1, 2, 2, 2, 2], ch, used, avoid));
@@ -1020,7 +1045,7 @@ function buildList(m, used, norm, avoid) {
 }
 
 function roundIntro(r) {
-  G.round = r; G.mode = G.modes[r - 1]; G.q = null; G.deadline = 0; G.dur = 0; G.picker = null; G.heim = null; G.rev = null; G.ans = {}; G.fx = {}; G.sab = {}; G.klau = []; G.pickQ = [];
+  G.round = r; G.mode = G.modes[r - 1]; G.fan = null; G.q = null; G.deadline = 0; G.dur = 0; G.picker = null; G.heim = null; G.rev = null; G.ans = {}; G.fx = {}; G.sab = {}; G.klau = []; G.pickQ = [];
   G.qn = 0; G.list = G.mode === 'tafel' ? null : G.L[r]; G.bs = null; G.pk = null;
   if (G.mode === 'tafel') G.board = G.L[r].board;
   musStyle(MODES[G.mode].mus);
@@ -1043,7 +1068,13 @@ function nextQ() {
   else if (m === 'luege' || m === 'zuordnen' || m === 'nenner') base = 200;
   else if (m === 'poker') { base = 0; secs = POKER_EST / 1000; bl = 'Zahlen-Poker ' + G.qn + ' von ' + G.list.length; }
   else if (m === 'brett') { bl = 'Brett ' + G.qn + ' von ' + G.list.length + ' · Treffer: 50, 75, 100 …'; secs = 15; }
-  if (G.qn > 1 && m !== 'blitz' && m !== 'brett' && m !== 'hoeher' && m !== 'poker') say('frage_naechste', 1, 0.25, 0);
+  else if (m === 'fan') {
+    G.fan = (G.FAN[G.round] || [])[G.qn - 1] || null; var FP = G.players[G.fan];
+    if (!FP || !FP.online) { nextQ(); return; }
+    base = 200; bl = 'Fan-Check: ' + FP.name + (FP.fanR ? ' (zugelost)' : '');
+    if (G.qn > 1) setTimeout(function () { say('fan_tippen', 1, 0.5, 0); }, 1500);
+  }
+  if (G.qn > 1 && m !== 'blitz' && m !== 'brett' && m !== 'hoeher' && m !== 'poker' && m !== 'fan') say('frage_naechste', 1, 0.25, 0);
   ask(q, base, secs, null, bl);
 }
 
@@ -1252,7 +1283,23 @@ function reveal() {
     G.order.filter(function (id) { return G.ans[id] && G.ans[id].v === Q.c; }).sort(function (x, y) { return G.ans[x].t - G.ans[y].t; })
       .forEach(function (id, i) { blitz[id] = { pl: i + 1, pts: BLITZ[Math.min(i, BLITZ.length - 1)] }; rank.push({ id: id, pts: blitz[id].pts }); });
   }
+  var fanOk = false, tips = {};
+  if (G.mode === 'fan') { var FA = G.ans[G.fan]; fanOk = !!FA && FA.v === Q.c; }
   G.order.forEach(function (id) {
+    if (G.mode === 'fan') {
+      var P2 = G.players[id], a2 = G.ans[id], d2 = 0, ok2 = false, b2 = [], isFan = id === G.fan;
+      if (isFan) {
+        if (a2) { picks[id] = a2.v; P2.st.ans++; }
+        ok2 = fanOk;
+        if (ok2) { d2 = 200; b2.push('Fan-Check bestanden'); P2.st.ok++; anyOk = true; } else b2.push(a2 ? 'Fan-Check vergeigt' : 'Keine Antwort');
+      } else if (a2) {
+        tips[id] = a2.v; ok2 = (a2.v === 1) === fanOk;
+        if (ok2) { d2 = 100; b2.push('Richtig getippt'); anyOk = true; } else b2.push('Falsch getippt');
+      } else b2.push('Nicht getippt');
+      P2.score += d2; if (d2) P2.st.cat[Q.k] = (P2.st.cat[Q.k] || 0) + d2;
+      P2.last = { ok: ok2, d: d2, b: b2, v: a2 ? a2.v : null, qid: Q.id, tip: isFan ? 0 : 1 };
+      return;
+    }
     var P = G.players[id], a = G.ans[id], ok = false, d = 0, bonus = [], part = null;
     if (a) { picks[id] = a.v; P.st.ans++; }
     if (Q.t === 'est' && G.pk) {
@@ -1303,6 +1350,7 @@ function reveal() {
   if (klauTxt.length) G.ev = { id: ++toastId, t: klauTxt.join(' · '), klau: 1 };
   var lvs = {}; if (Q.t === 'hint') Object.keys(G.ans).forEach(function (id) { lvs[id] = G.ans[id].lv; });
   G.rev = { rank: rank, c: Q.c, p: picks, g: guesses.map(function (x) { return { id: x.id, v: x.v }; }), part: parts, vals: Q.vals || null, names: Q.names || null, lv: lvs, bets: G.pk ? G.pk.b : null };
+  if (G.mode === 'fan') { G.rev.tips = tips; G.rev.fan = G.fan; G.rev.fok = fanOk ? 1 : 0; }
   G.phase = 'reveal'; G.deadline = 0; setDuck(false); push();
   sfx(anyOk ? 'ok' : 'bad');
   revealVoice(Q, guesses);
@@ -1312,6 +1360,7 @@ function reveal() {
 
 /* Axel bei der Auflösung: genau ein Kommentar, danach ggf. das Klau-Ergebnis */
 function revealVoice(Q, guesses) {
+  if (G.mode === 'fan') { var ok = G.rev && G.rev.fok, g = ok ? 'fan_liefert' : 'fan_blamiert'; if (VO.groups[g]) say(g, 2); else if (ok) say('richtig', 2, 0.8); return; }
   var on = G.order.filter(function (id) { return G.players[id].online || G.ans[id]; });
   var okIds = on.filter(function (id) { return G.players[id].last && G.players[id].last.ok; });
   var g = null;
@@ -1390,7 +1439,7 @@ function avOf(S, id, cls) { var p = pl(S, id); return avHtml(p.av, p.c, cls); }
 
 function stripHtml(S, anim) {
   return S.pl.map(function (p) {
-    var cls = 'pc' + (p.o ? '' : ' off') + ((S.ph === 'pick' || S.ph === 'picked') && S.picker === p.id || (S.heim === p.id && (S.ph === 'question' || S.ph === 'reveal')) || (S.bs && S.ph === 'question' && S.bs.turn === p.id) ? ' act' : '') + (S.bs && S.bs.out.indexOf(p.id) >= 0 && S.ph === 'question' ? ' off' : '');
+    var cls = 'pc' + (p.o ? '' : ' off') + ((S.ph === 'pick' || S.ph === 'picked') && S.picker === p.id || ((S.heim === p.id || S.fan === p.id) && (S.ph === 'question' || S.ph === 'reveal')) || (S.bs && S.ph === 'question' && S.bs.turn === p.id) ? ' act' : '') + (S.bs && S.bs.out.indexOf(p.id) >= 0 && S.ph === 'question' ? ' off' : '');
     var extra = '', answered = S.ph === 'question' && S.got.indexOf(p.id) >= 0, fresh = answered && !G.prevGot[p.id];
     if (answered) extra = '<span class="chk' + (fresh ? ' pop' : '') + '">✓</span>';
     var st = '';
@@ -1514,6 +1563,7 @@ function questionHtml(S) {
   var q = S.q, rv = S.ph === 'reveal' ? S.rev : null, h = '';
   h += '<div class="qhead"><span class="chip">' + esc(q.k) + '</span><span class="chip">' + esc(q.bl) + '</span>' +
     (S.heim ? '<span class="chip h">' + avOf(S, S.heim) + 'Heimspiel: ' + esc(nameOf(S, S.heim)) + '</span>' : '') +
+    (S.fan ? '<span class="chip h big">' + avOf(S, S.fan) + esc(nameOf(S, S.fan)) + ' muss liefern!</span>' : '') +
     (q.t === 'hint' && !rv ? '<span class="chip h big">Jetzt: ' + q.pts + ' Punkte</span>' : '') + '</div>';
   h += '<div class="qtext' + (q.t === 'sort' || q.t === 'hint' || q.text.length > 90 ? ' sm' : '') + '">' + esc(q.text) + '</div>';
   if (q.t === 'hint') {
@@ -1576,6 +1626,15 @@ function questionHtml(S) {
     h += optsHtml(S, q, rv, q.clu ? ' nn' : '');
   }
   if (S.md === 'leiter') h += ladderHtml(S);
+  if (S.fan && S.pl.length > 1) {
+    var tp = S.pl.filter(function (p) { return p.id !== S.fan; });
+    h += '<div class="sres">' + (rv ? '<div class="' + (rv.fok ? 'full' : '') + '" style="font-weight:800">' + esc(nameOf(S, S.fan)) + (rv.fok ? ' hat geliefert! +200' : ' hat sich blamiert!') + '</div>' : '') +
+      tp.map(function (p) {
+        var t = rv ? (rv.tips || {})[p.id] : null, did = S.got.indexOf(p.id) >= 0;
+        var txt = rv ? (t === undefined ? 'nicht getippt' : t ? 'tippt: schafft es' : 'tippt: blamiert sich') + (p.l && p.l.ok ? ' ✓ +100' : '') : (did ? 'hat getippt ✓' : 'tippt noch …');
+        return '<div class="' + (rv && p.l && p.l.ok ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + txt + '</div>';
+      }).join('') + '</div>';
+  }
   if (rv && rv.rank && rv.rank.length) h += '<div class="sres">' + rv.rank.map(function (r, i) { var p = pl(S, r.id); return '<div class="full" style="animation:flyin .4s both ' + (0.4 + i * 0.15) + 's">' + avHtml(p.av, p.c) + (i + 1) + '. ' + esc(p.n) + ' +' + r.pts + '</div>'; }).join('') + '</div>';
   if (!rv) h += '<div class="timer"><i data-timer></i></div>';
   return h;
@@ -1707,7 +1766,8 @@ function renderPhone() {
         break;
       }
       h = '<div class="resbox ' + (good ? 'ok' : 'no') + '">';
-      if (l.ok) h += '<div class="res ok">' + (S.md === 'poker' ? 'Gewonnen!' : 'Richtig!') + '</div>';
+      if (l.tip) h += '<div class="res ' + (l.ok ? 'ok' : 'no') + '" style="font-size:40px">' + (l.v === null || l.v === undefined ? 'Nicht getippt' : l.ok ? 'Gut getippt!' : 'Falsch getippt') + '</div>';
+      else if (l.ok) h += '<div class="res ok">' + (S.md === 'poker' ? 'Gewonnen!' : 'Richtig!') + '</div>';
       else if (l.half) h += '<div class="res ok" style="font-size:42px">Knapp dran!</div>';
       else if (l.part) h += '<div class="res ' + (l.d > 0 ? 'ok' : 'no') + '" style="font-size:42px">' + l.part + ' von 4</div>';
       else h += '<div class="res no">' + (l.v === null || l.v === undefined ? 'Zu spät!' : S.md === 'poker' ? 'Verzockt!' : 'Leider falsch') + '</div>';
@@ -1777,6 +1837,14 @@ function questionPhone(S, m, answered, fx) {
     else stxt = 'hat ' + esc(q.t === 'tf' || q.t === 'ho' ? q.o[sv] : LET[sv] + ': ' + q.o[sv]) + ' getippt';
     h += '<div class="resbox ok" style="padding:12px;background:#8fb8de26;border-color:var(--sky)"><b>Spion: ' + esc(sp.n) + '</b> ' + stxt + '</div>';
   }
+  if (S.fan && S.fan !== ME.pid) {
+    var fnm = esc(nameOf(S, S.fan));
+    if (answered) return h + '<h2 style="color:var(--okl)">Tipp ist drin ✓</h2><p>Du tippst: ' + fnm + (myAns[q.id] ? ' schafft es.' : ' blamiert sich.') + '</p><p>Mal sehen …</p><div class="ptimer"><i data-timer></i></div>';
+    return h + '<div style="font-size:30px">' + avOf(S, S.fan) + '</div><h2>Weiß ' + fnm + ' das?</h2><p>' + esc(q.text) + '</p>' +
+      '<div class="pans tf"><button data-a="1" style="background:var(--ok)">Schafft es ✓</button><button data-a="0" style="background:#c0504d">Blamiert sich ✗</button></div>' +
+      '<p>Richtig getippt: 100 Punkte</p><div class="ptimer"><i data-timer></i></div>';
+  }
+  if (S.fan === ME.pid && !answered) h += '<div><span class="badge">Dein Fan-Check! Nur du antwortest · 200 Punkte</span></div>';
   if (q.t === 'est' && S.pk) {
     if (S.pk.st === 'bet') {
       var hasB = S.pk.b.indexOf(ME.pid) >= 0;
