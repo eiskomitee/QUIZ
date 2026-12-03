@@ -224,6 +224,77 @@ input:focus{outline:none;border-color:var(--peach)}
 .ptimer i{display:block;height:100%;background:var(--peach);transform-origin:left}
 .ptimer.hurry i{background:var(--coral)}
 .err{color:#ffb4b4;min-height:1.4em}
+/* Lobby-Zusätze */
+.lp .one small{font-size:.62em;color:var(--mustard);font-weight:700;max-width:9em;text-align:center;line-height:1.1}
+.lcfg{font-size:1.05em;color:var(--mut);margin:-.4em 0 1.2em;line-height:1.4}
+.lcfg b{color:var(--ink)}
+.bc.h{flex-direction:column;gap:.15em}
+.bc.h .wv{display:flex;gap:.2em;justify-content:center}.bc.h .wv .av{font-size:.5em}
+/* Hinweis-Jagd */
+.chip.big{font-size:1.35em}
+.hintwrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.4em;align-items:start}
+.hints{display:flex;flex-direction:column;gap:.45em}
+.hint{background:var(--bg2);border:.13em solid var(--line);border-radius:.8em;padding:.4em .9em .4em .45em;font-size:1.5em;font-weight:700;display:flex;gap:.65em;align-items:center;line-height:1.2}
+.hint .n{font-family:'Baloo 2',sans-serif;font-weight:800;width:1.5em;height:1.5em;border-radius:50%;background:var(--peach);color:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
+.hint .p{margin-left:auto;color:var(--mut);font-size:.75em;white-space:nowrap}
+.hint.nw{animation:flyin .5s cubic-bezier(.3,1.3,.5,1) both;border-color:var(--peach)}
+.hint.gh{opacity:.28;border-style:dashed}
+.opts.col{grid-template-columns:1fr;gap:.6em}
+.opts.col .opt{font-size:1.5em;min-height:2.4em;padding:.45em .9em}
+.still .opt{animation:none}
+/* Mehr oder weniger */
+.cmpw{align-self:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:3.4em;line-height:1;color:var(--bg);background:var(--mustard);padding:.15em .7em;border-radius:.4em;letter-spacing:.04em;animation:zoom .5s cubic-bezier(.3,1.5,.5,1) both;box-shadow:0 .15em 0 #a8802a}
+.rv .cmpw{animation:none}
+.cmpp{align-self:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;color:var(--bg);background:var(--mustard);padding:2px 18px;border-radius:12px;margin:0 auto}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1.2em;align-items:stretch}
+.dcard{background:var(--bg2);border:.15em solid var(--line);border-top-width:.6em;border-radius:1.1em;padding:1em;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35em;min-height:12em;animation:flyin .5s cubic-bezier(.3,1.3,.5,1) both;transition:all .45s;position:relative}
+.dcard .nm{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:3em;line-height:1.05;text-wrap:balance}
+.dcard .val{font-size:2em;font-weight:800;color:var(--okl);animation:zoom .5s both .2s}
+.dcard .who{display:flex;gap:.2em;justify-content:center}.dcard .who .av{font-size:.8em}
+.dcard.ok{background:var(--ok);border-color:var(--okl);color:#fff;transform:scale(1.03);box-shadow:0 0 0 .25em #2fbf7155,0 .6em 1.6em #0006;animation:none}
+.dcard.ok .val{color:#fff}
+.dcard.no{opacity:.6;transform:scale(.97);animation:none}.dcard.no .nm{opacity:.6}
+.vs{align-self:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:2.2em;color:var(--mustard)}
+/* Leiter */
+.ladder{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.35em;align-items:end}
+.rung{background:var(--bg2);border:.1em solid var(--line);border-radius:.6em;text-align:center;padding:.2em .15em;display:flex;flex-direction:column;justify-content:flex-end;gap:.15em}
+.rung b{font-family:'Baloo 2',sans-serif;color:var(--mustard);font-size:1.05em;line-height:1}
+.rung.st b{color:var(--mut)}
+.rung span{display:flex;flex-wrap:wrap;justify-content:center;gap:.1em;min-height:1.4em}.rung .av{font-size:.62em}
+.rung.top{border-color:var(--mustard)}
+/* Lüge, Zuordnen, Treffer-Brett */
+.opts.lie .opt{font-size:1.45em;min-height:2.3em;padding:.4em .9em}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:1.5em}.match>div{display:flex;flex-direction:column;gap:.4em}
+.brturn{display:flex;align-items:center;gap:.5em;font-size:1.9em;font-weight:800;animation:fadeup .4s both}.brturn .av{font-size:.7em}.brturn b{color:var(--peach)}
+.brgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7em}
+.bri{background:var(--bg2);border:.15em solid var(--line);border-radius:.9em;min-height:4.6em;padding:.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;text-align:center;font-weight:800;font-size:1.35em;line-height:1.1;transition:all .4s;animation:flyin .4s both}
+.bri .av{font-size:.65em}
+.bri.hit{background:var(--ok);border-color:var(--okl);color:#fff;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.bri.miss{background:var(--bad);border-color:#ff9a9a;color:#fff;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.bri.open{border-color:var(--ok);color:var(--okl);border-style:dashed}
+.bri.dim{opacity:.35}
+.brp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.brp button{background:var(--ink);font-size:16px;padding:12px 6px;min-height:58px;line-height:1.15}
+.brp button.hit{background:var(--ok);color:#fff}.brp button.miss{background:var(--bad);color:#fff}
+.matchp{display:grid;gap:8px;text-align:left}
+.matchp .row{display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:12px;padding:10px;border:2px solid transparent;font-weight:700}
+.matchp .row.act{border-color:var(--peach)}
+.matchp .row .r{margin-left:auto;color:var(--okl)}
+.matchp .row .L{font-family:'Baloo 2';font-weight:800;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--bg);flex:none}
+.pans.lie button{font-size:16px;min-height:56px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}.presets button{font-size:14px;padding:9px 10px;background:var(--bg3);color:var(--ink);flex:1}
+.presets button.on{background:var(--peach);color:var(--bg)}
+/* Handy-Zusätze */
+select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px solid var(--line);background:var(--ink);color:var(--bg);width:100%;font-weight:700}
+.wl{font-size:14px;color:var(--mut);font-weight:800;margin-bottom:-8px}
+.setbox{background:var(--bg2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.setbox h3{font-size:19px;color:var(--peach)}
+.prow{display:flex;align-items:center;gap:8px}.prow span{width:72px;font-weight:800;font-size:14px;flex:none}.prow select{padding:8px;font-size:15px}
+.catg{display:flex;flex-wrap:wrap;gap:6px}
+.catg button{font-size:13px;padding:7px 10px;background:var(--ok);color:#fff}
+.catg button.off{background:var(--bg3);color:var(--mut);text-decoration:line-through}
+.pans.ho button{font-size:21px;min-height:120px;text-align:center;line-height:1.15}
+.prank small{color:var(--mustard);font-size:12px;display:block}
 @media(max-width:900px){body.tv{font-size:12px}.lobby{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -268,7 +339,7 @@ function isSpez(k) { return SPEZ.indexOf(k) >= 0; }
 var LET = ['A', 'B', 'C', 'D'];
 var LCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5'];
 var PCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5', '#ffb86b', '#f49ac1', '#d4a373', '#9fd3e6'];
-var TIME = { mc: 20, tf: 15, est: 30, sort: 40, blitz: 10 };
+var TIME = { mc: 20, tf: 15, est: 30, sort: 40, blitz: 10, ho: 12, lie: 25, match: 45 };
 var JOK = { f: '50:50', k: 'Klauen', p: 'Spion' };
 var BLITZ = [150, 120, 90, 60];
 var ICONS = {
@@ -289,15 +360,44 @@ var ICONS = {
   mond: '<path d="M15 2a9 9 0 1 0 7 13A8 8 0 0 1 15 2z"/>'
 };
 var ICON_KEYS = Object.keys(ICONS);
-var ROUNDS = {
-  1: { t: 'Aufwärmen', s: '8 Fragen · je 100 Punkte', r: ['Multiple Choice und Wahr oder Falsch', 'Schnell antworten bringt bis zu 20 % Bonus', 'Joker gibt’s ab jetzt auf dem Handy'] },
-  2: { t: 'Die Tafel', s: '12 Felder · 100 bis 300 Punkte', r: ['Ihr wählt abwechselnd ein Feld', 'Der Wähler spielt Heimspiel: richtig +50 %, falsch −50 %', 'Die goldene Spalte ist eine Spezialkategorie'] },
-  3: { t: 'Schätzen & Sortieren', s: '6 Aufgaben · je 200 Punkte', r: ['Schätzen: Wer am nächsten dran ist, holt die Punkte', 'Sortieren: Tippt die Begriffe in der richtigen Reihenfolge an', 'Letzte Chance für eure Joker'] },
-  4: { t: 'Blitzrunde', s: '10 Fragen · bis zu 150 Punkte · 10 Sekunden', r: ['Wer zuerst richtig antwortet, holt 150 Punkte', 'Danach gibt’s 120, 90 und 60 Punkte', 'Falsch gibt 0, egal wie schnell – hier kann man nochmal aufholen!'] }
+var MODES = {
+  warm: { t: 'Aufwärmen', s: '8 Fragen · je 100 Punkte', mus: 0, r: ['Multiple Choice und Wahr oder Falsch, quer durch alle Kategorien', 'Schnell antworten bringt bis zu 20 % Bonus', 'Joker gibt’s ab jetzt auf dem Handy'] },
+  tafel: { t: 'Die Tafel', s: '12 Felder · 100 bis 300 Punkte', mus: 0, r: ['Eure Wunschkategorien liegen auf der Tafel', 'Wer hinten liegt, wählt zuerst – jeder kommt gleich oft dran', 'Der Wähler spielt Heimspiel: richtig +50 %, falsch −50 %'] },
+  schaetz: { t: 'Schätzen & Sortieren', s: '6 Aufgaben · je 200 Punkte', mus: 1, r: ['Schätzen: Wer am nächsten dran ist, holt die Punkte', 'Sortieren: Tippt die Begriffe in der richtigen Reihenfolge an', 'Ab 3 Spielern gibt’s für Platz 2 die halben Punkte'] },
+  hinweis: { t: 'Hinweis-Jagd', s: '6 Rätsel · bis zu 300 Punkte', mus: 1, r: ['Alle 6 Sekunden kommt ein neuer Hinweis', 'Je früher du richtig tippst, desto mehr Punkte: 300 – 250 – 200 – 150 – 100', 'Nur ein Versuch: Falsch getippt gibt 0'] },
+  hoeher: { t: 'Mehr oder weniger', s: '10 Duelle · erst 100, dann 200 Punkte', mus: 2, r: ['Zwei Dinge, eine Frage: schwerer, länger, älter, schneller …?', 'Lies genau – manchmal wird nach dem Kleineren gefragt!', 'Schnell sein bringt Bonus, ab Duell 6 gibt’s doppelte Punkte'] },
+  leiter: { t: 'Die Leiter', s: '8 Fragen · jede Stufe mehr wert', mus: 0, r: ['Richtig: eine Stufe hoch und deren Punkte kassieren (50 bis 400)', 'Falsch oder keine Antwort: eine Stufe runter', 'Die Fragen werden immer schwerer'] },
+  luege: { t: '3 Wahrheiten, 1 Lüge', s: '6 Themen · je 200 Punkte', mus: 1, r: ['Vier Aussagen zu einem Thema – drei stimmen, eine ist gelogen', 'Findet die Lüge!', 'Schnell sein bringt bis zu 20 % Bonus'] },
+  zuordnen: { t: 'Zuordnen', s: '6 Aufgaben · je 200 Punkte', mus: 0, r: ['Vier Paare gehören zusammen – ordnet sie richtig zu', 'Auf dem Handy wählst du für jeden Begriff das passende Gegenstück', 'Jedes richtige Paar bringt ein Viertel der Punkte'] },
+  brett: { t: 'Treffer-Brett', s: '3 Bretter · jeder Treffer mehr wert', mus: 1, nj: 1, r: ['10 Begriffe – 6 oder 7 davon passen zur Frage', 'Ihr tippt reihum einen Begriff an, wer hinten liegt, fängt an', 'Treffer bringen 50, 75, 100 … Punkte. Daneben oder zu langsam: raus für dieses Brett'] },
+  blitz: { t: 'Blitzrunde', s: '10 Fragen · bis zu 150 Punkte · 10 Sekunden', mus: 2, nj: 1, r: ['Wer zuerst richtig antwortet, holt 150 Punkte', 'Danach gibt’s 120, 90 und 60 Punkte', 'Falsch gibt 0, egal wie schnell – hier kann man nochmal aufholen!'] }
 };
+var MODE_KEYS = ['warm', 'tafel', 'schaetz', 'hinweis', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett', 'blitz'];
+var POOL = ['tafel', 'schaetz', 'hinweis', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett'];
+var DEF_PLAN = ['warm', 'zufall', 'zufall', 'blitz'];
+var PRESETS = { kurz: ['warm', 'zufall', 'blitz'], normal: ['warm', 'zufall', 'zufall', 'blitz'], gross: ['warm', 'zufall', 'zufall', 'zufall', 'zufall', 'blitz'] };
+var MINUTES = { warm: 4, tafel: 9, schaetz: 5, hinweis: 5, hoeher: 4, leiter: 4, luege: 4, zuordnen: 5, brett: 6, blitz: 3, zufall: 5 };
+function planMin(p) { return p.reduce(function (a, m) { return a + (MINUTES[m] || 5); }, 0); }
+var BR_TURN = 15000;
+/* Vergleichswort und Vergleichsart einer Duell-Frage */
+var CMP = [['nördlich', 'ort'], ['südlich', 'ort'], ['weiter von', 'ort'], ['näher', 'ort'], ['früher', 'zeit'], ['später', 'zeit'], ['zuerst', 'zeit'], ['älter', 'zeit'], ['jünger', 'zeit'],
+  ['schwerer', 'gewicht'], ['leichter', 'gewicht'], ['wiegt', 'gewicht'], ['länger', 'laenge'], ['kürzer', 'laenge'], ['Spannweite', 'laenge'], ['schneller', 'tempo'], ['langsamer', 'tempo'],
+  ['höher', 'hoehe'], ['niedriger', 'hoehe'], ['tiefer', 'hoehe'], ['flacher', 'hoehe'], ['heißer', 'temp'], ['kühler', 'temp'], ['kälter', 'temp'], ['wärmer', 'temp'], ['Temperatur', 'temp'],
+  ['härter', 'menge'], ['stärker', 'menge'], ['schwächer', 'menge'], ['weicher', 'menge'], ['breiter', 'laenge'], ['größer', 'groesse'], ['kleiner', 'groesse'], ['größere', 'groesse'], ['kleinere', 'groesse'], ['mehr', 'menge'], ['weniger', 'menge'], ['schärfer', 'menge'], ['milder', 'menge'], ['Dichte', 'menge'], ['Lebenserwartung', 'zeit']];
+function cmpFind(q) { var t = String(q).toLowerCase(); for (var i = 0; i < CMP.length; i++) if (t.indexOf(CMP[i][0].toLowerCase()) >= 0) return CMP[i]; return null; }
+function cmpWord(q) {
+  var t = String(q).toLowerCase(), skip = ['spannweite', 'dichte', 'temperatur', 'lebenserwartung'];
+  for (var i = 0; i < CMP.length; i++) { var w = CMP[i][0].toLowerCase(); if (skip.indexOf(w) < 0 && t.indexOf(w) >= 0) { if (w === 'weiter von') w = 'weiter weg'; if (w === 'wiegt') w = 'schwerer'; return w.toUpperCase() + '?'; } }
+  return '';
+}
+function cmpType(q) { var c = cmpFind(Array.isArray(q.q) ? q.q[0] : q.q); return c ? c[1] : 'sonst'; }
+var LEITER = [50, 100, 150, 200, 250, 300, 350, 400];
+var HINT_PTS = [300, 250, 200, 150, 100], HINT_MS = 6000;
+function cleanPlan(p) { if (!Array.isArray(p) || p.length < 2) p = DEF_PLAN; return p.slice(0, 8).map(function (m) { return m === 'zufall' || MODES[m] ? m : 'zufall'; }); }
+function planName(m) { return m === 'zufall' ? 'Zufall' : MODES[m].t; }
 
 function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'q' + (h >>> 0).toString(36); }
-QS.forEach(function (q) { q.id = hash(q.k + '|' + q.t + '|' + q.q + '|' + (q.items ? q.items[0][0] : '')); });
+QS.forEach(function (q) { q.id = hash(q.k + '|' + q.t + '|' + q.q + '|' + (q.items ? q.items[0][0] : q.t === 'hint' ? q.a : q.t === 'ho' ? q.a[0] + '/' + q.b[0] : q.t === 'lie' ? q.a[0] : q.t === 'match' ? q.p[0][0] : q.t === 'br' ? q.r[0] : '')); });
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -395,22 +495,35 @@ var SFX = {
   drum: function (t) { for (var i = 0; i < 14; i++) noise(t + i * 0.05, 0.045, 0.06 + i * 0.012, 260); noise(t + 0.75, 0.35, 0.3, 120); }
 };
 function sfx(n) { if (!AU.ctx || AU.mode < 1) return; try { SFX[n](AU.ctx.currentTime + 0.01); } catch (e) {} }
-/* Lounge-Musik: Fmaj7 – Em7 – Dm7 – Cmaj7, 82 BPM, weiche Pads, Bass, Rascheln */
-var MUS = { bpm: 82, step: 0, next: 0 };
-var CHORDS = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]], BASS = [41, 40, 38, 36];
+/* Musik: drei Stile – 0 Lounge-Groove, 1 Spannung, 2 Tempo. Pads, Bass, Beat, Glitzer */
+var STY = [
+  { bpm: 100, ch: [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]], bs: [41, 40, 38, 36], bp: [0, 3, 4, 7], kick: [0, 3, 4], kv: 0.28, sn: [2, 6], snv: 0.07, hat: 1, stab: [], arp: 0.4 },
+  { bpm: 94, ch: [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 60], [55, 59, 62, 67]], bs: [45, 41, 36, 43], bp: [0, 1, 2, 3, 4, 5, 6, 7], kick: [0, 4], kv: 0.26, sn: [6], snv: 0.07, hat: 1, stab: [3, 7], arp: 0.3, soft: 1 },
+  { bpm: 124, ch: [[48, 52, 55, 60], [47, 50, 55, 59], [45, 48, 52, 57], [45, 48, 53, 57]], bs: [36, 43, 45, 41], bp: [1, 3, 5, 7], kick: [0, 2, 4, 6], kv: 0.32, sn: [2, 6], snv: 0.09, hat: 2, stab: [1, 5], arp: 0.45, oct: 1 }
+];
+var MUS = { sty: 0, step: 0, next: 0 };
 function mf(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+function musStyle(n) { MUS.sty = n || 0; }
 function musicStart() { MUS.next = AU.ctx.currentTime + 0.3; setInterval(musicTick, 120); }
+function kick(t, v) {
+  var c = AU.ctx, o = c.createOscillator(), g = c.createGain();
+  o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.11);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+  o.connect(g); g.connect(AU.mus); o.start(t); o.stop(t + 0.32);
+}
 function musicTick() {
   if (!AU.ctx || AU.mode < 2) { if (AU.ctx) MUS.next = AU.ctx.currentTime + 0.2; return; }
-  var c = AU.ctx, e8 = 60 / MUS.bpm / 2;
+  var c = AU.ctx, Y = STY[MUS.sty] || STY[0], e8 = 60 / Y.bpm / 2;
   if (MUS.next < c.currentTime) MUS.next = c.currentTime + 0.05;
   while (MUS.next < c.currentTime + 0.5) {
-    var s = MUS.step, t = MUS.next, bar = Math.floor(s / 8) % 4, e = s % 8;
-    if (e === 0) CHORDS[bar].forEach(function (m) { tone(mf(m), t, e8 * 7, 'triangle', 0.045, AU.mus, 0.3, 0.7); tone(mf(m + 12), t, e8 * 6, 'sine', 0.018, AU.mus, 0.4, 0.6); });
-    if (e === 0 || e === 3 || e === 4) tone(mf(BASS[bar]), t, e8 * 1.4, 'sine', 0.16, AU.mus, 0.01, 0.15);
-    if (e % 2 === 1) noise(t, 0.03, 0.035, 7500, AU.mus);
-    if (e === 2 || e === 6) noise(t, 0.09, 0.05, 1700, AU.mus);
-    if ((e === 5 || e === 7) && Math.random() < 0.35) tone(mf(CHORDS[bar][Math.floor(Math.random() * 4)] + 24), t, 0.2, 'sine', 0.028, AU.mus, 0.01, 0.5);
+    var s = MUS.step, t = MUS.next, bar = Math.floor(s / 8) % 4, e = s % 8, ch = Y.ch[bar];
+    if (e === 0) ch.forEach(function (m) { tone(mf(m), t, e8 * 7, 'triangle', 0.038, AU.mus, 0.15, 0.6); tone(mf(m + 12), t, e8 * 6, 'sine', 0.014, AU.mus, 0.25, 0.5); });
+    if (Y.stab.indexOf(e) >= 0) ch.slice(1).forEach(function (m) { tone(mf(m + 12), t, e8 * 0.45, 'square', 0.011, AU.mus, 0.005, 0.08); });
+    if (Y.bp.indexOf(e) >= 0) tone(mf(Y.bs[bar] + (Y.oct && e % 2 ? 12 : 0)), t, e8 * 0.85, 'triangle', Y.soft ? 0.14 : 0.2, AU.mus, 0.01, 0.1);
+    if (Y.kick.indexOf(e) >= 0) kick(t, Y.kv);
+    if (Y.sn.indexOf(e) >= 0) { noise(t, 0.13, Y.snv, 1900, AU.mus); noise(t, 0.05, Y.snv * 0.6, 5000, AU.mus); }
+    if (Y.hat === 2 || e % 2 === 1) noise(t, 0.03, e % 2 ? 0.04 : 0.022, 8000, AU.mus);
+    if (e % 2 === 1 && Math.random() < Y.arp) tone(mf(ch[Math.floor(Math.random() * 4)] + 24), t, 0.16, 'sine', 0.03, AU.mus, 0.01, 0.4);
     MUS.step++; MUS.next += e8;
   }
 }
@@ -438,8 +551,13 @@ function confetti() {
    FERNSEHER (Spielleitung)
    =================================================================== */
 var G = null, tvKey = '', toastId = 0;
-function freshStats() { return { ans: 0, ok: 0, best: 0, fast: null, cat: {}, heim: 0, est: 0, klau: 0 }; }
-function newPlayer(name, av, col) { return { name: name, av: av, col: col, score: 0, streak: 0, online: true, last: null, st: freshStats(), j: 'fkp' }; }
+function loadCfg() {
+  var c = LS.get('cq_cfg', null) || {}, off = {};
+  Object.keys(c.off || {}).forEach(function (k) { if (CATS[k]) off[k] = 1; });
+  return { off: off, plan: cleanPlan(c.plan) };
+}
+function freshStats() { return { ans: 0, ok: 0, best: 0, fast: null, cat: {}, heim: 0, est: 0, klau: 0, lad: 0 }; }
+function newPlayer(name, av, col) { return { name: name, av: av, col: col, score: 0, streak: 0, lad: 0, wish: '', online: true, last: null, st: freshStats(), j: 'fkp' }; }
 
 function tvBoot() {
   if (!QS.length) { $('bootMsg').textContent = 'Fragen konnten nicht geladen werden (fragen.js fehlt?).'; return; }
@@ -450,13 +568,15 @@ function tvBoot() {
   var url = location.origin + location.pathname + '?code=' + code, qr = '';
   try { var q = qrcode(0, 'M'); q.addData(url); q.make(); qr = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); } catch (e) { qr = '<p>QR-Fehler</p>'; }
   G = { code: code, url: url, qr: qr, phase: 'lobby', players: {}, order: [], round: 0, list: null, qn: 0, board: null, pickN: 0, picker: null, pickCell: null,
-    q: null, ans: {}, dur: 0, deadline: 0, base: 0, heim: null, rev: null, pod: null, tid: 0, fx: {}, sab: {}, klau: [], ev: null, prevGot: {}, countFrom: null };
+    q: null, ans: {}, dur: 0, deadline: 0, base: 0, heim: null, rev: null, pod: null, tid: 0, fx: {}, sab: {}, klau: [], ev: null, prevGot: {}, countFrom: null,
+    modes: [], mode: null, L: {}, pickQ: [], hl: 0, ht: 0, bl: '', cfg: loadCfg() };
   client();
   ch = sb.channel('couchquiz-' + code, { config: { broadcast: { self: false }, presence: { key: 'tv' } } });
   ch.on('broadcast', { event: 'hello' }, function (m) { onHello(m.payload); });
   ch.on('broadcast', { event: 'ans' }, function (m) { onAns(m.payload); });
   ch.on('broadcast', { event: 'pick' }, function (m) { onPick(m.payload); });
   ch.on('broadcast', { event: 'jok' }, function (m) { onJoker(m.payload); });
+  ch.on('broadcast', { event: 'cfg' }, function (m) { onCfg(m.payload); });
   ch.on('broadcast', { event: 'start' }, function (m) { if (m.payload && m.payload.pid === G.order[0]) startGame(); });
   ch.on('presence', { event: 'sync' }, function () {
     var st = ch.presenceState();
@@ -475,17 +595,32 @@ function boardLeft() { var l = []; if (G.board) G.board.forEach(function (c, ci)
 
 function snap() {
   var s = {
-    ph: G.phase, r: G.round, host: G.order[0] || null, picker: G.picker, heim: G.heim, pc: G.pickCell,
+    ph: G.phase, r: G.round, md: G.mode, nr: G.modes.length, mds: G.modes, host: G.order[0] || null, picker: G.picker, heim: G.heim, pc: G.pickCell,
     rem: G.deadline ? Math.max(0, G.deadline - Date.now()) : 0, dur: G.dur,
     got: Object.keys(G.ans), fx: G.fx, sab: Object.keys(G.sab), ev: G.ev,
-    pl: G.order.map(function (id) { var p = G.players[id]; return { id: id, n: p.name, av: p.av, c: p.col, s: p.score, o: p.online, l: p.last, j: p.j }; })
+    cfg: { off: Object.keys(G.cfg.off), plan: G.cfg.plan },
+    pl: G.order.map(function (id) { var p = G.players[id]; return { id: id, n: p.name, av: p.av, c: p.col, s: p.score, o: p.online, l: p.last, j: p.j, w: p.wish || '', lad: p.lad || 0 }; })
   };
-  if (G.round === 2) { s.qn = 12 - boardLeft().length; s.qt = 12; } else if (G.list) { s.qn = G.qn; s.qt = G.list.length; }
-  if (G.q) s.q = { id: G.q.id, t: G.q.t, text: G.q.q, o: G.q.opts || null, u: G.q.u || '', k: CATS[G.q.k] || '', base: G.base };
+  if (G.mode === 'tafel') { s.qn = 12 - boardLeft().length; s.qt = 12; } else if (G.list) { s.qn = G.qn; s.qt = G.list.length; }
+  if (G.q) {
+    s.q = { id: G.q.id, t: G.q.t, text: G.q.q, o: G.q.opts || null, u: G.q.u || '', k: CATS[G.q.k] || '', base: G.base, bl: G.bl };
+    if (G.q.o2) s.q.o2 = G.q.o2;
+    if (G.q.cw) s.q.cw = G.q.cw;
+    if (G.bs) s.bs = { h: G.bs.h, m: G.bs.m, out: Object.keys(G.bs.out), turn: G.bs.turn };
+    if (G.q.t === 'hint') { s.hl = G.hl; s.q.h = G.q.hints.slice(0, G.hl); s.q.hn = G.q.hints.length; s.q.pts = HINT_PTS[Math.max(0, G.hl - 1)]; }
+  }
   if (G.phase === 'reveal') s.rev = G.rev;
-  if (G.board && G.round === 2) s.bd = G.board.map(function (c) { return { k: CATS[c.k], s: isSpez(c.k) ? 1 : 0, c: c.cells.map(function (x) { return x.done ? 1 : 0; }) }; });
+  if (G.board && G.mode === 'tafel') s.bd = G.board.map(function (c) { return { k: CATS[c.k], s: isSpez(c.k) ? 1 : 0, w: c.w, c: c.cells.map(function (x) { return x.done ? 1 : 0; }) }; });
   if (G.phase === 'podium') s.pod = G.pod;
   return s;
+}
+
+function onCfg(p) {
+  if (!p || p.pid !== G.order[0] || (G.phase !== 'lobby' && G.phase !== 'podium')) return;
+  var off = {}; (p.off || []).forEach(function (k) { if (CATS[k]) off[k] = 1; });
+  var on = Object.keys(CATS).filter(function (k) { return !isSpez(k) && !off[k]; });
+  if (on.length < 4) return;
+  G.cfg = { off: off, plan: cleanPlan(p.plan) }; LS.set('cq_cfg', G.cfg); push();
 }
 
 function onHello(p) {
@@ -498,6 +633,7 @@ function onHello(p) {
     P = G.players[p.pid] = newPlayer(name, av, PCOL[G.order.length % PCOL.length]); G.order.push(p.pid);
     sfx('pop'); P.isNew = true;
   } else { P.name = name; P.av = av; }
+  P.wish = CATS[p.wish] ? p.wish : '';
   P.online = true;
   push();
 }
@@ -517,49 +653,113 @@ function isChoice(q) { return q.t === 'mc' || q.t === 'tf'; }
 function startGame() {
   if (!G.order.length || (G.phase !== 'lobby' && G.phase !== 'podium')) return;
   auInit();
-  G.order.forEach(function (id) { var P = G.players[id]; P.score = 0; P.streak = 0; P.last = null; P.st = freshStats(); P.j = 'fkp'; });
-  var used = {};
-  var has = function (k) { return QS.some(function (q) { return q.k === k; }); };
-  var normal = Object.keys(CATS).filter(function (k) { return !isSpez(k) && has(k); });
-  var spez = SPEZ.filter(has);
-  var cats = shuffle(normal).slice(0, spez.length ? 3 : 4);
-  if (spez.length) cats = shuffle(cats.concat([spez[Math.floor(Math.random() * spez.length)]]));
-  G.board = cats.map(function (k) {
-    return { k: k, cells: [1, 2, 3].map(function (d) {
-      var q = pickN(1, function (x) { return x.k === k && x.d === d && x.t !== 'sort'; }, used)[0] || pickN(1, function (x) { return x.k === k; }, used)[0];
-      return { q: q, done: !q };
-    }) };
-  });
-  var norm = function (q) { return !isSpez(q.k); };
-  G.R1 = pickN(4, function (q) { return norm(q) && isChoice(q) && q.d === 1; }, used).concat(pickN(4, function (q) { return norm(q) && isChoice(q) && q.d === 2; }, used));
-  G.R1 = shuffle(G.R1);
-  var sorts = pickN(3, function (q) { return norm(q) && q.t === 'sort'; }, used);
-  var ests = pickN(6 - sorts.length, function (q) { return norm(q) && q.t === 'est'; }, used);
-  G.R3 = [];
-  for (var i = 0; i < 6; i++) { var x = i % 2 ? sorts.shift() : ests.shift(); if (!x) x = ests.shift() || sorts.shift(); if (x) G.R3.push(x); }
-  G.R4 = shuffle(pickN(5, function (q) { return norm(q) && isChoice(q) && q.d === 1; }, used).concat(pickN(5, function (q) { return norm(q) && isChoice(q) && q.d === 2; }, used)));
-  if (G.R4.length < 10) G.R4 = G.R4.concat(pickN(10 - G.R4.length, function (q) { return norm(q) && isChoice(q); }, used));
-  G.pickN = 0; G.pod = null;
+  G.order.forEach(function (id) { var P = G.players[id]; P.score = 0; P.streak = 0; P.lad = 0; P.last = null; P.st = freshStats(); P.j = 'fkp'; });
+  var used = {}, off = G.cfg.off;
+  var norm = function (q) { return !isSpez(q.k) && !off[q.k]; };
+  /* Ablauf auflösen: feste Modi übernehmen, „Zufall“ und Doppelte zufällig aus dem Pool füllen */
+  var modes = G.cfg.plan.slice();
+  for (var i = 0; i < modes.length; i++) if (modes[i] === 'zufall') {
+    var free = shuffle(POOL.filter(function (x) { return modes.indexOf(x) < 0; }));
+    if (!free.length) free = shuffle(POOL.filter(function (x) { return x !== modes[i - 1]; }));
+    modes[i] = free[0];
+  }
+  G.modes = modes; G.board = null; G.L = {};
+  var avoid = {}, prev = [];
+  modes.forEach(function (m, i) { if (m === 'tafel') { var b = buildBoard(used, prev); G.L[i + 1] = { board: b }; b.forEach(function (c) { avoid[c.k] = 1; prev.push(c.k); }); } });
+  modes.forEach(function (m, i) { if (m !== 'tafel') G.L[i + 1] = buildList(m, used, norm, avoid); });
+  G.pod = null;
   roundIntro(1);
 }
 
+function buildBoard(used, prev) {
+  var off = G.cfg.off;
+  var tq = function (x) { return isChoice(x) || x.t === 'est'; };
+  var has = function (k) { return QS.some(function (q) { return q.k === k && tq(q); }); };
+  var wishes = [];
+  G.order.forEach(function (id) { var w = G.players[id].wish; if (w && CATS[w] && !off[w] && has(w) && wishes.indexOf(w) < 0) wishes.push(w); });
+  wishes = shuffle(wishes).slice(0, 4);
+  var fill = shuffle(Object.keys(CATS).filter(function (k) { return !isSpez(k) && !off[k] && has(k) && wishes.indexOf(k) < 0; }));
+  fill = fill.filter(function (k) { return prev.indexOf(k) < 0; }).concat(fill.filter(function (k) { return prev.indexOf(k) >= 0; }));
+  var cats = shuffle(wishes.concat(fill.slice(0, 4 - wishes.length)));
+  return cats.map(function (k) {
+    return { k: k, w: G.order.filter(function (id) { return G.players[id].wish === k; }), cells: [1, 2, 3].map(function (d) {
+      var f = function (x) { return x.k === k && tq(x); };
+      var q = pickN(1, function (x) { return f(x) && x.d === d; }, used)[0] || pickN(1, f, used)[0];
+      return { q: q, done: !q };
+    }) };
+  });
+}
+
+/* Fragen mit vorgegebenen Schwierigkeiten ziehen, jede aus einer anderen Kategorie (bevorzugt nicht auf der Tafel) */
+function pickSpread(ds, f, used, avoid) {
+  var out = [], took = {};
+  ds.forEach(function (d) {
+    var w = function (k) { return (took[k] ? 2 : 0) + (avoid && avoid[k] ? 1 : 0); };
+    var cats = shuffle(Object.keys(CATS)).sort(function (a, b) { return w(a) - w(b); });
+    for (var i = 0; i < cats.length; i++) {
+      var k = cats[i], q = pickN(1, function (x) { return f(x) && x.k === k && x.d === d; }, used)[0];
+      if (q) { out.push(q); took[k] = 1; return; }
+    }
+    var q2 = pickN(1, f, used)[0]; if (q2) { out.push(q2); took[q2.k] = 1; }
+  });
+  return out;
+}
+
+function buildList(m, used, norm, avoid) {
+  var ch = function (q) { return norm(q) && isChoice(q); };
+  if (m === 'warm') return shuffle(pickSpread([1, 1, 1, 1, 2, 2, 2, 2], ch, used, avoid));
+  if (m === 'blitz') return shuffle(pickSpread([1, 1, 1, 1, 1, 2, 2, 2, 2, 2], ch, used, avoid));
+  if (m === 'leiter') return pickSpread([1, 1, 2, 2, 2, 3, 3, 3], ch, used, avoid);
+  if (m === 'hinweis') return pickN(6, function (q) { return norm(q) && q.t === 'hint'; }, used);
+  if (m === 'luege') return pickN(6, function (q) { return norm(q) && q.t === 'lie'; }, used);
+  if (m === 'zuordnen') return pickN(6, function (q) { return norm(q) && q.t === 'match'; }, used);
+  if (m === 'brett') return pickN(3, function (q) { return norm(q) && q.t === 'br'; }, used);
+  if (m === 'hoeher') {
+    /* bunt gemischt: höchstens 2 Duelle pro Vergleichsart und 3 pro Kategorie */
+    var pool = pickN(9999, function (q) { return norm(q) && q.t === 'ho'; }, {}), out = [], ty = {}, ka = {};
+    pool.forEach(function (q) { if (out.length < 10 && (ty[cmpType(q)] || 0) < 2 && (ka[q.k] || 0) < 3) { out.push(q); ty[cmpType(q)] = (ty[cmpType(q)] || 0) + 1; ka[q.k] = (ka[q.k] || 0) + 1; } });
+    pool.forEach(function (q) { if (out.length < 10 && out.indexOf(q) < 0) out.push(q); });
+    out.forEach(function (q) { used[q.id] = 1; });
+    return out.sort(function (a, b) { return a.d - b.d; });
+  }
+  if (m === 'schaetz') {
+    var sorts = pickN(3, function (q) { return norm(q) && q.t === 'sort'; }, used);
+    var ests = pickN(6 - sorts.length, function (q) { return norm(q) && q.t === 'est'; }, used), L = [];
+    for (var i = 0; i < 6; i++) { var x = i % 2 ? sorts.shift() : ests.shift(); if (!x) x = ests.shift() || sorts.shift(); if (x) L.push(x); }
+    return L;
+  }
+  return [];
+}
+
 function roundIntro(r) {
-  G.round = r; G.q = null; G.deadline = 0; G.dur = 0; G.picker = null; G.heim = null; G.rev = null; G.ans = {}; G.fx = {}; G.sab = {}; G.klau = [];
-  G.qn = 0; G.list = r === 1 ? G.R1 : r === 3 ? G.R3 : r === 4 ? G.R4 : null;
+  G.round = r; G.mode = G.modes[r - 1]; G.q = null; G.deadline = 0; G.dur = 0; G.picker = null; G.heim = null; G.rev = null; G.ans = {}; G.fx = {}; G.sab = {}; G.klau = []; G.pickQ = [];
+  G.qn = 0; G.list = G.mode === 'tafel' ? null : G.L[r]; G.bs = null;
+  if (G.mode === 'tafel') G.board = G.L[r].board;
+  musStyle(MODES[G.mode].mus);
   G.phase = 'intro'; setDuck(false); push(); sfx('jingle');
-  later(7000, function () { if (r === 2) nextPick(); else nextQ(); });
+  later(8000, function () { if (G.mode === 'tafel') nextPick(); else nextQ(); });
 }
 
 function nextQ() {
-  if (G.qn >= G.list.length) { showScores(); return; }
+  if (!G.list || G.qn >= G.list.length) { showScores(); return; }
   var q = G.list[G.qn]; G.qn++;
-  ask(q, G.round === 3 ? 200 : G.round === 4 ? 150 : 100, G.round === 4 ? TIME.blitz : TIME[q.t], null);
+  var m = G.mode, base = 100, secs = TIME[q.t], bl = null;
+  if (m === 'schaetz') base = 200;
+  else if (m === 'blitz') { base = 150; secs = TIME.blitz; bl = 'bis 150 Punkte'; }
+  else if (m === 'hoeher') { base = G.qn > 5 ? 200 : 100; secs = TIME.ho; bl = 'Duell ' + G.qn + ' · ' + base + ' Punkte'; }
+  else if (m === 'hinweis') { base = HINT_PTS[0]; secs = HINT_PTS.length * HINT_MS / 1000; bl = 'bis 300 Punkte'; }
+  else if (m === 'leiter') bl = 'Stufe für Stufe: 50 bis 400 Punkte';
+  else if (m === 'luege' || m === 'zuordnen') base = 200;
+  else if (m === 'brett') { bl = 'Brett ' + G.qn + ' von ' + G.list.length + ' · Treffer: 50, 75, 100 …'; secs = 15; }
+  ask(q, base, secs, null, bl);
 }
 
 function nextPick() {
   var left = boardLeft();
   if (!left.length) { showScores(); return; }
-  G.picker = G.order[G.pickN % G.order.length]; G.pickN++;
+  /* Jede Wahlrunde: wer hinten liegt, wählt zuerst – jeder kommt gleich oft dran */
+  if (!G.pickQ.length) G.pickQ = G.order.slice().sort(function (a, b) { return G.players[a].score - G.players[b].score || G.order.indexOf(a) - G.order.indexOf(b); });
+  G.picker = G.pickQ.shift();
   var off = !G.players[G.picker].online;
   G.q = null; G.heim = null; G.rev = null; G.ans = {}; G.fx = {}; G.sab = {}; G.klau = []; G.pickCell = null; G.phase = 'pick';
   G.dur = off ? 5000 : 20000; G.deadline = Date.now() + G.dur; setDuck(false); push(); sfx('blip');
@@ -575,7 +775,7 @@ function doPick(ci, di) {
   later(1500, function () { var x = G.board[ci].cells[di]; x.done = true; G.pickCell = null; ask(x.q, (di + 1) * 100, TIME[x.q.t], G.picker); });
 }
 
-function ask(q, base, secs, heim) {
+function ask(q, base, secs, heim, bl) {
   markSeen(q);
   var Q = { id: q.id + Date.now().toString(36), k: q.k, t: q.t, q: q.q, u: q.u };
   if (q.t === 'mc') { var ord = shuffle([0, 1, 2, 3]); Q.opts = ord.map(function (i) { return q.a[i]; }); Q.c = ord.indexOf(0); }
@@ -586,34 +786,112 @@ function ask(q, base, secs, heim) {
     Q.c = [0, 1, 2, 3].map(function (i) { return o.indexOf(i); });
     Q.vals = q.items.map(function (x) { return x[1]; }); Q.names = q.items.map(function (x) { return x[0]; });
   }
+  else if (q.t === 'hint') {
+    var all = [q.a].concat(q.w), oh = shuffle([0, 1, 2, 3]);
+    Q.opts = oh.map(function (i) { return all[i]; }); Q.c = oh.indexOf(0); Q.hints = q.h;
+  }
+  else if (q.t === 'lie') {
+    var ol = shuffle([0, 1, 2, 3]);
+    Q.opts = ol.map(function (i) { return q.a[i]; }); Q.c = ol.indexOf(0); Q.q = q.q + ' – welche Aussage ist gelogen?';
+  }
+  else if (q.t === 'match') {
+    var L = shuffle(q.p), R = shuffle([0, 1, 2, 3]);
+    Q.opts = L.map(function (x) { return x[0]; }); Q.o2 = R.map(function (i) { return L[i][1]; });
+    Q.c = L.map(function (x, i) { return R.indexOf(i); });
+  }
+  else if (q.t === 'br') {
+    var it = shuffle(q.r.map(function (x) { return [x, 1]; }).concat(q.w.map(function (x) { return [x, 0]; })));
+    Q.opts = it.map(function (x) { return x[0]; }); Q.c = []; it.forEach(function (x, i) { if (x[1]) Q.c.push(i); });
+  }
+  else if (q.t === 'ho') {
+    var qs = Array.isArray(q.q) ? q.q : [q.q], inv = !!qs[1] && Math.random() < 0.4;
+    var W = inv ? q.b : q.a, Lo = inv ? q.a : q.b, sw = Math.random() < 0.5, A = sw ? Lo : W, B = sw ? W : Lo;
+    Q.q = inv ? qs[1] : qs[0]; Q.cw = cmpWord(Q.q);
+    Q.opts = [A[0], B[0]]; Q.vals = [A[1], B[1]]; Q.c = sw ? 1 : 0;
+  }
   else Q.c = q.v;
-  G.q = Q; G.ans = {}; G.base = base; G.heim = heim; G.rev = null; G.fx = {}; G.sab = {}; G.klau = []; G.prevGot = {};
-  G.dur = secs * 1000; G.deadline = Date.now() + G.dur; G.phase = 'question'; setDuck(true); push(); sfx('whoosh');
+  clearInterval(G.ht); G.hl = 0;
+  G.q = Q; G.ans = {}; G.base = base; G.bl = bl || base + ' Punkte'; G.heim = heim; G.rev = null; G.fx = {}; G.sab = {}; G.klau = []; G.prevGot = {};
+  G.dur = secs * 1000; G.deadline = Date.now() + G.dur; G.phase = 'question';
+  if (Q.t === 'hint') {
+    G.hl = 1; var t0 = Date.now();
+    G.ht = setInterval(function () {
+      var lv = Math.min(Q.hints.length, 1 + Math.floor((Date.now() - t0) / HINT_MS));
+      if (G.phase === 'question' && G.q === Q && lv !== G.hl) { G.hl = lv; push(); sfx('select'); }
+    }, 200);
+  }
+  G.bs = null;
+  setDuck(true);
+  if (Q.t === 'br') {
+    G.bs = { h: {}, m: {}, out: {}, pts: {}, n: 0, turn: null, order: G.order.slice().sort(function (a, b) { return G.players[a].score - G.players[b].score || G.order.indexOf(a) - G.order.indexOf(b); }) };
+    G.dur = 0; G.deadline = 0; push(); sfx('whoosh');
+    later(2500, brNext);
+    return;
+  }
+  push(); sfx('whoosh');
   later(G.dur + 400, reveal);
+}
+
+/* ---------- Treffer-Brett: reihum tippen ---------- */
+function brNext() {
+  var B = G.bs, Q = G.q;
+  var left = Q.c.filter(function (i) { return B.h[i] === undefined; }).length;
+  var act = B.order.filter(function (id) { return !B.out[id] && G.players[id] && G.players[id].online; });
+  if (!left || !act.length) { brEnd(); return; }
+  var idx = B.order.indexOf(B.turn), len = B.order.length;
+  for (var k = 1; k <= len; k++) { var c = B.order[(idx + k + len) % len]; if (!B.out[c] && G.players[c].online) { B.turn = c; break; } }
+  G.dur = BR_TURN; G.deadline = Date.now() + G.dur; G.phase = 'question'; push(); sfx('blip');
+  var me = B.turn;
+  later(G.dur + 300, function () { brPick(me, -1); });
+}
+function brPick(pid, i) {
+  var B = G.bs, Q = G.q, P = G.players[pid];
+  if (!B || !P || G.phase !== 'question' || B.turn !== pid) return;
+  if (i >= 0 && (B.h[i] !== undefined || B.m[i] !== undefined || !(i < Q.opts.length))) return;
+  G.deadline = 0;
+  if (i < 0) { B.out[pid] = 1; G.ev = { id: ++toastId, t: P.name + ' war zu langsam und ist raus' }; sfx('bad'); }
+  else if (Q.c.indexOf(i) >= 0) {
+    B.n++; var pts = 25 + 25 * B.n; B.h[i] = pid;
+    P.score += pts; B.pts[pid] = (B.pts[pid] || 0) + pts; P.st.ans++; P.st.ok++; P.st.cat[Q.k] = (P.st.cat[Q.k] || 0) + pts;
+    sfx('ok');
+  } else { B.m[i] = pid; B.out[pid] = 1; P.st.ans++; sfx('bad'); }
+  B.turn = pid; push();
+  later(1400, brNext);
+}
+function brEnd() {
+  var B = G.bs, Q = G.q;
+  G.order.forEach(function (id) {
+    var P = G.players[id], hits = Object.keys(B.h).filter(function (i) { return B.h[i] === id; }).length, pts = B.pts[id] || 0;
+    P.last = { ok: hits > 0, d: pts, b: [hits + ' Treffer'], v: null, qid: Q.id, hits: hits };
+  });
+  G.rev = { c: Q.c, p: {}, g: [], part: {}, rank: [] };
+  G.phase = 'reveal'; G.deadline = 0; G.dur = 0; setDuck(false); push(); sfx('ok');
+  later(6500, nextQ);
 }
 
 function onAns(p) {
   if (G.phase !== 'question' || !p || !G.q || p.qid !== G.q.id || G.ans[p.pid] || !G.players[p.pid]) return;
   var v, Q = G.q;
+  if (Q.t === 'br') { brPick(p.pid, parseInt(p.v, 10)); return; }
   if (Q.t === 'est') { v = Number(p.v); if (!isFinite(v)) return; }
-  else if (Q.t === 'sort') {
+  else if (Q.t === 'sort' || Q.t === 'match') {
     if (!Array.isArray(p.v) || p.v.length !== 4) return;
     v = p.v.map(function (x) { return parseInt(x, 10); });
     if (v.some(function (x) { return !(x >= 0 && x < 4); }) || v.filter(function (x, i) { return v.indexOf(x) === i; }).length !== 4) return;
   }
   else { v = parseInt(p.v, 10); if (!(v >= 0 && v < Q.opts.length)) return; }
-  G.ans[p.pid] = { v: v, t: Date.now() };
+  G.ans[p.pid] = { v: v, t: Date.now(), lv: G.hl };
   push(); sfx('blip');
   var allIn = G.order.every(function (id) { return G.ans[id] || !G.players[id].online; });
   if (allIn) later(900, reveal);
 }
 
 function onJoker(p) {
-  if (G.phase !== 'question' || !p || !G.q || p.qid !== G.q.id || G.round > 3) return;
+  if (G.phase !== 'question' || !p || !G.q || p.qid !== G.q.id || MODES[G.mode].nj) return;
   var P = G.players[p.pid]; if (!P || G.ans[p.pid] || P.j.indexOf(p.type) < 0) return;
   var Q = G.q, T = p.target ? G.players[p.target] : null, txt = '';
   if (p.type === 'f') {
-    if (Q.t !== 'mc') return;
+    if (Q.t !== 'mc' && Q.t !== 'hint' && Q.t !== 'lie') return;
     var wrong = shuffle([0, 1, 2, 3].filter(function (i) { return i !== Q.c; })).slice(0, 2);
     G.fx[p.pid] = G.fx[p.pid] || {}; G.fx[p.pid].h = wrong;
     txt = P.name + ' nimmt den 50:50-Joker';
@@ -634,6 +912,7 @@ function onJoker(p) {
 
 function reveal() {
   if (G.phase !== 'question') return;
+  clearInterval(G.ht); if (G.q.t === 'hint') G.hl = G.q.hints.length;
   var Q = G.q, base = G.base, start = G.deadline - G.dur, n = G.order.length, win = {}, half = {}, guesses = [], anyOk = false;
   G.countFrom = {};
   G.order.forEach(function (id) { G.countFrom[id] = G.players[id].score; });
@@ -645,7 +924,7 @@ function reveal() {
     }
   }
   var picks = {}, parts = {}, blitz = {}, rank = [];
-  if (G.round === 4 && isChoice(Q)) {
+  if (G.mode === 'blitz' && isChoice(Q)) {
     G.order.filter(function (id) { return G.ans[id] && G.ans[id].v === Q.c; }).sort(function (x, y) { return G.ans[x].t - G.ans[y].t; })
       .forEach(function (id, i) { blitz[id] = { pl: i + 1, pts: BLITZ[Math.min(i, BLITZ.length - 1)] }; rank.push({ id: id, pts: blitz[id].pts }); });
   }
@@ -653,20 +932,25 @@ function reveal() {
     var P = G.players[id], a = G.ans[id], ok = false, d = 0, bonus = [], part = null;
     if (a) { picks[id] = a.v; P.st.ans++; }
     if (Q.t === 'est') { ok = !!win[id]; if (ok) d = base; else if (half[id]) { d = Math.round(base / 2); bonus.push('Platz 2: halbe Punkte'); } }
-    else if (Q.t === 'sort') {
+    else if (Q.t === 'sort' || Q.t === 'match') {
       if (a) { part = 0; for (var i = 0; i < 4; i++) if (a.v[i] === Q.c[i]) part++; parts[id] = part; ok = part === 4; if (!ok && part) { d = Math.round(base * part / 4 / 5) * 5; bonus.push(part + ' von 4 richtig'); } if (ok) d = base; }
     }
+    else if (Q.t === 'hint') { ok = !!a && a.v === Q.c; if (ok) { d = HINT_PTS[(a.lv || 1) - 1]; bonus.push('bei Hinweis ' + (a.lv || 1)); } }
     else ok = !!a && a.v === Q.c;
     if (ok) {
       anyOk = true;
       if (blitz[id]) { d = blitz[id].pts; bonus.push('Platz ' + blitz[id].pl + ' der Schnellsten'); }
-      else if (isChoice(Q)) { var tb = Math.round(base * 0.2 * Math.max(0, G.deadline - a.t) / G.dur / 5) * 5; d = base + tb; if (tb) bonus.push('Tempo +' + tb); }
+      else if (G.mode === 'leiter') { P.lad = Math.min(LEITER.length, (P.lad || 0) + 1); d = LEITER[P.lad - 1]; bonus.push('Stufe ' + P.lad + ' erreicht'); if (P.lad > P.st.lad) P.st.lad = P.lad; }
+      else if (isChoice(Q) || Q.t === 'ho' || Q.t === 'lie') { var tb = Math.round(base * 0.2 * Math.max(0, G.deadline - a.t) / G.dur / 5) * 5; d = base + tb; if (tb) bonus.push('Tempo +' + tb); }
       P.streak++;
-      if (P.streak >= 3) { d += 50; bonus.push('Serie +50'); }
+      if (P.streak >= 3 && G.round >= 2 && G.mode !== 'leiter') { d += 25; bonus.push('Serie +25'); }
       P.st.ok++; if (P.streak > P.st.best) P.st.best = P.streak;
       var rt = a.t - start; if (isChoice(Q) && (P.st.fast === null || rt < P.st.fast)) P.st.fast = rt;
       if (Q.t === 'est') P.st.est++;
-    } else P.streak = 0;
+    } else {
+      P.streak = 0;
+      if (G.mode === 'leiter' && P.lad > 0) { P.lad--; bonus.push('Eine Stufe runter'); }
+    }
     if (G.heim === id) { var h = Math.round(base * 0.5); if (ok) { d += h; bonus.push('Heimspiel +' + h); P.st.heim += h; } else { d -= h; bonus.push('Heimspiel −' + h); P.st.heim -= h; } }
     var before = P.score; P.score = Math.max(0, P.score + d); var real = P.score - before;
     if (real > 0) P.st.cat[Q.k] = (P.st.cat[Q.k] || 0) + real;
@@ -686,18 +970,19 @@ function reveal() {
     } else { A.last.b.push('Klau daneben, du lagst falsch'); klauTxt.push('Klau daneben! ' + A.name + ' lag falsch'); }
   });
   if (klauTxt.length) G.ev = { id: ++toastId, t: klauTxt.join(' · '), klau: 1 };
-  G.rev = { rank: rank, c: Q.c, p: picks, g: guesses.map(function (x) { return { id: x.id, v: x.v }; }), part: parts, vals: Q.vals || null, names: Q.names || null };
+  var lvs = {}; if (Q.t === 'hint') Object.keys(G.ans).forEach(function (id) { lvs[id] = G.ans[id].lv; });
+  G.rev = { rank: rank, c: Q.c, p: picks, g: guesses.map(function (x) { return { id: x.id, v: x.v }; }), part: parts, vals: Q.vals || null, names: Q.names || null, lv: lvs };
   G.phase = 'reveal'; G.deadline = 0; setDuck(false); push();
   sfx(anyOk ? 'ok' : 'bad');
   if (klauTxt.length) setTimeout(function () { sfx('coin'); }, 900);
-  later(Q.t === 'est' || Q.t === 'sort' ? 9500 : 7000, function () { if (G.round === 2) nextPick(); else nextQ(); });
+  later(Q.t === 'est' || Q.t === 'sort' ? 9500 : Q.t === 'hint' ? 8000 : 7000, function () { if (G.mode === 'tafel') nextPick(); else nextQ(); });
 }
 
 function ranked() { return G.order.slice().sort(function (a, b) { return G.players[b].score - G.players[a].score; }); }
 
 function showScores() {
   G.q = null; G.picker = null; G.heim = null; G.deadline = 0; G.phase = 'scores'; setDuck(false); push(); sfx('drum');
-  later(8500, function () { if (G.round < 4) roundIntro(G.round + 1); else podium(); });
+  later(8500, function () { if (G.round < G.modes.length) roundIntro(G.round + 1); else podium(); });
 }
 
 function podium() {
@@ -711,6 +996,7 @@ function podium() {
   best(function (p) { return p.st.best; }, 'Serienkiller', function (v) { return v + ' richtige Antworten in Folge'; }, 2);
   best(function (p) { return p.st.heim; }, 'Heimspiel-Held', function (v) { return sgn(v) + ' Punkte im Heimspiel'; }, 1);
   best(function (p) { return p.st.est; }, 'Schätzmeister', function (v) { return v + '× am nächsten dran'; }, 1);
+  best(function (p) { return p.st.lad; }, 'Kletterkönig', function (v) { return 'Stufe ' + v + ' von 8 auf der Leiter'; }, 3);
   best(function (p) { return p.st.klau; }, 'Meisterdieb', function (v) { return fmt(v) + ' Punkte geklaut'; }, 1);
   best(function (p) { return p.st.ans ? p.st.ok / p.st.ans : null; }, 'Trefferquote', function (v) { return Math.round(v * 100) + ' % richtig'; });
   G.pod = {
@@ -721,7 +1007,7 @@ function podium() {
       return { id: id, n: p.name, s: p.score, ok: p.st.ok, ans: p.st.ans, cat: bc ? CATS[bc] : '–' };
     })
   };
-  G.q = null; G.board = null; G.round = 0; G.deadline = 0; G.phase = 'podium'; setDuck(false); push();
+  G.q = null; G.board = null; G.round = 0; G.mode = null; G.deadline = 0; G.phase = 'podium'; musStyle(0); setDuck(false); push();
   sfx('fanfare'); confetti();
 }
 
@@ -732,7 +1018,7 @@ function avOf(S, id, cls) { var p = pl(S, id); return avHtml(p.av, p.c, cls); }
 
 function stripHtml(S, anim) {
   return S.pl.map(function (p) {
-    var cls = 'pc' + (p.o ? '' : ' off') + ((S.ph === 'pick' || S.ph === 'picked') && S.picker === p.id || (S.heim === p.id && (S.ph === 'question' || S.ph === 'reveal')) ? ' act' : '');
+    var cls = 'pc' + (p.o ? '' : ' off') + ((S.ph === 'pick' || S.ph === 'picked') && S.picker === p.id || (S.heim === p.id && (S.ph === 'question' || S.ph === 'reveal')) || (S.bs && S.ph === 'question' && S.bs.turn === p.id) ? ' act' : '') + (S.bs && S.bs.out.indexOf(p.id) >= 0 && S.ph === 'question' ? ' off' : '');
     var extra = '', answered = S.ph === 'question' && S.got.indexOf(p.id) >= 0, fresh = answered && !G.prevGot[p.id];
     if (answered) extra = '<span class="chk' + (fresh ? ' pop' : '') + '">✓</span>';
     var st = '';
@@ -754,23 +1040,24 @@ function countUp() {
 function renderTV() {
   var S = snap(), h = '', head = '';
   TIMER.end = Date.now() + S.rem; TIMER.dur = S.dur; TIMER.tickOn = S.ph === 'question';
-  var key = [S.ph, S.r, S.q ? S.q.id : '', S.picker, S.pc ? S.pc.join() : '', S.ph === 'lobby' ? S.pl.map(function (p) { return p.id + p.av + p.n; }).join() : ''].join('|');
+  var key = [S.ph, S.r, S.q ? S.q.id : '', S.picker, S.pc ? S.pc.join() : '', S.hl || '', S.bs ? JSON.stringify(S.bs) : '', S.ph === 'lobby' ? S.pl.map(function (p) { return p.id + p.av + p.n + p.w; }).join() + JSON.stringify(S.cfg) : ''].join('|');
   var rebuild = key !== tvKey; tvKey = key;
   if (rebuild) {
     if (S.ph !== 'lobby') {
-      var rl = S.r ? 'Runde ' + S.r + ' · ' + ROUNDS[S.r].t : (S.ph === 'podium' ? 'Siegerehrung' : '');
-      var rr = (S.ph === 'question' || S.ph === 'reveal' || S.ph === 'pick' || S.ph === 'picked') && S.qt ? (S.r === 2 ? 'Feld ' + Math.min(S.qn + (S.ph === 'pick' ? 1 : 0), 12) + ' von 12' : 'Frage ' + S.qn + ' von ' + S.qt) : 'Raum ' + G.code;
+      var rl = S.r && S.md ? 'Runde ' + S.r + ' · ' + MODES[S.md].t : (S.ph === 'podium' ? 'Siegerehrung' : '');
+      var rr = (S.ph === 'question' || S.ph === 'reveal' || S.ph === 'pick' || S.ph === 'picked') && S.qt ? (S.md === 'tafel' ? 'Feld ' + Math.min(S.qn + (S.ph === 'pick' ? 1 : 0), 12) + ' von 12' : 'Frage ' + S.qn + ' von ' + S.qt) : 'Raum ' + G.code;
       head = '<div class="logo">Couch<span>quiz</span></div><div class="rl">' + esc(rl) + '</div><div class="rr"><span>' + esc(rr) + '</span><button class="snd" id="sndBtn">' + SND_LABEL[AU.mode] + '</button></div>';
     } else head = '<span></span><span></span><div class="rr"><button class="snd" id="sndBtn">' + SND_LABEL[AU.mode] + '</button></div>';
     switch (S.ph) {
       case 'lobby':
         h = '<div class="lobby"><div class="joincard"><h2>Mitspielen!</h2><div class="qr">' + G.qr + '</div><div style="font-weight:700">Raumcode</div><div class="code">' + G.code + '</div><div class="url">' + esc(G.url) + '</div></div>' +
           '<div><div class="logo">Couch<br><span>quiz</span></div><div class="tag">QR-Code scannen, Namen und Spielfigur wählen, los geht’s.</div>' +
-          '<div class="lp">' + (S.pl.length ? S.pl.map(function (p) { return '<div class="one">' + avHtml(p.av, p.c, 'pop') + '<span>' + esc(p.n) + '</span></div>'; }).join('') : '<span class="mut" style="font-size:1.3em">Noch niemand da …</span>') + '</div>' +
+          '<div class="lp">' + (S.pl.length ? S.pl.map(function (p) { return '<div class="one">' + avHtml(p.av, p.c, 'pop') + '<span>' + esc(p.n) + '</span>' + (p.w ? '<small>Wunsch: ' + esc(CATS[p.w]) + '</small>' : '') + '</div>'; }).join('') : '<span class="mut" style="font-size:1.3em">Noch niemand da …</span>') + '</div>' +
+          (S.pl.length ? '<div class="lcfg">' + S.cfg.plan.length + ' Runden, ca. ' + planMin(S.cfg.plan) + ' Minuten: <b>' + S.cfg.plan.map(planName).map(esc).join(' · ') + '</b>' + (S.cfg.off.length ? '<br>' + S.cfg.off.length + ' Kategorie' + (S.cfg.off.length > 1 ? 'n' : '') + ' abgewählt' : '') + '<br>Einstellungen und Wunschkategorie auf dem Handy</div>' : '') +
           (S.pl.length ? '<button class="bigbtn" id="tvStart">Spiel starten</button><div class="mut" style="margin-top:.8em">Oder ' + esc(S.pl[0].n) + ' startet am Handy.</div>' : '') + '</div></div>';
         break;
       case 'intro':
-        var R = ROUNDS[S.r];
+        var R = MODES[S.md];
         h = '<div class="intro"><div class="rn">RUNDE ' + S.r + '</div><h1>' + esc(R.t) + '</h1><div class="sub">' + esc(R.s) + '</div><ul>' + R.r.map(function (x, i) { return '<li style="animation-delay:' + (0.8 + i * 0.25) + 's">' + esc(x) + '</li>'; }).join('') + '</ul></div>';
         break;
       case 'pick':
@@ -785,9 +1072,9 @@ function renderTV() {
       case 'scores':
         var max = Math.max.apply(null, S.pl.map(function (p) { return p.s; }).concat([1]));
         var rk = S.pl.slice().sort(function (a, b) { return b.s - a.s; });
-        h = '<div class="scores"><h1>' + (S.r < 4 ? 'Zwischenstand' : 'Endstand') + '</h1>' + rk.map(function (p, i) {
+        h = '<div class="scores"><h1>' + (S.r < S.nr ? 'Zwischenstand' : 'Endstand') + '</h1>' + rk.map(function (p, i) {
           return '<div class="srow" style="animation-delay:' + (i * 0.15) + 's"><div class="rk">' + (i + 1) + '</div>' + avHtml(p.av, p.c) + '<div>' + esc(p.n) + '</div><div class="bar"><i style="width:' + Math.max(2, Math.round(p.s / max * 100)) + '%"></i></div><div class="pt">' + fmt(p.s) + '</div></div>';
-        }).join('') + (S.r < 4 ? '<p class="mut" style="text-align:center;font-size:1.3em;margin-top:1em">Gleich geht’s weiter mit Runde ' + (S.r + 1) + ': ' + esc(ROUNDS[S.r + 1].t) + '</p>' : '') + '</div>';
+        }).join('') + (S.r < S.nr ? '<p class="mut" style="text-align:center;font-size:1.3em;margin-top:1em">Gleich geht’s weiter mit Runde ' + (S.r + 1) + ': ' + esc(MODES[S.mds[S.r]].t) + '</p>' : '') + '</div>';
         break;
       case 'podium':
         var rows = S.pod.rows, order = [1, 0, 2], hts = [11, 15, 8];
@@ -820,7 +1107,7 @@ function renderTV() {
 }
 
 function boardHtml(S) {
-  var h = '<div class="board">' + S.bd.map(function (c) { return '<div class="bc h' + (c.s ? ' sp' : '') + '">' + (c.s ? '★ ' : '') + esc(c.k) + '</div>'; }).join('');
+  var h = '<div class="board">' + S.bd.map(function (c) { return '<div class="bc h' + (c.s ? ' sp' : '') + '"><span>' + (c.s ? '★ ' : '') + esc(c.k) + '</span>' + (c.w && c.w.length ? '<span class="wv">' + c.w.map(function (id) { return avOf(S, id); }).join('') + '</span>' : '') + '</div>'; }).join('');
   for (var d = 0; d < 3; d++) S.bd.forEach(function (c, ci) {
     var sel = S.pc && S.pc[0] === ci && S.pc[1] === d;
     h += c.c[d] && !sel ? '<div class="bc x"></div>' : '<div class="bc v' + (sel ? ' sel' : '') + '" style="animation-delay:' + ((d * 4 + ci) * 0.04) + 's">' + ((d + 1) * 100) + '</div>';
@@ -828,12 +1115,75 @@ function boardHtml(S) {
   return h + '</div>';
 }
 
+function ladderHtml(S) {
+  var h = '<div class="ladder">';
+  for (var st = 0; st <= LEITER.length; st++) {
+    var on = S.pl.filter(function (p) { return (p.lad || 0) === st; });
+    h += '<div class="rung' + (st ? '' : ' st') + (st === LEITER.length ? ' top' : '') + '" style="min-height:' + (2.6 + st * 0.32) + 'em"><span>' + on.map(function (p) { return avHtml(p.av, p.c); }).join('') + '</span><b>' + (st ? LEITER[st - 1] : 'Start') + '</b></div>';
+  }
+  return h + '</div>';
+}
+
+function optsHtml(S, q, rv, cls) {
+  return '<div class="opts' + (cls || '') + '"' + (q.t === 'tf' ? ' style="grid-template-columns:1fr 1fr"' : '') + '>' + q.o.map(function (o, i) {
+    var c = 'opt', who = '';
+    if (rv) {
+      c += i === rv.c ? ' ok' : ' no';
+      var ids = Object.keys(rv.p).filter(function (id) { return rv.p[id] === i; });
+      if (ids.length) who = '<span class="who">' + ids.map(function (id) { return avOf(S, id, 'pop'); }).join('') + '</span>';
+    }
+    return '<div class="' + c + '" style="animation-delay:' + (0.35 + i * 0.12) + 's"><span class="L" style="background:' + LCOL[i] + '">' + (q.t === 'tf' ? (i ? '✗' : '✓') : LET[i]) + '</span><span>' + esc(o) + '</span>' + who + '</div>';
+  }).join('') + '</div>';
+}
+
 function questionHtml(S) {
   var q = S.q, rv = S.ph === 'reveal' ? S.rev : null, h = '';
-  h += '<div class="qhead"><span class="chip">' + esc(q.k) + '</span><span class="chip">' + (S.r === 4 ? 'bis ' : '') + q.base + ' Punkte</span>' +
-    (S.heim ? '<span class="chip h">' + avOf(S, S.heim) + 'Heimspiel: ' + esc(nameOf(S, S.heim)) + '</span>' : '') + '</div>';
-  h += '<div class="qtext' + (q.t === 'sort' || q.text.length > 90 ? ' sm' : '') + '">' + esc(q.text) + '</div>';
-  if (q.t === 'est') {
+  h += '<div class="qhead"><span class="chip">' + esc(q.k) + '</span><span class="chip">' + esc(q.bl) + '</span>' +
+    (S.heim ? '<span class="chip h">' + avOf(S, S.heim) + 'Heimspiel: ' + esc(nameOf(S, S.heim)) + '</span>' : '') +
+    (q.t === 'hint' && !rv ? '<span class="chip h big">Jetzt: ' + q.pts + ' Punkte</span>' : '') + '</div>';
+  h += '<div class="qtext' + (q.t === 'sort' || q.t === 'hint' || q.text.length > 90 ? ' sm' : '') + '">' + esc(q.text) + '</div>';
+  if (q.t === 'hint') {
+    var hs = '';
+    for (var i = 0; i < q.hn; i++) {
+      if (i < q.h.length) hs += '<div class="hint' + (!rv && i === q.h.length - 1 ? ' nw' : '') + '"><span class="n">' + (i + 1) + '</span><span>' + esc(q.h[i]) + '</span>' + (rv ? '' : '<span class="p">' + HINT_PTS[i] + '</span>') + '</div>';
+      else hs += '<div class="hint gh"><span class="n">' + (i + 1) + '</span><span>…</span><span class="p">' + HINT_PTS[i] + '</span></div>';
+    }
+    h += '<div class="hintwrap"><div class="hints">' + hs + '</div>' + optsHtml(S, q, rv, ' col' + (!rv && S.hl > 1 ? ' still' : '')) + '</div>';
+    if (rv) h += '<div class="sres">' + S.pl.map(function (p) {
+      var lv = rv.lv[p.id], good = p.l && p.l.ok;
+      return '<div class="' + (good ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (lv ? 'Hinweis ' + lv + (good ? ' ✓' : ' ✗') : '–') + '</div>';
+    }).join('') + '</div>';
+  } else if (q.t === 'ho') {
+    if (q.cw) h += '<div class="cmpw">' + esc(q.cw) + '</div>';
+    h += '<div class="duel">' + [0, 1].map(function (i) {
+      var c = 'dcard' + (rv ? (i === rv.c ? ' ok' : ' no') : ''), who = '';
+      if (rv) { var ids = Object.keys(rv.p).filter(function (id) { return rv.p[id] === i; }); if (ids.length) who = '<div class="who">' + ids.map(function (id) { return avOf(S, id, 'pop'); }).join('') + '</div>'; }
+      return (i ? '<div class="vs">oder</div>' : '') + '<div class="' + c + '" style="border-top-color:' + LCOL[i] + ';animation-delay:' + (0.3 + i * 0.15) + 's"><div class="nm">' + esc(q.o[i]) + '</div>' + (rv ? '<div class="val">' + esc(rv.vals[i]) + '</div>' : '') + who + '</div>';
+    }).join('') + '</div>';
+  } else if (q.t === 'lie') {
+    h += optsHtml(S, q, rv, ' col lie');
+  } else if (q.t === 'match') {
+    if (!rv) h += '<div class="match"><div>' + q.o.map(function (o, i) { return '<div class="sitem" style="animation-delay:' + (0.2 + i * 0.1) + 's"><span class="n" style="background:' + LCOL[i] + ';color:var(--bg)">' + LET[i] + '</span>' + esc(o) + '</div>'; }).join('') +
+      '</div><div>' + q.o2.map(function (o, i) { return '<div class="sitem" style="animation-delay:' + (0.5 + i * 0.1) + 's"><span class="n" style="background:var(--bg3)">' + (i + 1) + '</span>' + esc(o) + '</div>'; }).join('') + '</div></div>';
+    else {
+      h += '<div class="sortlist">' + q.o.map(function (o, i) { return '<div class="sitem" style="animation-delay:' + (i * 0.18) + 's"><span class="n">✓</span>' + esc(o) + '<span class="v">' + esc(q.o2[rv.c[i]]) + '</span></div>'; }).join('') + '</div>' +
+        '<div class="sres">' + S.pl.map(function (p) { var pt = rv.part[p.id]; return '<div class="' + (pt === 4 ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (pt === undefined ? '–' : pt + '/4') + '</div>'; }).join('') + '</div>';
+    }
+  } else if (q.t === 'br') {
+    var B = S.bs || { h: {}, m: {}, out: [] };
+    if (!rv) h += '<div class="brturn">' + (B.turn ? avOf(S, B.turn) + '<span><b>' + esc(nameOf(S, B.turn)) + '</b> ist dran</span>' : '<span>Gleich geht’s los …</span>') + '</div>';
+    h += '<div class="brgrid">' + q.o.map(function (o, i) {
+      var c = 'bri', who = '';
+      if (B.h[i] !== undefined) { c += ' hit'; who = avOf(S, B.h[i]); }
+      else if (B.m[i] !== undefined) { c += ' miss'; who = avOf(S, B.m[i]); }
+      else if (rv && rv.c.indexOf(i) >= 0) c += ' open';
+      else if (rv) c += ' dim';
+      return '<div class="' + c + '"><span>' + esc(o) + '</span>' + who + '</div>';
+    }).join('') + '</div>';
+    if (rv) h += '<div class="sres">' + S.pl.map(function (p) { var l = p.l || {}; return '<div class="' + (l.hits ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (l.hits || 0) + ' Treffer · +' + (l.d || 0) + '</div>'; }).join('') + '</div>';
+    if (!rv && B.turn) h += '<div class="timer"><i data-timer></i></div>';
+    return h;
+  } else if (q.t === 'est') {
     if (!rv) h += '<div class="estbox">Schätzt jetzt auf dem Handy!' + (q.u ? ' <span style="color:var(--peach)">Antwort in: ' + esc(q.u) + '</span>' : '') + '</div>';
     else {
       h += '<div class="estrev"><div class="big">' + fmtV(rv.c) + (q.u ? '<small>' + esc(q.u) + '</small>' : '') + '</div><div class="glist">' +
@@ -847,16 +1197,9 @@ function questionHtml(S) {
         '<div class="sres">' + S.pl.map(function (p) { var pt = rv.part[p.id]; return '<div class="' + (pt === 4 ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (pt === undefined ? '–' : pt + '/4') + '</div>'; }).join('') + '</div>';
     }
   } else {
-    h += '<div class="opts"' + (q.t === 'tf' ? ' style="grid-template-columns:1fr 1fr"' : '') + '>' + q.o.map(function (o, i) {
-      var cls = 'opt', who = '';
-      if (rv) {
-        cls += i === rv.c ? ' ok' : ' no';
-        var ids = Object.keys(rv.p).filter(function (id) { return rv.p[id] === i; });
-        if (ids.length) who = '<span class="who">' + ids.map(function (id) { return avOf(S, id, 'pop'); }).join('') + '</span>';
-      }
-      return '<div class="' + cls + '" style="animation-delay:' + (0.35 + i * 0.12) + 's"><span class="L" style="background:' + LCOL[i] + '">' + (q.t === 'tf' ? (i ? '✗' : '✓') : LET[i]) + '</span><span>' + esc(o) + '</span>' + who + '</div>';
-    }).join('') + '</div>';
+    h += optsHtml(S, q, rv, '');
   }
+  if (S.md === 'leiter') h += ladderHtml(S);
   if (rv && rv.rank && rv.rank.length) h += '<div class="sres">' + rv.rank.map(function (r, i) { var p = pl(S, r.id); return '<div class="full" style="animation:flyin .4s both ' + (0.4 + i * 0.15) + 's">' + avHtml(p.av, p.c) + (i + 1) + '. ' + esc(p.n) + ' +' + r.pts + '</div>'; }).join('') + '</div>';
   if (!rv) h += '<div class="timer"><i data-timer></i></div>';
   return h;
@@ -865,7 +1208,7 @@ function questionHtml(S) {
 /* ===================================================================
    HANDY (Mitspieler)
    =================================================================== */
-var ME = { pid: LS.get('cq_pid', null), name: LS.get('cq_name', ''), av: LS.get('cq_av', ''), code: '', jt: null, sortSel: [], estDraft: '' },
+var ME = { pid: LS.get('cq_pid', null), name: LS.get('cq_name', ''), av: LS.get('cq_av', ''), wish: LS.get('cq_wish', ''), code: '', jt: null, sortSel: [], estDraft: '', set: false, alv: {} },
   S = null, lastSt = 0, myAns = {}, viewKey = '';
 if (!ME.pid) { ME.pid = 'p' + Math.random().toString(36).slice(2, 10); LS.set('cq_pid', ME.pid); }
 if (!ICONS[ME.av]) ME.av = ICON_KEYS[Math.floor(Math.random() * ICON_KEYS.length)];
@@ -902,7 +1245,7 @@ function join(code) {
     if (Date.now() - lastSt > 8000) { hello(); if (S && Date.now() - lastSt > 15000) { viewKey = ''; $('pMain').innerHTML = '<h2>Warte auf den Fernseher …</h2><p>Ist das Spiel auf dem TV noch offen?</p>'; } }
   }, 4000);
 }
-function hello() { send('hello', { pid: ME.pid, name: ME.name, av: ME.av }); }
+function hello() { send('hello', { pid: ME.pid, name: ME.name, av: ME.av, wish: ME.wish }); }
 document.addEventListener('visibilitychange', function () { if (!document.hidden && ch && ME.code) hello(); });
 
 function me() { if (!S) return null; for (var i = 0; i < S.pl.length; i++) if (S.pl[i].id === ME.pid) return S.pl[i]; return null; }
@@ -920,25 +1263,25 @@ function renderPhone() {
   if (ME.lastQ !== qid) { ME.lastQ = qid; ME.jt = null; ME.sortSel = []; ME.estDraft = ''; }
   var fx = (S.fx && S.fx[ME.pid]) || {};
   var key = [S.ph, S.r, qid, answered ? 1 : 0, S.picker, S.host === ME.pid ? 1 : 0, m.j, JSON.stringify(fx), ME.jt, (m.j.indexOf('p') >= 0 && !answered ? S.got.join(',') : ''), ME.sortSel.join(','), S.sab.join(','),
-    S.ph === 'lobby' ? S.pl.map(function (p) { return p.n + p.av; }).join(',') : '',
-    S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : ''].join('|');
+    S.ph === 'lobby' || S.ph === 'podium' ? S.pl.map(function (p) { return p.n + p.av + p.w; }).join(',') + JSON.stringify(S.cfg) + (ME.set ? 1 : 0) : '', S.hl || '',
+    S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : '', S.bs ? JSON.stringify(S.bs) + S.rem : ''].join('|');
   if (key === viewKey) return;
   var inp = $('inEst'); if (inp) ME.estDraft = inp.value;
   viewKey = key;
   var h = '';
   switch (S.ph) {
     case 'lobby':
-      h = '<div style="font-size:34px">' + avHtml(m.av, m.c, 'pop') + '</div><h1>Du bist dabei!</h1>' + rankHtml(true) +
-        (S.host === ME.pid ? '<button class="pbtn" id="pStart">Spiel starten</button><p>Warte, bis alle drin sind.</p>' : '<p>Warte, bis ' + esc(S.pl[0].n) + ' das Spiel startet …</p>');
+      h = '<div style="font-size:34px">' + avHtml(m.av, m.c, 'pop') + '</div><h1>Du bist dabei!</h1>' + wishHtml(S) + rankHtml(true) +
+        (S.host === ME.pid ? settingsHtml(S) + '<button class="pbtn" id="pStart">Spiel starten</button><p>Warte, bis alle drin sind.</p>' : '<p>Warte, bis ' + esc(S.pl[0].n) + ' das Spiel startet …</p>');
       break;
     case 'intro':
-      var R = ROUNDS[S.r];
+      var R = MODES[S.md];
       h = '<p style="letter-spacing:.2em;font-weight:800">RUNDE ' + S.r + '</p><h1>' + esc(R.t) + '</h1><p>' + esc(R.s) + '</p><div class="blist">' + R.r.map(esc).join('<br>') + '</div>';
       break;
     case 'pick':
       if (S.picker === ME.pid) {
         h = '<h2 style="color:var(--peach)">Du wählst!</h2><p><span class="badge">Heimspiel</span><br>Richtig: +50 % · Falsch: −50 %</p><div class="pboard">' +
-          S.bd.map(function (c) { return '<div class="h' + (c.s ? ' sp' : '') + '">' + (c.s ? '★ ' : '') + esc(c.k) + '</div>'; }).join('');
+          S.bd.map(function (c) { return '<div class="h' + (c.s ? ' sp' : '') + '">' + (c.s ? '★ ' : '') + esc(c.k) + (c.w.indexOf(ME.pid) >= 0 ? ' ♥' : '') + '</div>'; }).join('');
         for (var d = 0; d < 3; d++) S.bd.forEach(function (c, ci) { h += c.c[d] ? '<div class="x"></div>' : '<button data-ci="' + ci + '" data-di="' + d + '">' + ((d + 1) * 100) + '</button>'; });
         h += '</div><div class="ptimer"><i data-timer></i></div>';
       } else h = '<div style="font-size:30px">' + avOf(S, S.picker) + '</div><h2>' + esc(nameOf(S, S.picker)) + ' wählt ein Feld …</h2><p>Schau auf den Fernseher.</p><div class="ptimer"><i data-timer></i></div>';
@@ -951,6 +1294,11 @@ function renderPhone() {
       break;
     case 'reveal':
       var l = m.l || {}, q = S.q, rv = S.rev, good = l.ok || l.half || (l.part && l.d > 0);
+      if (q.t === 'br') {
+        h = '<div class="resbox ' + (l.hits ? 'ok' : 'no') + '"><div class="res ' + (l.hits ? 'ok' : 'no') + '" style="font-size:42px">' + (l.hits || 0) + ' Treffer</div><h1 style="color:var(--ink)">' + (l.d ? sgn(l.d) : '±0') + '</h1></div>' +
+          '<p>Richtig waren: ' + rv.c.map(function (i) { return esc(q.o[i]); }).join(', ') + '</p>';
+        break;
+      }
       h = '<div class="resbox ' + (good ? 'ok' : 'no') + '">';
       if (l.ok) h += '<div class="res ok">Richtig!</div>';
       else if (l.half) h += '<div class="res ok" style="font-size:42px">Knapp dran!</div>';
@@ -958,16 +1306,20 @@ function renderPhone() {
       else h += '<div class="res no">' + (l.v === null || l.v === undefined ? 'Zu spät!' : 'Leider falsch') + '</div>';
       h += '<h1 style="color:var(--ink)">' + (l.d ? sgn(l.d) : '±0') + '</h1>' + (l.b && l.b.length ? '<div class="blist">' + l.b.map(esc).join(' · ') + '</div>' : '') + '</div>';
       if (q.t === 'est') h += '<p>Richtig war: <b style="color:var(--okl)">' + fmtV(rv.c) + ' ' + esc(q.u) + '</b></p>';
+      else if (q.t === 'match') h += '<p>Richtig: ' + q.o.map(function (o, i) { return esc(o) + ' → ' + esc(q.o2[rv.c[i]]); }).join('<br>') + '</p>';
+      else if (q.t === 'lie') h += '<p>Die Lüge war: <b style="color:var(--okl)">' + esc(q.o[rv.c]) + '</b></p>';
       else if (q.t === 'sort') h += '<p>Richtig: ' + rv.names.map(function (n, i) { return (i + 1) + '. ' + esc(n); }).join(' · ') + '</p>';
-      else if (!l.ok) h += '<p>Richtig war: <b style="color:var(--okl)">' + esc(q.o[rv.c]) + '</b></p>';
+      else if (q.t === 'ho') h += '<p>' + esc(q.o[0]) + ': <b>' + esc(rv.vals[0]) + '</b><br>' + esc(q.o[1]) + ': <b>' + esc(rv.vals[1]) + '</b></p>';
+      else if (!l.ok && q.t !== 'lie' && q.t !== 'match') h += '<p>Richtig war: <b style="color:var(--okl)">' + esc(q.o[rv.c]) + '</b></p>';
+      if (S.md === 'leiter') h += '<p><span class="badge">Leiter: Stufe ' + (m.lad || 0) + ' von 8</span></p>';
       if (navigator.vibrate) navigator.vibrate(good ? 40 : [60, 60, 60]);
       break;
     case 'scores':
-      h = '<h2>' + (S.r < 4 ? 'Zwischenstand' : 'Endstand') + '</h2>' + rankHtml();
+      h = '<h2>' + (S.r < S.nr ? 'Zwischenstand' : 'Endstand') + '</h2>' + rankHtml();
       break;
     case 'podium':
       h = '<p>Du bist</p><h1 style="font-size:62px">Platz ' + rank + '</h1><p>mit <b style="color:var(--peach)">' + fmt(m.s) + '</b> Punkten</p>' + rankHtml() +
-        (S.host === ME.pid ? '<button class="pbtn" id="pStart">Nochmal spielen</button>' : '');
+        (S.host === ME.pid ? settingsHtml(S) + '<button class="pbtn" id="pStart">Nochmal spielen</button>' : '');
       if (rank === 1) confetti();
       break;
   }
@@ -978,13 +1330,25 @@ function renderPhone() {
 
 function questionPhone(S, m, answered, fx) {
   var q = S.q, h = '';
+  if (q.t === 'br') {
+    var B = S.bs || { h: {}, m: {}, out: [] }, mine = B.turn === ME.pid, out = B.out.indexOf(ME.pid) >= 0;
+    h = '<p>' + esc(q.k) + ' · ' + esc(q.bl) + '</p><div><span class="lookup">Lies die Frage am Fernseher</span></div>';
+    if (out) return h + '<h2 style="color:#ff9a9a">Du bist raus für dieses Brett</h2><p>Schau den anderen zu …</p>';
+    if (!mine) return h + (B.turn ? '<div style="font-size:30px">' + avOf(S, B.turn) + '</div><h2>' + esc(nameOf(S, B.turn)) + ' ist dran …</h2>' : '<h2>Gleich geht’s los …</h2>') + '<div class="ptimer"><i data-timer></i></div>';
+    return h + '<h2 style="color:var(--peach)">Du bist dran!</h2><p>Tippe einen Begriff, der passt</p><div class="brp">' + q.o.map(function (o, i) {
+      var c = B.h[i] !== undefined ? 'hit' : B.m[i] !== undefined ? 'miss' : '';
+      return c ? '<button class="' + c + '" disabled>' + esc(o) + '</button>' : '<button data-br="' + i + '">' + esc(o) + '</button>';
+    }).join('') + '</div><div class="ptimer"><i data-timer></i></div>';
+  }
   h += (S.heim === ME.pid ? '<div><span class="badge">Heimspiel: +50 % / −50 %</span></div>' : '') +
-    '<p>' + esc(q.k) + ' · ' + q.base + ' Punkte</p><div><span class="lookup">Lies die Frage am Fernseher</span></div>';
+    (S.md === 'leiter' ? '<div><span class="badge">Deine Stufe: ' + (m.lad || 0) + ' von 8 · richtig bringt ' + LEITER[Math.min(7, m.lad || 0)] + '</span></div>' : '') +
+    '<p>' + esc(q.k) + ' · ' + esc(q.t === 'hint' ? 'Jetzt: ' + q.pts + ' Punkte' : q.bl) + '</p><div><span class="lookup">' + (q.t === 'hint' ? 'Lies die Hinweise am Fernseher' : 'Lies die Frage am Fernseher') + '</span></div>';
   if (fx.spy) {
     var sp = pl(S, fx.spy.id), sv = fx.spy.v, stxt;
     if (q.t === 'est') stxt = 'schätzt ' + fmtV(sv) + ' ' + esc(q.u);
     else if (q.t === 'sort') stxt = 'sortiert: ' + sv.map(function (i) { return esc(q.o[i]); }).join(' → ');
-    else stxt = 'hat ' + esc(q.t === 'tf' ? q.o[sv] : LET[sv] + ': ' + q.o[sv]) + ' getippt';
+    else if (q.t === 'match') stxt = 'ordnet zu: ' + sv.map(function (r, i) { return esc(q.o[i]) + ' → ' + esc(q.o2[r]); }).join(' · ');
+    else stxt = 'hat ' + esc(q.t === 'tf' || q.t === 'ho' ? q.o[sv] : LET[sv] + ': ' + q.o[sv]) + ' getippt';
     h += '<div class="resbox ok" style="padding:12px;background:#8fb8de26;border-color:var(--sky)"><b>Spion: ' + esc(sp.n) + '</b> ' + stxt + '</div>';
   }
   if (answered) {
@@ -992,7 +1356,8 @@ function questionPhone(S, m, answered, fx) {
     if (v !== undefined) {
       if (q.t === 'est') txt = 'Deine Schätzung: ' + fmtV(v) + ' ' + esc(q.u);
       else if (q.t === 'sort') txt = 'Deine Reihenfolge: ' + v.map(function (i) { return esc(q.o[i]); }).join(' → ');
-      else txt = 'Du hast ' + esc(q.t === 'tf' ? q.o[v] : LET[v] + ': ' + q.o[v]) + ' gewählt.';
+      else if (q.t === 'match') txt = v.map(function (r, i) { return esc(q.o[i]) + ' → ' + esc(q.o2[r]); }).join('<br>');
+      else txt = 'Du hast ' + esc(q.t === 'tf' || q.t === 'ho' ? q.o[v] : LET[v] + ': ' + q.o[v]) + ' gewählt' + (q.t === 'hint' && ME.alv[q.id] ? ' – bei Hinweis ' + ME.alv[q.id] : '') + '.';
     }
     return h + '<h2 style="color:var(--okl)">Antwort ist drin ✓</h2>' + (txt ? '<p>' + txt + '</p>' : '') + '<p>Warte auf die anderen …</p><div class="ptimer"><i data-timer></i></div>';
   }
@@ -1006,17 +1371,27 @@ function questionPhone(S, m, answered, fx) {
     return h;
   }
   var jb = '';
-  if (S.r <= 3 && m.j) {
-    if (m.j.indexOf('f') >= 0 && q.t === 'mc' && !fx.h) jb += '<button class="f" data-j="f">50:50</button>';
+  if (S.md && !MODES[S.md].nj && m.j) {
+    if (m.j.indexOf('f') >= 0 && (q.t === 'mc' || q.t === 'hint' || q.t === 'lie') && !fx.h) jb += '<button class="f" data-j="f">50:50</button>';
     if (m.j.indexOf('k') >= 0 && S.pl.length > 1) jb += '<button class="k" data-j="k">Klauen</button>';
     if (m.j.indexOf('p') >= 0 && S.pl.length > 1 && !fx.spy) {
       var spyable = S.got.some(function (id) { return id !== ME.pid; });
       jb += spyable ? '<button class="s" data-j="p">Spion</button>' : '<button class="s" disabled style="opacity:.45">Spion (wartet, bis jemand antwortet)</button>';
     }
   }
-  if (q.t === 'mc' || q.t === 'tf') {
+  if (q.t === 'ho') {
+    if (q.cw) h += '<div class="cmpp">' + esc(q.cw) + '</div>';
+    h += '<div class="pans tf ho">' + q.o.map(function (o, i) { return '<button data-a="' + i + '" style="background:' + LCOL[i] + ';animation-delay:' + (i * 0.06) + 's">' + esc(o) + '</button>'; }).join('') + '</div>';
+  } else if (q.t === 'match') {
+    var act = ME.sortSel.length;
+    h += '<p>' + (act < 4 ? 'Was gehört zu <b style="color:var(--peach)">' + esc(q.o[act]) + '</b>?' : 'Alles zugeordnet!') + '</p><div class="matchp">' + q.o.map(function (o, i) {
+      return '<div class="row' + (i === act ? ' act' : '') + '"><span class="L" style="background:' + LCOL[i] + '">' + LET[i] + '</span>' + esc(o) + '<span class="r">' + (ME.sortSel[i] !== undefined ? esc(q.o2[ME.sortSel[i]]) : '') + '</span></div>';
+    }).join('') + '</div>';
+    if (act < 4) h += '<div class="sortp">' + q.o2.map(function (o, i) { return ME.sortSel.indexOf(i) >= 0 ? '' : '<button data-mt="' + i + '"><span class="n">' + (i + 1) + '</span>' + esc(o) + '</button>'; }).join('') + '</div>';
+    h += (act === 4 ? '<button class="pbtn" id="bSort">Zuordnung abgeben</button>' : '') + (act ? '<button class="pbtn sec" id="bSortReset">Nochmal von vorn</button>' : '');
+  } else if (q.t === 'mc' || q.t === 'tf' || q.t === 'hint' || q.t === 'lie') {
     var order = fx.p || q.o.map(function (_, i) { return i; }), hid = fx.h || [];
-    h += '<div class="pans' + (q.t === 'tf' ? ' tf' : '') + '">' + order.map(function (i, k) {
+    h += '<div class="pans' + (q.t === 'tf' ? ' tf' : q.t === 'lie' ? ' lie' : '') + '">' + order.map(function (i, k) {
       if (q.t === 'tf') return '<button data-a="' + i + '" style="background:' + LCOL[i] + ';animation-delay:' + (k * 0.06) + 's">' + esc(q.o[i]) + '</button>';
       return '<button data-a="' + i + '" class="' + (hid.indexOf(i) >= 0 ? 'gone' : '') + '" style="animation-delay:' + (k * 0.06) + 's"><span class="L" style="background:' + LCOL[i] + '">' + LET[i] + '</span><span>' + esc(q.o[i]) + '</span></button>';
     }).join('') + '</div>';
@@ -1035,14 +1410,35 @@ function questionPhone(S, m, answered, fx) {
   return h;
 }
 
+function wishHtml(S) {
+  var off = S.cfg.off, opts = '<option value="">Egal – überrasch mich</option>' + Object.keys(CATS).filter(function (k) { return off.indexOf(k) < 0; }).map(function (k) {
+    return '<option value="' + k + '"' + (ME.wish === k ? ' selected' : '') + '>' + (isSpez(k) ? '★ ' : '') + esc(CATS[k]) + '</option>';
+  }).join('');
+  return '<div class="wl">Deine Wunschkategorie für die Tafel</div><select id="selWish">' + opts + '</select>';
+}
+function settingsHtml(S) {
+  var h = '<button class="pbtn sec" id="bSet">' + (ME.set ? 'Einstellungen schließen ▴' : 'Einstellungen: Ablauf & Kategorien ▾') + '</button>';
+  if (!ME.set) return h;
+  var pk = Object.keys(PRESETS).filter(function (k) { return PRESETS[k].join() === S.cfg.plan.join(); })[0];
+  h += '<div class="setbox"><h3>Ablauf</h3><div class="presets">' + [['kurz', 'Kurz · 3'], ['normal', 'Normal · 4'], ['gross', 'Großes Quiz · 6']].map(function (x) { return '<button data-pre="' + x[0] + '" class="' + (pk === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  S.cfg.plan.forEach(function (m, i) {
+    h += '<div class="prow"><span>Runde ' + (i + 1) + '</span><select data-plan="' + i + '"><option value="zufall"' + (m === 'zufall' ? ' selected' : '') + '>Zufall</option>' +
+      MODE_KEYS.map(function (k) { return '<option value="' + k + '"' + (m === k ? ' selected' : '') + '>' + esc(MODES[k].t) + '</option>'; }).join('') + '</select></div>';
+  });
+  h += '<div class="presets"><button data-rd="-"' + (S.cfg.plan.length <= 2 ? ' disabled style="opacity:.4"' : '') + '>– Runde</button><button data-rd="+"' + (S.cfg.plan.length >= 8 ? ' disabled style="opacity:.4"' : '') + '>+ Runde</button></div>' +
+    '<p style="font-size:13px">' + S.cfg.plan.length + ' Runden, ca. ' + planMin(S.cfg.plan) + ' Minuten. „Zufall“ nimmt einen Modus, der sonst nicht im Ablauf ist.</p><h3>Kategorien</h3><div class="catg">' +
+    Object.keys(CATS).map(function (k) { return '<button data-cat="' + k + '" class="' + (S.cfg.off.indexOf(k) >= 0 ? 'off' : '') + '">' + (isSpez(k) ? '★ ' : '') + esc(CATS[k]) + '</button>'; }).join('') +
+    '</div><p style="font-size:13px">Antippen zum An- und Abwählen. Mindestens 4 normale Kategorien bleiben an.</p><div class="err" id="setErr"></div></div>';
+  return h;
+}
 function rankHtml(lobby) {
   return '<div class="prank">' + (lobby ? S.pl : S.pl.slice().sort(function (a, b) { return b.s - a.s; })).map(function (p, i) {
-    return '<div class="' + (p.id === ME.pid ? 'me' : '') + '">' + avHtml(p.av, p.c) + '<span>' + (lobby ? '' : (i + 1) + '. ') + esc(p.n) + '</span><b>' + (lobby ? (p.o ? 'bereit' : 'offline') : fmt(p.s)) + '</b></div>';
+    return '<div class="' + (p.id === ME.pid ? 'me' : '') + '">' + avHtml(p.av, p.c) + '<span>' + (lobby ? '' : (i + 1) + '. ') + esc(p.n) + (lobby && p.w ? '<small>Wunsch: ' + esc(CATS[p.w] || '') + '</small>' : '') + '</span><b>' + (lobby ? (p.o ? 'bereit' : 'offline') : fmt(p.s)) + '</b></div>';
   }).join('') + '</div>';
 }
 function answer(v) {
   if (!S || !S.q || S.ph !== 'question') return;
-  myAns[S.q.id] = v;
+  myAns[S.q.id] = v; if (S.q.t === 'hint') ME.alv[S.q.id] = S.hl;
   send('ans', { pid: ME.pid, qid: S.q.id, v: v });
   if (navigator.vibrate) navigator.vibrate(30);
   viewKey = ''; renderPhone();
@@ -1050,6 +1446,31 @@ function answer(v) {
 function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 function bindPhone() {
   var b = $('pStart'); if (b) b.onclick = function () { send('start', { pid: ME.pid }); b.textContent = 'Startet …'; };
+  var sw = $('selWish'); if (sw) sw.onchange = function () { ME.wish = sw.value; LS.set('cq_wish', ME.wish); hello(); };
+  var bset = $('bSet'); if (bset) bset.onclick = function () { ME.set = !ME.set; viewKey = ''; renderPhone(); };
+  each('[data-pre]', function (el) { el.onclick = function () { send('cfg', { pid: ME.pid, plan: PRESETS[el.getAttribute('data-pre')], off: S.cfg.off }); }; });
+  each('[data-rd]', function (el) {
+    el.onclick = function () {
+      var pl = S.cfg.plan.slice();
+      if (el.getAttribute('data-rd') === '+' && pl.length < 8) pl.splice(pl.length - 1, 0, 'zufall');
+      else if (el.getAttribute('data-rd') === '-' && pl.length > 2) pl.splice(pl.length - 2, 1);
+      send('cfg', { pid: ME.pid, plan: pl, off: S.cfg.off });
+    };
+  });
+  each('[data-br]', function (el) { el.onclick = function () { send('ans', { pid: ME.pid, qid: S.q.id, v: +el.getAttribute('data-br') }); el.disabled = true; el.textContent = '…'; if (navigator.vibrate) navigator.vibrate(30); }; });
+  each('[data-mt]', function (el) { el.onclick = function () { if (ME.sortSel.length < 4) { ME.sortSel.push(+el.getAttribute('data-mt')); viewKey = ''; renderPhone(); } }; });
+  each('[data-plan]', function (el) {
+    el.onchange = function () { var pl = S.cfg.plan.slice(); pl[+el.getAttribute('data-plan')] = el.value; send('cfg', { pid: ME.pid, plan: pl, off: S.cfg.off }); };
+  });
+  each('[data-cat]', function (el) {
+    el.onclick = function () {
+      var k = el.getAttribute('data-cat'), off = S.cfg.off.slice(), i = off.indexOf(k);
+      if (i >= 0) off.splice(i, 1); else off.push(k);
+      var on = Object.keys(CATS).filter(function (x) { return !isSpez(x) && off.indexOf(x) < 0; });
+      if (on.length < 4) { $('setErr').textContent = 'Mindestens 4 normale Kategorien müssen an bleiben.'; return; }
+      el.classList.toggle('off'); send('cfg', { pid: ME.pid, plan: S.cfg.plan, off: off });
+    };
+  });
   each('[data-a]', function (el) { el.onclick = function () { answer(parseInt(el.getAttribute('data-a'), 10)); }; });
   each('[data-ci]', function (el) {
     el.onclick = function () { send('pick', { pid: ME.pid, ci: +el.getAttribute('data-ci'), di: +el.getAttribute('data-di') }); el.textContent = '✓'; if (navigator.vibrate) navigator.vibrate(30); };
