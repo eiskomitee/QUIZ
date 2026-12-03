@@ -76,7 +76,8 @@ body.tv{font-size:clamp(14px,1.25vw,44px)}
 #toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
 
 /* Lobby */
-.lobby{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:3em;align-items:center;height:100%;padding:1.5em 3em}
+.lobby{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:3em;align-items:start;height:100%;padding:1.5em 3em;box-sizing:border-box}
+.lobby>*{margin:auto 0}
 .joincard{background:var(--ink);color:var(--bg);border-radius:1.6em;padding:1.5em;text-align:center;box-shadow:0 0 0 .4em var(--peach),0 1em 3em #0007;transform:rotate(-1.5deg)}
 .joincard h2{font-size:2.3em;color:var(--coral)}
 .qr{width:min(100%,16em);aspect-ratio:1;margin:.5em auto}.qr svg{width:100%;height:100%;display:block}
@@ -526,23 +527,22 @@ function voLoad() {
   var S2 = window.STIMME; if (!S2 || !AU.ctx || VO.loading) return; VO.loading = 1;
   AU.voice = AU.ctx.createGain(); AU.voice.gain.value = 1.0;
   AU.vAn = AU.ctx.createAnalyser(); AU.vAn.fftSize = 512; AU.voice.connect(AU.vAn); AU.voice.connect(AU.out);
-  var keys = Object.keys(S2);
-  keys.forEach(function (k) { var g = k.replace(/_\d+$/, ''); (VO.groups[g] = VO.groups[g] || []).push(k); });
-  /* Rundenansagen zuerst, dann der Rest – immer nur ein Clip gleichzeitig, damit der TV nicht ins Stocken kommt */
-  keys.sort(function (a, b) { return (/^(runde|lobby|spiel)/.test(b) ? 1 : 0) - (/^(runde|lobby|spiel)/.test(a) ? 1 : 0); });
-  var i = 0;
-  (function next() {
-    if (i >= keys.length) return; var k = keys[i++], done = false;
-    var go = function () { if (done) return; done = true; setTimeout(next, 40); };
-    try {
-      var bin = atob(S2[k]), u = new Uint8Array(bin.length); for (var j = 0; j < bin.length; j++) u[j] = bin.charCodeAt(j);
-      var pr = AU.ctx.decodeAudioData(u.buffer, function (b) { VO.buf[k] = b; go(); }, go);
-      if (pr && pr.catch) pr.catch(go);
-    } catch (e) { go(); }
-  })();
+  Object.keys(S2).forEach(function (k) { var g = k.replace(/_\d+$/, ''); (VO.groups[g] = VO.groups[g] || []).push(k); });
+  VO.lru = [];
+}
+/* Clips erst beim Abspielen entpacken; höchstens 8 bleiben im Speicher */
+function voDecode(k, cb) {
+  if (VO.buf[k]) { cb(VO.buf[k]); return; }
+  var ok = false, done = function (b) { if (ok) return; ok = true; if (b) { VO.buf[k] = b; VO.lru.push(k);
+      while (VO.lru.length > 8) { var o = VO.lru.shift(); if (!(VO.cur && VO.cur.k === o)) delete VO.buf[o]; } } cb(b || null); };
+  try {
+    var bin = atob(window.STIMME[k]), u = new Uint8Array(bin.length); for (var j = 0; j < bin.length; j++) u[j] = bin.charCodeAt(j);
+    var pr = AU.ctx.decodeAudioData(u.buffer, done, function () { done(null); });
+    if (pr && pr.catch) pr.catch(function () { done(null); });
+  } catch (e) { done(null); }
 }
 function voPick(g) {
-  var list = (VO.groups[g] || []).filter(function (k) { return VO.buf[k]; }); if (!list.length) return null;
+  var list = VO.groups[g] || []; if (!list.length) return null;
   var opts = list.length > 1 ? list.filter(function (k) { return k !== VO.last[g]; }) : list;
   var k = opts[Math.floor(Math.random() * opts.length)]; VO.last[g] = k; return k;
 }
@@ -592,17 +592,23 @@ function axHide() {
 function voPlay(g, prio) {
   var k = voPick(g); if (!k) return;
   if (window.CQ_VOLOG) window.CQ_VOLOG.push(g);
-  try {
-    var src = AU.ctx.createBufferSource(); src.buffer = VO.buf[k]; src.connect(AU.voice); src.start(AU.ctx.currentTime + 0.03);
-    VO.cur = { src: src, prio: prio, g: g }; VO.until = Date.now() + VO.buf[k].duration * 1000 + 120;
-    applyMode(); axShow(g);
-    src.onended = function () {
-      if (VO.cur && VO.cur.src === src) { VO.cur = null; applyMode(); axHide(); }
-      var nq = VO.q; VO.q = null; if (nq && Date.now() <= nq.at + 600) setTimeout(function () { voPlay(nq.g, nq.prio); }, 150);
-    };
-  } catch (e) {}
+  var me = { src: null, prio: prio, g: g, k: k, pend: 1 };
+  VO.cur = me; VO.until = Date.now() + 2500;
+  voDecode(k, function (b) {
+    if (VO.cur !== me) return;
+    if (!b) { VO.cur = null; return; }
+    try {
+      var src = AU.ctx.createBufferSource(); src.buffer = b; src.connect(AU.voice); src.start(AU.ctx.currentTime + 0.03);
+      me.src = src; me.pend = 0; VO.until = Date.now() + b.duration * 1000 + 120;
+      applyMode(); axShow(g);
+      src.onended = function () {
+        if (VO.cur === me) { VO.cur = null; applyMode(); axHide(); }
+        var nq = VO.q; VO.q = null; if (nq && Date.now() <= nq.at + 600) setTimeout(function () { voPlay(nq.g, nq.prio); }, 150);
+      };
+    } catch (e) { VO.cur = null; }
+  });
 }
-function voStop() { if (VO.cur) { try { VO.cur.src.onended = null; VO.cur.src.stop(); } catch (e) {} VO.cur = null; } VO.q = null; applyMode(); axHide(); }
+function voStop() { if (VO.cur) { try { if (VO.cur.src) { VO.cur.src.onended = null; VO.cur.src.stop(); } } catch (e) {} VO.cur = null; } VO.q = null; applyMode(); axHide(); }
 function voToggle() { VO.on = VO.on ? 0 : 1; LS.set('cq_voice', VO.on); if (!VO.on) voStop(); else { auInit(); voLoad(); } var b = $('vBtn'); if (b) b.textContent = VO.on ? 'Stimme: an' : 'Stimme: aus'; if (G) push(); }
 /* Lautstärke der Stimme 0..1 – später für den Mund der Figur */
 function voLevel() {
@@ -713,6 +719,9 @@ function tvBoot() {
   if (!QS.length) { $('bootMsg').textContent = 'Fragen konnten nicht geladen werden (fragen.js fehlt?).'; return; }
   auInit();
   document.body.className = 'tv'; show('tv');
+  /* Schriftgröße nach Breite UND Höhe – sonst wird bei TV-Browsern mit weniger Bildhöhe oben abgeschnitten */
+  var fit = function () { var f = Math.max(12, Math.min(44, window.innerWidth * 0.0125, window.innerHeight * 0.0215)); document.body.style.fontSize = f.toFixed(2) + 'px'; };
+  fit(); window.addEventListener('resize', fit);
   var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ', code = '';
   for (var i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
   var url = location.origin + location.pathname + '?code=' + code, qr = '';
@@ -742,7 +751,7 @@ function tvBoot() {
   });
   ch.subscribe(function (s) { setConn(s === 'SUBSCRIBED'); if (s === 'SUBSCRIBED') { ch.track({ tv: 1 }); push(); } });
   setInterval(function () { if (G.order.length) bcast(); }, 3000);
-  setInterval(burnTick, 120000); setInterval(saverTick, 9000);
+  /* OLED-Schutz (Wandern + Schoner) abgeschaltet – Stand 03.12. abends */
   $('saver').onclick = saverWake; document.addEventListener('keydown', function () { if (document.body.className === 'tv') saverWake(); });
   push();
 }
