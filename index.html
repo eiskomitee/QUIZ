@@ -284,6 +284,8 @@ body.tv #tvOv.on{display:flex}
 .opts.col{grid-template-columns:1fr;gap:.6em}
 .opts.col .opt{font-size:1.5em;min-height:2.4em;padding:.45em .9em}
 .still .opt{animation:none}
+/* Gleiche Frage nur aktualisiert (z. B. jemand hat geantwortet): nichts neu einfliegen lassen */
+.noanim .opt,.noanim .clue,.noanim .qtext,.noanim .qhead,.noanim .sitem,.noanim .estbox,.noanim .bc.v,.noanim .dcard,.noanim .cmpw,.noanim .pans button,.noanim .hint:not(.nw),.noanim .glist div,.noanim .res{animation:none}
 /* Mehr oder weniger */
 .cmpw{align-self:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:3.4em;line-height:1;color:var(--bg);background:var(--mustard);padding:.15em .7em;border-radius:.4em;letter-spacing:.04em;animation:zoom .5s cubic-bezier(.3,1.5,.5,1) both;box-shadow:0 .15em 0 #a8802a}
 .rv .cmpw{animation:none}
@@ -1523,7 +1525,8 @@ function renderTV() {
         break;
     }
     $('tvHead').innerHTML = head;
-    $('tvMain').innerHTML = h; $('tvMain').classList.toggle('rv', S.ph === 'reveal');
+    var tvB = S.ph + '|' + (S.q ? S.q.id : '') + '|' + (S.hl || '');
+    $('tvMain').innerHTML = h; $('tvMain').classList.toggle('rv', S.ph === 'reveal'); $('tvMain').classList.toggle('noanim', tvB === renderTV.b); renderTV.b = tvB;
     var b = $('tvStart') || $('tvAgain');
     if (b) { b.onclick = startGame; b.focus(); }
     var sb2 = $('sndBtn'); if (sb2) sb2.onclick = cycleSound;
@@ -1798,12 +1801,13 @@ function renderPhone() {
       h = '<h2>' + (S.r < S.nr ? 'Zwischenstand' : 'Endstand') + '</h2>' + rankHtml();
       break;
     case 'podium':
-      h = '<p>Du bist</p><h1 style="font-size:62px">Platz ' + rank + '</h1><p>mit <b style="color:var(--peach)">' + fmt(m.s) + '</b> Punkten</p>' + rankHtml() +
-        (S.host === ME.pid ? settingsHtml(S) + '<button class="pbtn" id="pStart">Nochmal spielen</button>' : '');
+      h = '<p>Du bist</p><h1 style="font-size:62px">Platz ' + rank + '</h1><p>mit <b style="color:var(--peach)">' + fmt(m.s) + '</b> Punkten</p>' + rankHtml() + wishHtml(S) +
+        (S.host === ME.pid ? settingsHtml(S) + '<button class="pbtn" id="pStart">Nochmal spielen</button>' : '<p>Wähl schon mal deine Wunschkategorie – ' + esc(S.pl[0].n) + ' startet die nächste Partie.</p>');
       if (rank === 1) confetti();
       break;
   }
-  $('pMain').innerHTML = h;
+  var pB = S.ph + '|' + qid + '|' + (answered ? 1 : 0) + '|' + (S.hl || '');
+  $('pMain').innerHTML = h; $('pMain').classList.toggle('noanim', pB === renderPhone.b); renderPhone.b = pB;
   if ($('inEst')) $('inEst').value = ME.estDraft || '';
   bindPhone();
 }
