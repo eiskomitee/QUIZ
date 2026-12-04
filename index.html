@@ -228,6 +228,9 @@ body.tv #tvOv.on{display:flex}
 .avpick button{background:var(--bg2);border:3px solid transparent;border-radius:14px;padding:8px 0;display:flex;justify-content:center}
 .avpick button .av{font-size:17px}
 .avpick button.on{border-color:var(--peach);background:var(--bg3)}
+.ptxt{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:22px;line-height:1.2;margin:10px 0 6px;color:var(--ink)}
+.pclu{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}.pclu div{background:var(--bg2);border-radius:12px;padding:8px 12px;font-weight:700;font-size:16px}.pclu div.nw{border:2px solid var(--peach)}
+.mqr{background:#fff;border-radius:14px;padding:8px;width:190px;margin:10px auto 4px;line-height:0}.mqr svg{width:100%;height:auto}
 .lookup{display:inline-flex;align-items:center;gap:8px;justify-content:center;background:var(--bg2);border-radius:99px;padding:8px 16px;font-weight:800;color:var(--peach);font-size:15px}
 .pans{display:grid;gap:11px}
 .pans button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;font-size:18px;background:var(--ink);min-height:64px;box-shadow:0 5px 0 #0006;transition:transform .08s;animation:flyin .35s both}
@@ -353,6 +356,7 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
   <p class="mut" style="font-size:20px;margin:0 0 10px">Die Quizshow fürs Wohnzimmer</p>
   <button id="bTv">Auf dem Fernseher starten</button>
   <button id="bPh" class="alt">Mit dem Handy mitspielen</button>
+  <button id="bMob" class="alt">Unterwegs spielen (nur Handys)</button>
   <p class="mut" id="bootMsg" style="font-size:14px"></p>
 </section>
 
@@ -489,12 +493,19 @@ function avHtml(av, col, cls) { return '<span class="av ' + (cls || '') + '" sty
 
 var sb = null, ch = null;
 function client() { if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY, { realtime: { params: { eventsPerSecond: 20 } } }); return sb; }
-function send(ev, payload) { if (ch) ch.send({ type: 'broadcast', event: ev, payload: payload }); }
+var HOST = { on: false, pid: null }, LOCALH = {};
+function send(ev, payload) {
+  if (!ch) return;
+  /* Unterwegs-Modus: dieses Handy ist Spielleitung und Spieler zugleich – Spieler-Events bleiben im Gerät */
+  if (HOST.on && ev !== 'st' && ev !== 'seen') { var p = JSON.parse(JSON.stringify(payload || {})); setTimeout(function () { if (LOCALH[ev]) LOCALH[ev]({ payload: p }); }, 0); return; }
+  ch.send({ type: 'broadcast', event: ev, payload: payload });
+}
 
 /* ===================================================================
    SOUND (nur am Fernseher): Effekte + Lounge-Musik, alles synthetisch
    =================================================================== */
 var AU = { ctx: null, mode: LS.get('cq_snd', 2), duck: 0.3 };
+function sndKey() { return HOST.on ? 'cq_msnd' : 'cq_snd'; }
 var SND_LABEL = ['Ton: aus', 'Ton: nur Effekte', 'Ton: Musik + Effekte'];
 function auInit() {
   if (AU.ctx) { if (AU.ctx.state === 'suspended') AU.ctx.resume(); return; }
@@ -616,7 +627,7 @@ function voLevel() {
   var a = new Uint8Array(AU.vAn.fftSize); AU.vAn.getByteTimeDomainData(a); var m = 0;
   for (var i = 0; i < a.length; i++) m = Math.max(m, Math.abs(a[i] - 128)); return m / 128;
 }
-function cycleSound() { AU.mode = (AU.mode + 2) % 3; LS.set('cq_snd', AU.mode); auInit(); applyMode(); var b = $('sndBtn'); if (b) b.textContent = SND_LABEL[AU.mode]; }
+function cycleSound() { AU.mode = (AU.mode + 2) % 3; LS.set(sndKey(), AU.mode); auInit(); applyMode(); var b = $('sndBtn'); if (b) b.textContent = SND_LABEL[AU.mode]; }
 function tone(f, t0, dur, type, vol, dest, att, rel) {
   var c = AU.ctx, o = c.createOscillator(), g = c.createGain(); att = att || 0.01; rel = rel || 0.12;
   o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
@@ -718,10 +729,12 @@ function newPlayer(name, av, col) { return { name: name, av: av, col: col, score
 function tvBoot() {
   if (!QS.length) { $('bootMsg').textContent = 'Fragen konnten nicht geladen werden (fragen.js fehlt?).'; return; }
   auInit();
-  document.body.className = 'tv'; show('tv');
+  if (!HOST.on) { document.body.className = 'tv'; show('tv'); }
   /* Schriftgröße nach Breite UND Höhe – sonst wird bei TV-Browsern mit weniger Bildhöhe oben abgeschnitten */
+  if (!HOST.on) {
   var fit = function () { var f = Math.max(12, Math.min(44, window.innerWidth * 0.0125, window.innerHeight * 0.0215)); document.body.style.fontSize = f.toFixed(2) + 'px'; };
   fit(); window.addEventListener('resize', fit);
+  }
   var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ', code = '';
   for (var i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
   var url = location.origin + location.pathname + '?code=' + code, qr = '';
@@ -731,6 +744,7 @@ function tvBoot() {
     modes: [], mode: null, L: {}, pickQ: [], hl: 0, ht: 0, bl: '', cfg: loadCfg() };
   client();
   ch = sb.channel('couchquiz-' + code, { config: { broadcast: { self: false }, presence: { key: 'tv' } } });
+  if (HOST.on) { G.mob = 1; var on0 = ch.on; ch.on = function (t, f, cb) { if (t === 'broadcast') LOCALH[f.event] = cb; return on0.call(ch, t, f, cb); }; }
   ch.on('broadcast', { event: 'hello' }, function (m) { onHello(m.payload); });
   ch.on('broadcast', { event: 'ans' }, function (m) { onAns(m.payload); });
   ch.on('broadcast', { event: 'pick' }, function (m) { onPick(m.payload); });
@@ -745,7 +759,7 @@ function tvBoot() {
   ch.on('broadcast', { event: 'start' }, function (m) { if (m.payload && m.payload.pid === G.order[0]) startGame(); });
   ch.on('presence', { event: 'sync' }, function () {
     var st = ch.presenceState();
-    G.order.forEach(function (id) { var P = G.players[id], was = P.online; P.online = !!st[id]; if (!was && P.online) welcomeBack(P); });
+    G.order.forEach(function (id) { var P = G.players[id], was = P.online; P.online = !!st[id] || id === HOST.pid; if (!was && P.online) welcomeBack(P); });
     if (G.vote) voteCheck();
     push();
   });
@@ -756,7 +770,18 @@ function tvBoot() {
   push();
 }
 
-function push() { bcast(); renderTV(); }
+function push() { bcast(); renderTV(); if (HOST.on) hostLocal(); }
+function hostLocal() { S = JSON.parse(JSON.stringify(snap())); lastSt = Date.now(); renderPhone(); }
+/* Unterwegs: Handy-Bildschirm anlassen, solange gespielt wird */
+function wakeOn() { try { if (HOST.on && navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then(function (l) { HOST.wl = l; }).catch(function () {}); } catch (e) {} }
+function hostBoot() {
+  HOST.on = true; HOST.pid = ME.pid; AU.mode = LS.get('cq_msnd', 0);
+  document.body.className = 'phone'; show('phone');
+  tvBoot(); if (!G) return;
+  ME.code = G.code;
+  send('hello', { pid: ME.pid, name: ME.name, av: ME.av, wish: ME.wish });
+  wakeOn(); document.addEventListener('visibilitychange', function () { if (!document.hidden) { wakeOn(); if (G) push(); } });
+}
 function bcast() { send('st', snap()); }
 function later(ms, fn) {
   clearTimeout(G.tid); G.tfn = fn; G.tat = Date.now() + ms;
@@ -879,7 +904,7 @@ function snap() {
     vt: G.vote ? { id: G.vote.id, act: G.vote.act, by: G.vote.by, yes: Object.keys(G.vote.yes), rem: Math.max(0, G.vote.end - Date.now()) } : null,
     got: Object.keys(G.ans), fx: G.fx, sab: Object.keys(G.sab), ev: G.ev,
     cfg: { off: Object.keys(G.cfg.off), plan: G.cfg.plan, vo: VO.on ? 1 : 0 },
-    fan: G.mode === 'fan' ? G.fan : null,
+    fan: G.mode === 'fan' ? G.fan : null, mob: G.mob ? 1 : 0,
     pl: G.order.map(function (id) { var p = G.players[id]; return { id: id, n: p.name, av: p.av, c: p.col, s: p.score, o: p.online, l: p.last, j: p.j, w: p.wish || '', lad: p.lad || 0, cd: p.mcd && p.mcd > Date.now() ? 1 : 0 }; })
   };
   if (G.mode === 'tafel') { s.qn = 12 - boardLeft().length; s.qt = 12; } else if (G.list) { s.qn = G.qn; s.qt = G.list.length; }
@@ -1664,20 +1689,21 @@ var ME = { pid: LS.get('cq_pid', null), name: LS.get('cq_name', ''), av: LS.get(
 if (!ME.pid) { ME.pid = 'p' + Math.random().toString(36).slice(2, 10); LS.set('cq_pid', ME.pid); }
 if (!ICONS[ME.av]) ME.av = ICON_KEYS[Math.floor(Math.random() * ICON_KEYS.length)];
 
-function phoneBoot(code) {
+function phoneBoot(code, host) {
   document.body.className = 'phone'; show('phone');
   $('pMe').innerHTML = '';
   var grid = ICON_KEYS.map(function (k, i) { return '<button data-av="' + k + '" class="' + (k === ME.av ? 'on' : '') + '" aria-label="' + k + '">' + avHtml(k, PCOL[i % PCOL.length]) + '</button>'; }).join('');
-  $('pMain').innerHTML = '<h1>Mitspielen</h1>' +
-    '<input id="inCode" maxlength="4" placeholder="Raumcode" autocomplete="off" style="text-transform:uppercase;letter-spacing:.25em" value="' + esc(code || '') + '">' +
+  $('pMain').innerHTML = (host ? '<h1>Unterwegs spielen</h1><p>Dein Handy leitet das Spiel und du spielst mit. Die anderen scannen danach deinen QR-Code.</p>' : '<h1>Mitspielen</h1>' +
+    '<input id="inCode" maxlength="4" placeholder="Raumcode" autocomplete="off" style="text-transform:uppercase;letter-spacing:.25em" value="' + esc(code || '') + '">') +
     '<input id="inName" maxlength="14" placeholder="Dein Name" autocomplete="off" value="' + esc(ME.name) + '">' +
     '<p>Wähle deine Spielfigur</p><div class="avpick">' + grid + '</div>' +
-    '<button class="pbtn" id="bJoin">Los geht’s</button><div class="err" id="pErr"></div>';
+    '<button class="pbtn" id="bJoin">' + (host ? 'Raum eröffnen' : 'Los geht’s') + '</button><div class="err" id="pErr"></div>';
   Array.prototype.forEach.call(document.querySelectorAll('[data-av]'), function (b) {
     b.onclick = function () { ME.av = b.getAttribute('data-av'); Array.prototype.forEach.call(document.querySelectorAll('[data-av]'), function (x) { x.classList.toggle('on', x === b); }); };
   });
   $('bJoin').onclick = function () {
-    var c = $('inCode').value.trim().toUpperCase(), n = $('inName').value.trim();
+    var c = host ? '' : $('inCode').value.trim().toUpperCase(), n = $('inName').value.trim();
+    if (host) { if (!n) { $('pErr').textContent = 'Bitte gib deinen Namen ein.'; return; } ME.name = n.slice(0, 14); LS.set('cq_name', ME.name); LS.set('cq_av', ME.av); hostBoot(); return; }
     if (c.length !== 4) { $('pErr').textContent = 'Der Raumcode hat 4 Buchstaben.'; return; }
     if (!n) { $('pErr').textContent = 'Bitte gib deinen Namen ein.'; return; }
     ME.name = n.slice(0, 14); LS.set('cq_name', ME.name); LS.set('cq_av', ME.av); join(c);
@@ -1753,7 +1779,7 @@ function renderPhone() {
   if (ig && (S.vt || S.pz || S.go || ME.menu)) { $('pMain').innerHTML = menuPhone(S, m); bindPhone(); return; }
   switch (S.ph) {
     case 'lobby':
-      h = '<div style="font-size:34px">' + avHtml(m.av, m.c, 'pop') + '</div><h1>Du bist dabei!</h1>' + wishHtml(S) + rankHtml(true) +
+      h = (HOST.on && G ? '<h2>Die anderen scannen diesen Code</h2><div class="mqr">' + G.qr + '</div><p>oder Raumcode <b style="color:var(--peach);letter-spacing:.15em">' + G.code + '</b> eingeben</p><p class="mut" style="font-size:13px">Lass dein Handy während des Spiels an – es leitet die Runde.</p>' : '<div style="font-size:34px">' + avHtml(m.av, m.c, 'pop') + '</div><h1>Du bist dabei!</h1>') + wishHtml(S) + rankHtml(true) +
         (S.host === ME.pid ? settingsHtml(S) + '<button class="pbtn" id="pStart">Spiel starten</button><p>Warte, bis alle drin sind.</p>' : '<p>Warte, bis ' + esc(S.pl[0].n) + ' das Spiel startet …</p>');
       break;
     case 'intro':
@@ -1795,6 +1821,7 @@ function renderPhone() {
       else if (q.t === 'ho') h += '<p>' + esc(q.o[0]) + ': <b>' + esc(rv.vals[0]) + '</b><br>' + esc(q.o[1]) + ': <b>' + esc(rv.vals[1]) + '</b></p>';
       else if (!l.ok && q.t !== 'lie' && q.t !== 'match') h += '<p>Richtig war: <b style="color:var(--okl)">' + esc(q.o[rv.c]) + '</b></p>';
       if (S.md === 'leiter') h += '<p><span class="badge">Leiter: Stufe ' + (m.lad || 0) + ' von 8</span></p>';
+      if (S.mob && S.pl.length > 1) h += rankHtml();
       if (navigator.vibrate) navigator.vibrate(good ? 40 : [60, 60, 60]);
       break;
     case 'scores':
@@ -1831,11 +1858,17 @@ function menuPhone(S, m) {
   return h;
 }
 
+function mobQ(q) {
+  var h = q.t === 'hint' ? '' : '<div class="ptxt">' + esc(q.text) + '</div>';
+  if (q.t === 'hint') h += '<div class="ptxt">' + esc(q.text) + '</div><div class="pclu">' + (q.h || []).map(function (x, i, a) { return '<div class="' + (i === a.length - 1 ? 'nw' : '') + '">' + (i + 1) + '. ' + esc(x) + '</div>'; }).join('') + '</div>';
+  if (q.clu) h += '<div class="pclu">' + q.clu.map(function (x) { return '<div>' + esc(x) + '</div>'; }).join('') + '</div>';
+  return h;
+}
 function questionPhone(S, m, answered, fx) {
   var q = S.q, h = '';
   if (q.t === 'br') {
     var B = S.bs || { h: {}, m: {}, out: [] }, mine = B.turn === ME.pid, out = B.out.indexOf(ME.pid) >= 0;
-    h = '<p>' + esc(q.k) + ' · ' + esc(q.bl) + '</p><div><span class="lookup">Lies die Frage am Fernseher</span></div>';
+    h = '<p>' + esc(q.k) + ' · ' + esc(q.bl) + '</p>' + (S.mob ? mobQ(q) : '<div><span class="lookup">Lies die Frage am Fernseher</span></div>');
     if (out) return h + '<h2 style="color:#ff9a9a">Du bist raus für dieses Brett</h2><p>Schau den anderen zu …</p>';
     if (!mine) return h + (B.turn ? '<div style="font-size:30px">' + avOf(S, B.turn) + '</div><h2>' + esc(nameOf(S, B.turn)) + ' ist dran …</h2>' : '<h2>Gleich geht’s los …</h2>') + '<div class="ptimer"><i data-timer></i></div>';
     return h + '<h2 style="color:var(--peach)">Du bist dran!</h2><p>Tippe einen Begriff, der passt</p><div class="brp">' + q.o.map(function (o, i) {
@@ -1845,7 +1878,7 @@ function questionPhone(S, m, answered, fx) {
   }
   h += (S.heim === ME.pid ? '<div><span class="badge">Heimspiel: +50 % / −50 %</span></div>' : '') +
     (S.md === 'leiter' ? '<div><span class="badge">Deine Stufe: ' + (m.lad || 0) + ' von 8 · richtig bringt ' + LEITER[Math.min(7, m.lad || 0)] + '</span></div>' : '') +
-    '<p>' + esc(q.k) + ' · ' + esc(q.t === 'hint' ? 'Jetzt: ' + q.pts + ' Punkte' : q.bl) + '</p><div><span class="lookup">' + (q.t === 'hint' ? 'Lies die Hinweise am Fernseher' : 'Lies die Frage am Fernseher') + '</span></div>';
+    '<p>' + esc(q.k) + ' · ' + esc(q.t === 'hint' ? 'Jetzt: ' + q.pts + ' Punkte' : q.bl) + '</p>' + (S.mob ? mobQ(q) : '<div><span class="lookup">' + (q.t === 'hint' ? 'Lies die Hinweise am Fernseher' : 'Lies die Frage am Fernseher') + '</span></div>');
   if (fx.spy) {
     var sp = pl(S, fx.spy.id), sv = fx.spy.v, stxt;
     if (q.t === 'est') stxt = 'schätzt ' + fmtV(sv) + ' ' + esc(q.u);
@@ -1857,7 +1890,7 @@ function questionPhone(S, m, answered, fx) {
   if (S.fan && S.fan !== ME.pid) {
     var fnm = esc(nameOf(S, S.fan));
     if (answered) return h + '<h2 style="color:var(--okl)">Tipp ist drin ✓</h2><p>Du tippst: ' + fnm + (myAns[q.id] ? ' schafft es.' : ' blamiert sich.') + '</p><p>Mal sehen …</p><div class="ptimer"><i data-timer></i></div>';
-    return h + '<div style="font-size:30px">' + avOf(S, S.fan) + '</div><h2>Weiß ' + fnm + ' das?</h2><p>' + esc(q.text) + '</p>' +
+    return h + '<div style="font-size:30px">' + avOf(S, S.fan) + '</div><h2>Weiß ' + fnm + ' das?</h2>' + (S.mob ? '' : '<p>' + esc(q.text) + '</p>') +
       '<div class="pans tf"><button data-a="1" style="background:var(--ok)">Schafft es ✓</button><button data-a="0" style="background:#c0504d">Blamiert sich ✗</button></div>' +
       '<p>Richtig getippt: 100 Punkte</p><div class="ptimer"><i data-timer></i></div>';
   }
@@ -1941,7 +1974,7 @@ function settingsHtml(S) {
   var h = '<button class="pbtn sec" id="bSet">' + (ME.set ? 'Einstellungen schließen ▴' : 'Einstellungen: Ablauf & Kategorien ▾') + '</button>';
   if (!ME.set) return h;
   var pk = Object.keys(PRESETS).filter(function (k) { return PRESETS[k].join() === S.cfg.plan.join(); })[0];
-  h += '<div class="setbox"><h3>Ton</h3><div class="presets"><button id="bVox" class="' + (S.cfg.vo ? 'on' : '') + '">Moderatorstimme: ' + (S.cfg.vo ? 'an' : 'aus') + '</button></div><h3>Ablauf</h3><div class="presets">' + [['kurz', 'Kurz · 3'], ['normal', 'Normal · 4'], ['gross', 'Großes Quiz · 6']].map(function (x) { return '<button data-pre="' + x[0] + '" class="' + (pk === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  h += '<div class="setbox"><h3>Ton</h3><div class="presets">' + (HOST.on ? '<button id="bMSnd" class="' + (AU.mode ? 'on' : '') + '">' + SND_LABEL[AU.mode] + '</button>' : '') + '<button id="bVox" class="' + (S.cfg.vo ? 'on' : '') + '">Moderatorstimme: ' + (S.cfg.vo ? 'an' : 'aus') + '</button></div><h3>Ablauf</h3><div class="presets">' + [['kurz', 'Kurz · 3'], ['normal', 'Normal · 4'], ['gross', 'Großes Quiz · 6']].map(function (x) { return '<button data-pre="' + x[0] + '" class="' + (pk === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
   S.cfg.plan.forEach(function (m, i) {
     h += '<div class="prow"><span>Runde ' + (i + 1) + '</span><select data-plan="' + i + '"><option value="zufall"' + (m === 'zufall' ? ' selected' : '') + '>Zufall</option>' +
       MODE_KEYS.map(function (k) { return '<option value="' + k + '"' + (m === k ? ' selected' : '') + '>' + esc(MODES[k].t) + '</option>'; }).join('') + '</select></div>';
@@ -1971,6 +2004,7 @@ function bindPhone() {
   each('[data-bet]', function (el) { el.onclick = function () { var v = +el.getAttribute('data-bet'); send('bet', { pid: ME.pid, qid: S.q.id, v: v }); ME.bets[S.q.id] = v; viewKey = ''; renderPhone(); if (navigator.vibrate) navigator.vibrate(30); }; });
   each('[data-vote]', function (el) { el.onclick = function () { send('vote', { pid: ME.pid, id: S.vt.id, yes: el.getAttribute('data-vote') === '1' }); ME.voted = S.vt.id; viewKey = ''; renderPhone(); if (navigator.vibrate) navigator.vibrate(30); }; });
   var b = $('pStart'); if (b) b.onclick = function () { send('start', { pid: ME.pid }); b.textContent = 'Startet …'; };
+  var ms = $('bMSnd'); if (ms) ms.onclick = function () { cycleSound(); viewKey = ''; renderPhone(); };
   var sw = $('selWish'); if (sw) sw.onchange = function () { ME.wish = sw.value; LS.set('cq_wish', ME.wish); hello(); };
   var bset = $('bSet'); if (bset) bset.onclick = function () { ME.set = !ME.set; viewKey = ''; renderPhone(); };
   var bv = $('bVox'); if (bv) bv.onclick = function () { send('vox', { pid: ME.pid, on: S.cfg.vo ? 0 : 1 }); };
@@ -2027,6 +2061,7 @@ function bindPhone() {
 
 /* ---------- Start ---------- */
 $('bTv').onclick = tvBoot;
+$('bMob').onclick = function () { phoneBoot('', true); };
 $('bPh').onclick = function () { phoneBoot(''); };
 var mCode = location.search.match(/[?&]code=([A-Za-z]{4})/);
 if (!window.supabase) $('bootMsg').textContent = 'Verbindungsbibliothek konnte nicht geladen werden. Internet prüfen.';
