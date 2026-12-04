@@ -231,6 +231,22 @@ body.tv #tvOv.on{display:flex}
 .ptxt{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:22px;line-height:1.2;margin:10px 0 6px;color:var(--ink)}
 .pclu{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}.pclu div{background:var(--bg2);border-radius:12px;padding:8px 12px;font-weight:700;font-size:16px}.pclu div.nw{border:2px solid var(--peach)}
 .mqr{background:#fff;border-radius:14px;padding:8px;width:190px;margin:10px auto 4px;line-height:0}.mqr svg{width:100%;height:auto}
+.flagbtn{background:none;border:1px solid #ffffff30;color:var(--mut);border-radius:99px;padding:6px 14px;font-size:13px;margin-top:10px;width:auto}
+.flagbox{display:flex;flex-direction:column;gap:6px;margin-top:10px}.flagbox p{margin:0 0 2px;font-weight:700}.flagbox button{font-size:14px;padding:9px;border-radius:12px;background:var(--bg2);color:var(--ink);border:0}.flagbox button.sec{opacity:.7}
+.opts.bfv{grid-template-columns:1fr 1fr}.opts.bfv .opt{font-size:1em;padding-top:.45em;padding-bottom:.45em}
+.bfrev{display:flex;flex-direction:column;gap:.35em;max-width:60em;margin:0 auto}
+.bfo{display:grid;grid-template-columns:auto 1fr auto auto;gap:.6em;align-items:center;background:var(--bg2);border-radius:.6em;padding:.4em .8em;font-size:1.35em;animation:fadeup .5s both;opacity:.85}
+.bfo .L{width:1.6em;height:1.6em;border-radius:.4em;display:grid;place-items:center;color:var(--bg);font-weight:800}
+.bfo .lab{font-size:.75em;color:var(--mut);font-weight:700}.bfo.ok{background:var(--ok);color:var(--bg);opacity:1}.bfo.ok .lab{color:var(--bg)}
+.bfo .who{display:flex;gap:.2em}
+.pprog{font-size:13px;color:var(--mut);margin:-6px 0 10px;text-align:center}.pprog i{display:block;height:4px;border-radius:4px;background:var(--peach);margin-top:5px;transition:width .4s}
+.pgot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}.pgot span{display:flex;align-items:center;gap:4px;font-size:12px;background:var(--bg2);border-radius:99px;padding:2px 9px 2px 3px;opacity:.6}.pgot span.y{opacity:1;color:var(--okl)}.pgot .av{width:20px;height:20px;font-size:12px}
+.pans2{display:flex;flex-direction:column;gap:6px;margin:12px 0}.pans2 .hd{font-weight:800;font-size:14px;color:var(--mut)}.pans2>div:not(.hd){display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:12px;padding:7px 10px;text-align:left;border-left:4px solid #c0504d}.pans2>div.ok{border-left-color:var(--ok)}
+.pans2>div>span:not(.av){flex:1;display:flex;flex-direction:column}.pans2 small{color:var(--mut);font-size:13px}.pans2 em{font-style:normal;font-weight:800;white-space:nowrap}.pans2 .av{width:30px;height:30px;font-size:16px}
+.brp button[disabled]:not(.hit):not(.miss){opacity:.6}
+.ppod{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:6px;margin:14px 0}.ppod .st{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px}.ppod .st small{color:var(--mut)}
+.ppod .blk{width:100%;border-radius:10px 10px 0 0;background:var(--bg2);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;color:var(--mustard)}.ppod .s1 .blk{height:90px;background:#e8b84a33}.ppod .s2 .blk{height:62px}.ppod .s3 .blk{height:44px}
+.paw{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px;text-align:left}.paw div{background:var(--bg2);border-radius:12px;padding:8px 12px;font-size:14px}.paw small{display:block;color:var(--mut)}
 .lookup{display:inline-flex;align-items:center;gap:8px;justify-content:center;background:var(--bg2);border-radius:99px;padding:8px 16px;font-weight:800;color:var(--peach);font-size:15px}
 .pans{display:grid;gap:11px}
 .pans button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;font-size:18px;background:var(--ink);min-height:64px;box-shadow:0 5px 0 #0006;transition:transform .08s;animation:flyin .35s both}
@@ -375,8 +391,6 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 <div id="saver"><div><div class="logo">Couch<span>quiz</span></div><p id="saverTxt"></p></div></div>
 <div class="confetti" id="confetti"></div>
 
-<script src="fragen.js"></script>
-<script src="stimme.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
@@ -385,11 +399,11 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 var SB_URL = 'https://ecxnoyrnsozvfbbgzhuu.supabase.co';
 var SB_KEY = 'sb_publishable_dJAiYEcRWJbt0DQiaznLIQ_b7tTECNh';
 var CATS = window.KATEGORIEN || {};
-var QS = window.FRAGEN || [];
+var QS = [];
 var SPEZ = window.SPEZIAL || [];
 function isSpez(k) { return SPEZ.indexOf(k) >= 0; }
-var LET = ['A', 'B', 'C', 'D'];
-var LCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5'];
+var LET = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
+var LCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5', '#7fd1ae', '#f2a0c4', '#ffb36b', '#9fd8e8', '#d4c07a'];
 var PCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5', '#ffb86b', '#f49ac1', '#d4a373', '#9fd3e6'];
 var TIME = { mc: 20, tf: 15, est: 30, sort: 40, blitz: 10, ho: 12, lie: 25, match: 45, nn: 20 };
 var JOK = { f: '50:50', k: 'Klauen', p: 'Spion' };
@@ -425,13 +439,15 @@ var MODES = {
   poker: { t: 'Zahlen-Poker', s: '5 Schätzfragen · Einsatz 50, 100 oder 200', mus: 1, nj: 1, r: ['Erst setzen (10 Sekunden), dann schätzen (25 Sekunden)', 'Am nächsten dran: Einsatz doppelt zurück – alle anderen verlieren ihren Einsatz', 'Genau getroffen bringt +100 extra. Wer unsicher ist, setzt lieber wenig!'] },
   nenner: { t: 'Der gemeinsame Nenner', s: '6 Rätsel · je 200 Punkte', mus: 1, r: ['Vier Hinweise auf einmal – was haben sie gemeinsam?', 'Mal eine Person oder Sache, mal ein Wort, das überall passt', 'Schnell sein bringt bis zu 20 % Bonus'] },
   fan: { t: 'Fan-Check', s: 'Fragen aus euren Wunschkategorien · 200 / 100 Punkte', mus: 1, nj: 1, r: ['Jeder bekommt Fragen aus seiner Wunschkategorie – nur der Fan antwortet', 'Alle anderen tippen: Weiß er’s oder blamiert er sich?', 'Fan richtig: 200 Punkte · richtig getippt: 100 Punkte'] },
+  bluff: { t: 'Bluff', s: '4 Fragen · bis zu 400 Punkte', mus: 1, nj: 1, r: ['Kuriose Frage mit Lücke – erfindet eine glaubwürdige falsche Antwort', 'Dann findet die echte Antwort zwischen allen Fakes: 200 Punkte', 'Wer auf deinen Fake reinfällt, bringt dir 100 Punkte (max. 200 pro Frage)'] },
   blitz: { t: 'Blitzrunde', s: '10 Fragen · bis zu 150 Punkte · 10 Sekunden', mus: 2, nj: 1, r: ['Wer zuerst richtig antwortet, holt 150 Punkte', 'Danach gibt’s 120, 90 und 60 Punkte', 'Falsch gibt 0, egal wie schnell – hier kann man nochmal aufholen!'] }
 };
-var MODE_KEYS = ['warm', 'tafel', 'schaetz', 'poker', 'hinweis', 'nenner', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett', 'fan', 'blitz'];
-var POOL = ['tafel', 'schaetz', 'poker', 'hinweis', 'nenner', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett', 'fan'];
+var MODE_KEYS = ['warm', 'tafel', 'schaetz', 'poker', 'hinweis', 'nenner', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett', 'fan', 'bluff', 'blitz'];
+var POOL = ['tafel', 'schaetz', 'poker', 'hinweis', 'nenner', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett', 'fan', 'bluff'];
+var BLUFF_WRITE = 45000, BLUFF_VOTE = 20000;
 var DEF_PLAN = ['warm', 'zufall', 'zufall', 'blitz'];
 var PRESETS = { kurz: ['warm', 'zufall', 'blitz'], normal: ['warm', 'zufall', 'zufall', 'blitz'], gross: ['warm', 'zufall', 'zufall', 'zufall', 'zufall', 'blitz'] };
-var MINUTES = { warm: 4, tafel: 9, schaetz: 5, hinweis: 5, hoeher: 4, leiter: 4, luege: 4, zuordnen: 5, brett: 6, blitz: 3, poker: 5, nenner: 4, fan: 4, zufall: 5 };
+var MINUTES = { warm: 4, tafel: 9, schaetz: 5, hinweis: 5, hoeher: 4, leiter: 4, luege: 4, zuordnen: 5, brett: 6, blitz: 3, poker: 5, nenner: 4, fan: 4, bluff: 7, zufall: 5 };
 var POKER_BETS = [50, 100, 200], POKER_BET = 10000, POKER_EST = 25000;
 function planMin(p) { return p.reduce(function (a, m) { return a + (MINUTES[m] || 5); }, 0); }
 var BR_TURN = 15000;
@@ -453,10 +469,29 @@ function cleanPlan(p) { if (!Array.isArray(p) || p.length < 2) p = DEF_PLAN; ret
 function planName(m) { return m === 'zufall' ? 'Zufall' : MODES[m].t; }
 
 function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'q' + (h >>> 0).toString(36); }
+/* Fragen und Stimme lädt nur, wer sie braucht (Fernseher bzw. Spielleiter-Handy) – Handys per QR-Code sparen 3,7 MB */
 var QID = {};
+function initQS() {
+  QS = window.FRAGEN || []; QID = {}; CATS = window.KATEGORIEN || CATS; SPEZ = window.SPEZIAL || SPEZ;
 QS.forEach(function (q) { q.id = hash(q.k + '|' + q.t + '|' + q.q + '|' + (q.items ? q.items[0][0] : q.t === 'hint' ? q.a : q.t === 'ho' ? q.a[0] + '/' + q.b[0] : q.t === 'lie' ? q.a[0] : q.t === 'match' ? q.p[0][0] : q.t === 'br' ? q.r[0] : q.t === 'nn' ? q.a : ''));
   if (QID[q.id] && q.a) q.id = hash(q.id + '|' + q.a[0]);
   QID[q.id] = 1; });
+  var bl = {}; LS.get('cq_block', []).forEach(function (id) { bl[id] = 1; }); QS = QS.filter(function (q) { return !bl[q.id]; });
+}
+function loadData(cb) {
+  if (loadData.done) { cb(); return; }
+  (loadData.q = loadData.q || []).push(cb);
+  if (loadData.busy) return; loadData.busy = 1;
+  var files = ['fragen.js', 'stimme.js'], n = 0;
+  var next = function () {
+    if (n >= files.length) { initQS(); loadData.done = 1; var q = loadData.q; loadData.q = []; q.forEach(function (f) { f(); }); return; }
+    var el = document.createElement('script'); el.src = files[n++] + '?v=' + (window.CQ_VER || 1);
+    el.onload = el.onerror = function () { setTimeout(next, 0); };
+    document.head.appendChild(el);
+  };
+  next();
+}
+
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -754,6 +789,8 @@ function tvBoot() {
   ch.on('broadcast', { event: 'seen' }, function (m) { onSeen(m.payload); });
   ch.on('broadcast', { event: 'wake' }, function () { saverWake(); });
   ch.on('broadcast', { event: 'bet' }, function (m) { onBet(m.payload); });
+  ch.on('broadcast', { event: 'flag' }, function (m) { onFlag(m.payload); });
+  ch.on('broadcast', { event: 'lie' }, function (m) { onLie(m.payload); });
   ch.on('broadcast', { event: 'menu' }, function (m) { onMenu(m.payload); });
   ch.on('broadcast', { event: 'vote' }, function (m) { onVote(m.payload); });
   ch.on('broadcast', { event: 'start' }, function (m) { if (m.payload && m.payload.pid === G.order[0]) startGame(); });
@@ -776,7 +813,11 @@ function hostLocal() { S = JSON.parse(JSON.stringify(snap())); lastSt = Date.now
 function wakeOn() { try { if (HOST.on && navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then(function (l) { HOST.wl = l; }).catch(function () {}); } catch (e) {} }
 function hostBoot() {
   HOST.on = true; HOST.pid = ME.pid; AU.mode = LS.get('cq_msnd', 0);
-  document.body.className = 'phone'; show('phone');
+  document.body.className = 'phone'; show('phone'); auInit();
+  if (!loadData.done) $('pMain').innerHTML = '<h2>Lade Fragen …</h2>';
+  loadData(function () { voLoad(); hostBoot2(); });
+}
+function hostBoot2() {
   tvBoot(); if (!G) return;
   ME.code = G.code;
   send('hello', { pid: ME.pid, name: ME.name, av: ME.av, wish: ME.wish });
@@ -897,14 +938,31 @@ function renderOv(S) {
 }
 function boardLeft() { var l = []; if (G.board) G.board.forEach(function (c, ci) { c.cells.forEach(function (x, di) { if (!x.done) l.push([ci, di]); }); }); return l; }
 
+function CATQ() { if (!CATQ.v) { var h = {}; QS.forEach(function (q) { h[q.k] = 1; }); CATQ.v = Object.keys(h); } return CATQ.v; }
+/* ---------- Frage melden: landet in Supabase (Tabelle quiz_flags) und kommt auf diesem Gerät nie wieder ---------- */
+function onFlag(d) {
+  if (!d || !d.qid) return; var P = G.players[d.pid]; if (!P) return;
+  G.flags = G.flags || {}; var key = d.qid + '|' + d.pid; if (G.flags[key]) return; G.flags[key] = 1;
+  var q = null; for (var i = 0; i < QS.length; i++) if (QS[i].id === d.qid) { q = QS[i]; break; }
+  if (!q && G.q && G.q.id === d.qid) q = G.q;
+  var bl = LS.get('cq_block', []); if (bl.indexOf(d.qid) < 0) { bl.push(d.qid); LS.set('cq_block', bl); }
+  QS = QS.filter(function (x) { return x.id !== d.qid; });
+  var raw = {}; if (q) Object.keys(q).forEach(function (k) { if (k !== 'id') raw[k] = q[k]; });
+  try {
+    sb.from('quiz_flags').insert({ qid: String(d.qid).slice(0, 40), typ: q ? String(q.t).slice(0, 10) : '', kat: q ? String(CATS[q.k] || q.k).slice(0, 40) : '',
+      frage: q ? String(q.q).slice(0, 600) : '', antwort: JSON.stringify(raw).slice(0, 600), grund: String(d.why || '').slice(0, 60), spieler: String(P.name).slice(0, 30) })
+      .then(function (r) { if (r && r.error) console.warn('Meldung', r.error); });
+  } catch (e) {}
+  G.ev = { id: ++toastId, t: P.name + ' hat die Frage gemeldet – sie kommt nicht wieder' }; push();
+}
 function snap() {
   var s = {
     ph: G.phase, r: G.round, md: G.mode, nr: G.modes.length, mds: G.modes, host: G.order[0] || null, picker: G.picker, heim: G.heim, pc: G.pickCell,
     rem: G.frz ? G.frem : (G.deadline ? Math.max(0, G.deadline - Date.now()) : 0), dur: G.dur, fz: G.frz ? 1 : 0, pz: G.pz ? 1 : 0, go: G.go ? 1 : 0,
     vt: G.vote ? { id: G.vote.id, act: G.vote.act, by: G.vote.by, yes: Object.keys(G.vote.yes), rem: Math.max(0, G.vote.end - Date.now()) } : null,
-    got: Object.keys(G.ans), fx: G.fx, sab: Object.keys(G.sab), ev: G.ev,
+    got: G.bf && G.bf.st === 'write' ? Object.keys(G.bf.lies) : Object.keys(G.ans), fx: G.fx, sab: Object.keys(G.sab), ev: G.ev,
     cfg: { off: Object.keys(G.cfg.off), plan: G.cfg.plan, vo: VO.on ? 1 : 0 },
-    fan: G.mode === 'fan' ? G.fan : null, mob: G.mob ? 1 : 0,
+    fan: G.mode === 'fan' ? G.fan : null, mob: G.mob ? 1 : 0, cq: G.phase === 'lobby' || G.phase === 'podium' ? CATQ() : null, cn: G.phase === 'lobby' || G.phase === 'podium' ? CATS : null, sp: G.phase === 'lobby' || G.phase === 'podium' ? SPEZ : null,
     pl: G.order.map(function (id) { var p = G.players[id]; return { id: id, n: p.name, av: p.av, c: p.col, s: p.score, o: p.online, l: p.last, j: p.j, w: p.wish || '', lad: p.lad || 0, cd: p.mcd && p.mcd > Date.now() ? 1 : 0 }; })
   };
   if (G.mode === 'tafel') { s.qn = 12 - boardLeft().length; s.qt = 12; } else if (G.list) { s.qn = G.qn; s.qt = G.list.length; }
@@ -914,6 +972,7 @@ function snap() {
     if (G.q.cw) s.q.cw = G.q.cw;
     if (G.q.clu) s.q.clu = G.q.clu;
     if (G.pk) s.pk = { st: G.pk.st, b: Object.keys(G.pk.b) };
+    if (G.bf) s.bf = { st: G.bf.st, bad: G.bf.bad, own: G.bf.src ? G.bf.src.map(function (x) { return x.by; }) : null };
     if (G.bs) s.bs = { h: G.bs.h, m: G.bs.m, out: Object.keys(G.bs.out), turn: G.bs.turn };
     if (G.q.t === 'hint') { s.hl = G.hl; s.q.h = G.q.hints.slice(0, G.hl); s.q.hn = G.q.hints.length; s.q.pts = HINT_PTS[Math.max(0, G.hl - 1)]; }
   }
@@ -984,7 +1043,7 @@ function startGame() {
   var modes = G.cfg.plan.slice();
   for (var i = 0; i < modes.length; i++) if (modes[i] === 'zufall') {
     /* Zahlen-Poker nie als erste Runde: mit 0 Punkten kann man nichts verlieren */
-    var free = shuffle(POOL.filter(function (x) { return modes.indexOf(x) < 0 && !(i === 0 && x === 'poker'); }));
+    var free = shuffle(POOL.filter(function (x) { return modes.indexOf(x) < 0 && !(i === 0 && x === 'poker') && (x !== 'bluff' || QS.filter(function (q) { return q.t === 'bf'; }).length >= 8); }));
     if (!free.length) free = shuffle(POOL.filter(function (x) { return x !== modes[i - 1]; }));
     modes[i] = free[0];
   }
@@ -1057,6 +1116,7 @@ function buildFan(used) {
 }
 
 function buildList(m, used, norm, avoid) {
+  var off = function (q) { return G.cfg.off[q.k]; };
   var ch = function (q) { return norm(q) && isChoice(q); };
   if (m === 'warm') return shuffle(pickSpread([1, 1, 1, 1, 2, 2, 2, 2], ch, used, avoid));
   if (m === 'blitz') return shuffle(pickSpread([1, 1, 1, 1, 1, 2, 2, 2, 2, 2], ch, used, avoid));
@@ -1066,6 +1126,7 @@ function buildList(m, used, norm, avoid) {
   if (m === 'zuordnen') return pickN(6, function (q) { return norm(q) && q.t === 'match'; }, used);
   if (m === 'nenner') return pickN(6, function (q) { return norm(q) && q.t === 'nn'; }, used);
   if (m === 'poker') return pickN(5, function (q) { return norm(q) && q.t === 'est'; }, used);
+  if (m === 'bluff') return pickN(4, function (q) { return !off(q) && q.t === 'bf'; }, used);
   if (m === 'brett') return pickN(3, function (q) { return norm(q) && q.t === 'br'; }, used);
   if (m === 'hoeher') {
     /* bunt gemischt: höchstens 2 Duelle pro Vergleichsart und 3 pro Kategorie */
@@ -1107,6 +1168,7 @@ function nextQ() {
   else if (m === 'leiter') bl = 'Stufe für Stufe: 50 bis 400 Punkte';
   else if (m === 'luege' || m === 'zuordnen' || m === 'nenner') base = 200;
   else if (m === 'poker') { base = 0; secs = POKER_EST / 1000; bl = 'Zahlen-Poker ' + G.qn + ' von ' + G.list.length; }
+  else if (m === 'bluff') { base = 200; secs = BLUFF_WRITE / 1000; bl = 'Bluff ' + G.qn + ' von ' + G.list.length; }
   else if (m === 'brett') { bl = 'Brett ' + G.qn + ' von ' + G.list.length + ' · Treffer: 50, 75, 100 …'; secs = 15; }
   else if (m === 'fan') {
     G.fan = (G.FAN[G.round] || [])[G.qn - 1] || null; var FP = G.players[G.fan];
@@ -1114,7 +1176,7 @@ function nextQ() {
     base = 200; bl = 'Fan-Check: ' + FP.name + (FP.fanR ? ' (zugelost)' : '');
     if (G.qn > 1) setTimeout(function () { say('fan_tippen', 1, 0.5, 0); }, 1500);
   }
-  if (G.qn > 1 && m !== 'blitz' && m !== 'brett' && m !== 'hoeher' && m !== 'poker' && m !== 'fan') say('frage_naechste', 1, 0.25, 0);
+  if (G.qn > 1 && m !== 'blitz' && m !== 'brett' && m !== 'hoeher' && m !== 'poker' && m !== 'fan' && m !== 'bluff') say('frage_naechste', 1, 0.25, 0);
   ask(q, base, secs, null, bl);
 }
 
@@ -1179,8 +1241,9 @@ function ask(q, base, secs, heim, bl) {
     var an = [q.a].concat(q.w), on = shuffle([0, 1, 2, 3]);
     Q.t = 'mc'; Q.opts = on.map(function (i) { return an[i]; }); Q.c = on.indexOf(0); Q.clu = q.h;
   }
+  else if (q.t === 'bf') { Q.a = q.a; Q.w = q.w || []; Q.opts = null; }
   else Q.c = q.v;
-  clearInterval(G.ht); G.hl = 0; G.pk = null;
+  clearInterval(G.ht); G.hl = 0; G.pk = null; G.bf = null;
   G.q = Q; G.ans = {}; G.base = base; G.bl = bl || base + ' Punkte'; G.heim = heim; G.rev = null; G.fx = {}; G.sab = {}; G.klau = []; G.prevGot = {};
   G.dur = secs * 1000; G.deadline = Date.now() + G.dur; G.phase = 'question';
   if (Q.t === 'hint') {
@@ -1197,6 +1260,11 @@ function ask(q, base, secs, heim, bl) {
     G.pk = { st: 'bet', b: {} }; G.dur = POKER_BET; G.deadline = Date.now() + G.dur; push(); sfx('whoosh');
     say('poker_setzen', 2, G.qn === 1 ? 1 : 0.4);
     later(G.dur + 300, pokerGo);
+    return;
+  }
+  if (Q.t === 'bf') {
+    G.bf = { st: 'write', lies: {}, bad: {} }; push(); sfx('whoosh');
+    later(G.dur + 300, bluffVote);
     return;
   }
   if (Q.t === 'br') {
@@ -1222,6 +1290,52 @@ function onBet(p) {
   var v = parseInt(p.v, 10); if (POKER_BETS.indexOf(v) < 0) return;
   G.pk.b[p.pid] = v; push(); sfx('coin');
   if (G.order.every(function (id) { return G.pk.b[id] || !G.players[id].online; })) later(800, pokerGo);
+}
+
+/* ---------- Bluff: Fakes schreiben, echte Antwort finden ---------- */
+function bfNorm(t) { return String(t || '').toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, ''); }
+function bfTooClose(t, a) {
+  var x = bfNorm(t), y = bfNorm(a); if (!x) return true;
+  return x === y || (x.length >= 4 && y.indexOf(x) >= 0 && x.length >= y.length * 0.6) || (y.length >= 4 && x.indexOf(y) >= 0);
+}
+function onLie(p) {
+  if (G.frz || !p || !G.bf || G.bf.st !== 'write' || G.phase !== 'question' || !G.q || p.qid !== G.q.id || !G.players[p.pid] || G.bf.lies[p.pid]) return;
+  var t = String(p.v || '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!t) return;
+  if (bfTooClose(t, G.q.a)) { G.bf.bad[p.pid] = (G.bf.bad[p.pid] || 0) + 1; push(); return; }
+  delete G.bf.bad[p.pid]; G.bf.lies[p.pid] = t; push(); sfx('blip');
+  if (G.order.every(function (id) { return G.bf.lies[id] || !G.players[id].online; })) later(900, bluffVote);
+}
+function bluffVote() {
+  if (!G.bf || G.bf.st !== 'write' || G.phase !== 'question') return;
+  var Q = G.q, items = [{ t: Q.a, truth: 1, by: [] }], seen = {}; seen[bfNorm(Q.a)] = items[0];
+  G.order.forEach(function (id) { var t = G.bf.lies[id]; if (!t) return; var k = bfNorm(t); if (seen[k]) { seen[k].by.push(id); return; } seen[k] = { t: t, by: [id] }; items.push(seen[k]); });
+  var nLies = items.length - 1, need = Math.max(1, 4 - nLies);
+  shuffle(Q.w.slice()).forEach(function (w) { if (need > 0 && !seen[bfNorm(w)]) { seen[bfNorm(w)] = 1; items.push({ t: w, house: 1, by: [] }); need--; } });
+  items = shuffle(items);
+  Q.opts = items.map(function (x) { return x.t; }); Q.c = items.findIndex ? items.findIndex(function (x) { return x.truth; }) : items.indexOf(items.filter(function (x) { return x.truth; })[0]);
+  G.bf.src = items.map(function (x) { return { by: x.by, h: x.house ? 1 : 0 }; });
+  G.bf.st = 'vote'; G.ans = {}; G.dur = BLUFF_VOTE; G.deadline = Date.now() + G.dur; push(); sfx('whoosh');
+  later(G.dur + 400, reveal);
+}
+function bluffEnd() {
+  var Q = G.q, src = G.bf.src, picks = {}, pts = {}, fooled = {};
+  G.order.forEach(function (id) { var a = G.ans[id]; if (a) picks[id] = a.v; });
+  Object.keys(picks).forEach(function (id) { var s2 = src[picks[id]]; if (s2) s2.by.forEach(function (au) { if (au !== id) (fooled[au] = fooled[au] || []).push(id); }); });
+  var anyOk = false;
+  G.order.forEach(function (id) {
+    var P = G.players[id], found = picks[id] === Q.c, b = [], d = 0;
+    if (found) { d += 200; b.push('Echte Antwort gefunden'); anyOk = true; } else if (picks[id] !== undefined) { var s3 = src[picks[id]]; b.push(s3 && s3.h ? 'Auf einen Fake vom Spiel reingefallen' : 'Auf einen Fake reingefallen'); } else b.push('Nicht getippt');
+    var f = fooled[id] || [];
+    if (f.length) { var fp = Math.min(200, f.length * 100); d += fp; b.push(f.map(function (x) { return G.players[x].name; }).join(' & ') + ' ' + (f.length > 1 ? 'sind' : 'ist') + ' auf deinen Fake reingefallen: +' + fp); }
+    P.score += d; pts[id] = d;
+    if (picks[id] !== undefined || G.bf.lies[id]) P.st.ans++;
+    if (found) { P.st.ok++; P.st.cat[Q.k] = (P.st.cat[Q.k] || 0) + 200; }
+    P.last = { ok: found, d: d, b: b, v: picks[id] === undefined ? null : picks[id], qid: Q.id, fool: f.length };
+  });
+  G.rev = { c: Q.c, p: picks, g: [], part: {}, rank: [], src: src, pts: pts, lies: G.bf.lies };
+  G.phase = 'reveal'; G.deadline = 0; G.dur = 0; setDuck(false); push(); sfx(anyOk ? 'ok' : 'bad');
+  if (anyOk && G.order.every(function (id) { return picks[id] === Q.c || !G.players[id].online; })) say('alle_richtig', 2, 0.7); else if (Object.keys(fooled).length) say('verzockt', 1, 0.4); else if (!anyOk) say('keiner', 2, 0.6);
+  later(9000, nextQ);
 }
 
 /* ---------- Treffer-Brett: reihum tippen ---------- */
@@ -1262,7 +1376,7 @@ function brEnd() {
 }
 
 function onAns(p) {
-  if (G.frz || (G.pk && G.pk.st === 'bet')) return;
+  if (G.frz || (G.pk && G.pk.st === 'bet') || (G.bf && G.bf.st !== 'vote')) return;
   if (G.phase !== 'question' || !p || !G.q || p.qid !== G.q.id || G.ans[p.pid] || !G.players[p.pid]) return;
   var v, Q = G.q;
   if (Q.t === 'br') { brPick(p.pid, parseInt(p.v, 10)); return; }
@@ -1272,7 +1386,7 @@ function onAns(p) {
     v = p.v.map(function (x) { return parseInt(x, 10); });
     if (v.some(function (x) { return !(x >= 0 && x < 4); }) || v.filter(function (x, i) { return v.indexOf(x) === i; }).length !== 4) return;
   }
-  else { v = parseInt(p.v, 10); if (!(v >= 0 && v < Q.opts.length)) return; }
+  else { v = parseInt(p.v, 10); if (!(v >= 0 && v < Q.opts.length)) return; if (G.bf && G.bf.src[v] && G.bf.src[v].by.indexOf(p.pid) >= 0) return; }
   G.ans[p.pid] = { v: v, t: Date.now(), lv: G.hl };
   push(); sfx('blip');
   var allIn = G.order.every(function (id) { return G.ans[id] || !G.players[id].online; });
@@ -1306,6 +1420,7 @@ function onJoker(p) {
 }
 
 function reveal() {
+  if (G.q && G.q.t === 'bf') { if (G.phase === 'question' && G.bf && G.bf.st === 'vote') bluffEnd(); return; }
   if (G.phase !== 'question') return;
   clearInterval(G.ht); if (G.q.t === 'hint') G.hl = G.q.hints.length;
   var Q = G.q, base = G.base, start = G.deadline - G.dur, n = G.order.length, win = {}, half = {}, guesses = [], anyOk = false;
@@ -1469,7 +1584,7 @@ function podium() {
     })
   };
   G.q = null; G.board = null; G.round = 0; G.mode = null; G.deadline = 0; G.phase = 'podium'; musStyle(0); setDuck(false); push(); syncSeen();
-  sfx('fanfare'); confetti();
+  sfx('fanfare'); if (!HOST.on) confetti();
 }
 
 /* ---------- TV-Darstellung ---------- */
@@ -1502,7 +1617,7 @@ function renderTV() {
   var S = snap(), h = '', head = '';
   TIMER.end = Date.now() + S.rem; TIMER.dur = S.dur; TIMER.tickOn = S.ph === 'question'; TIMER.frz = !!S.fz;
   renderOv(S);
-  var key = [S.ph, S.r, S.q ? S.q.id : '', S.picker, S.pc ? S.pc.join() : '', S.hl || '', S.bs ? JSON.stringify(S.bs) : '', S.pk ? JSON.stringify(S.pk) : '', S.ph === 'lobby' ? S.pl.map(function (p) { return p.id + p.av + p.n + p.w; }).join() + JSON.stringify(S.cfg) : ''].join('|');
+  var key = [S.ph, S.r, S.q ? S.q.id : '', S.picker, S.pc ? S.pc.join() : '', S.hl || '', S.bs ? JSON.stringify(S.bs) : '', S.pk ? JSON.stringify(S.pk) : '', S.bf ? S.bf.st : '', S.ph === 'lobby' ? S.pl.map(function (p) { return p.id + p.av + p.n + p.w; }).join() + JSON.stringify(S.cfg) : ''].join('|');
   var rebuild = key !== tvKey; tvKey = key;
   if (rebuild) {
     if (S.ph !== 'lobby') {
@@ -1634,6 +1749,18 @@ function questionHtml(S) {
       h += '<div class="sortlist">' + q.o.map(function (o, i) { return '<div class="sitem" style="animation-delay:' + (i * 0.18) + 's"><span class="n">✓</span>' + esc(o) + '<span class="v">' + esc(q.o2[rv.c[i]]) + '</span></div>'; }).join('') + '</div>' +
         '<div class="sres">' + S.pl.map(function (p) { var pt = rv.part[p.id]; return '<div class="' + (pt === 4 ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (pt === undefined ? '–' : pt + '/4') + '</div>'; }).join('') + '</div>';
     }
+  } else if (q.t === 'bf') {
+    if (!rv && (!S.bf || S.bf.st === 'write')) h += '<div class="estbox">Erfindet am Handy eine glaubwürdige <b style="color:var(--mustard)">falsche Antwort</b>!<div class="betlist">' + S.pl.map(function (p) { var y = S.got.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div></div>';
+    else if (!rv) h += '<div class="estbox" style="margin-bottom:.4em;padding:.5em">Welche Antwort ist die echte?</div>' + optsHtml(S, q, null, ' bfv');
+    else {
+      h += '<div class="bfrev">' + q.o.map(function (o, i) {
+        var sx = rv.src[i], who = Object.keys(rv.p).filter(function (id) { return rv.p[id] === i; });
+        var lab = sx.by.length ? 'Fake von ' + sx.by.map(function (id) { return esc(nameOf(S, id)); }).join(' & ') : i === rv.c ? 'ECHT' : 'Fake vom Spiel';
+        return '<div class="bfo' + (i === rv.c ? ' ok' : '') + '" style="animation-delay:' + (i === rv.c ? 0.3 + q.o.length * 0.5 : 0.3 + i * 0.5) + 's"><span class="L" style="background:' + LCOL[i] + '">' + LET[i] + '</span><span class="t">' + esc(o) + '</span><span class="lab">' + lab + '</span><span class="who">' + who.map(function (id) { return avOf(S, id, 'pop'); }).join('') + '</span></div>';
+      }).join('') + '</div><div class="sres">' + S.pl.map(function (p) { var d = rv.pts[p.id] || 0; return '<div class="' + (d ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': +' + d + '</div>'; }).join('') + '</div>';
+    }
+    if (!rv) h += '<div class="timer"><i data-timer></i></div>';
+    return h;
   } else if (q.t === 'br') {
     var B = S.bs || { h: {}, m: {}, out: [] };
     if (!rv) h += '<div class="brturn">' + (B.turn ? avOf(S, B.turn) + '<span><b>' + esc(nameOf(S, B.turn)) + '</b> ist dran</span>' : '<span>Gleich geht’s los …</span>') + '</div>';
@@ -1684,7 +1811,8 @@ function questionHtml(S) {
 /* ===================================================================
    HANDY (Mitspieler)
    =================================================================== */
-var ME = { pid: LS.get('cq_pid', null), name: LS.get('cq_name', ''), av: LS.get('cq_av', ''), wish: LS.get('cq_wish', ''), code: '', jt: null, sortSel: [], estDraft: '', set: false, alv: {}, bets: {} },
+var FLAG_WHY = ['Lösung steht in der Frage', 'Antwort ist falsch', 'Frage ist unklar / mehrdeutig', 'Zu leicht oder sinnlos'];
+var ME = { flag: {}, flagOpen: null, lies: {}, lieDraft: '', pid: LS.get('cq_pid', null), name: LS.get('cq_name', ''), av: LS.get('cq_av', ''), wish: LS.get('cq_wish', ''), code: '', jt: null, sortSel: [], estDraft: '', set: false, alv: {}, bets: {} },
   S = null, lastSt = 0, myAns = {}, viewKey = '';
 if (!ME.pid) { ME.pid = 'p' + Math.random().toString(36).slice(2, 10); LS.set('cq_pid', ME.pid); }
 if (!ICONS[ME.av]) ME.av = ICON_KEYS[Math.floor(Math.random() * ICON_KEYS.length)];
@@ -1716,7 +1844,7 @@ function join(code) {
   if (ch) sb.removeChannel(ch);
   $('pMain').innerHTML = '<h2>Verbinde …</h2><p>Raum ' + esc(code) + '</p>';
   ch = sb.channel('couchquiz-' + code, { config: { broadcast: { self: false }, presence: { key: ME.pid } } });
-  ch.on('broadcast', { event: 'st' }, function (m) { S = m.payload; lastSt = Date.now(); renderPhone(); });
+  ch.on('broadcast', { event: 'st' }, function (m) { S = m.payload; lastSt = Date.now(); if (S.cn) { CATS = S.cn; SPEZ = S.sp || SPEZ; } renderPhone(); });
   ch.on('broadcast', { event: 'seen' }, function (m) {
     if (!m.payload || !Array.isArray(m.payload.ids)) return;
     var mine = LS.get('cq_seenb', []), have = {}; mine.forEach(function (id) { have[id] = 1; });
@@ -1767,13 +1895,14 @@ function renderPhone() {
   var qid = S.q ? S.q.id : '';
   var answered = !!(S.q && (myAns[qid] !== undefined || S.got.indexOf(ME.pid) >= 0));
   if (S.q && myAns[qid] !== undefined && S.got.indexOf(ME.pid) < 0 && S.ph === 'question') send('ans', { pid: ME.pid, qid: qid, v: myAns[qid] });
-  if (ME.lastQ !== qid) { ME.lastQ = qid; ME.jt = null; ME.sortSel = []; ME.estDraft = ''; }
+  if (ME.lastQ !== qid) { ME.lastQ = qid; ME.jt = null; ME.sortSel = []; ME.estDraft = ''; ME.lieDraft = ''; }
   var fx = (S.fx && S.fx[ME.pid]) || {};
   var key = [S.ph, S.r, qid, answered ? 1 : 0, S.picker, S.host === ME.pid ? 1 : 0, m.j, JSON.stringify(fx), ME.jt, (m.j.indexOf('p') >= 0 && !answered ? S.got.join(',') : ''), ME.sortSel.join(','), S.sab.join(','),
     S.ph === 'lobby' || S.ph === 'podium' ? S.pl.map(function (p) { return p.n + p.av + p.w; }).join(',') + JSON.stringify(S.cfg) + (ME.set ? 1 : 0) : '', S.hl || '',
-    S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : '', S.bs ? JSON.stringify(S.bs) + S.rem : '', S.pk ? JSON.stringify(S.pk) : '', ME.menu ? 1 : 0, S.pz, S.go, m.cd, S.vt ? S.vt.id + S.vt.yes.join() + (ME.voted === S.vt.id ? 1 : 0) : ''].join('|');
+    S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : '', S.bs ? JSON.stringify(S.bs) + S.rem : '', S.pk ? JSON.stringify(S.pk) : '', (S.mob && S.ph === 'question' ? S.got.join(',') : ''), S.bf ? S.bf.st + (S.bf.bad[ME.pid] || '') + (S.got.indexOf(ME.pid) >= 0 ? 'y' : '') : '', ME.menu ? 1 : 0, S.pz, S.go, m.cd, S.vt ? S.vt.id + S.vt.yes.join() + (ME.voted === S.vt.id ? 1 : 0) : ''].join('|');
   if (key === viewKey) return;
   var inp = $('inEst'); if (inp) ME.estDraft = inp.value;
+  var inl = $('inLie'); if (inl) ME.lieDraft = inl.value;
   viewKey = key;
   var h = '';
   if (ig && (S.vt || S.pz || S.go || ME.menu)) { $('pMain').innerHTML = menuPhone(S, m); bindPhone(); return; }
@@ -1804,7 +1933,8 @@ function renderPhone() {
       var l = m.l || {}, q = S.q, rv = S.rev, good = l.ok || l.half || (l.part && l.d > 0);
       if (q.t === 'br') {
         h = '<div class="resbox ' + (l.hits ? 'ok' : 'no') + '"><div class="res ' + (l.hits ? 'ok' : 'no') + '" style="font-size:42px">' + (l.hits || 0) + ' Treffer</div><h1 style="color:var(--ink)">' + (l.d ? sgn(l.d) : '±0') + '</h1></div>' +
-          '<p>Richtig waren: ' + rv.c.map(function (i) { return esc(q.o[i]); }).join(', ') + '</p>';
+          '<p>Richtig waren: ' + rv.c.map(function (i) { return esc(q.o[i]); }).join(', ') + '</p>' +
+          (ME.flag[q.id] ? '<p class="mut" style="font-size:14px">Danke, Frage gemeldet ✓</p>' : ME.flagOpen === q.id ? '<div class="flagbox"><p>Was stimmt nicht?</p>' + FLAG_WHY.map(function (w, i) { return '<button data-flag="' + i + '">' + esc(w) + '</button>'; }).join('') + '<button class="sec" data-flag="-1">Abbrechen</button></div>' : '<button class="flagbtn" id="bFlag">⚑ Frage melden</button>');
         break;
       }
       h = '<div class="resbox ' + (good ? 'ok' : 'no') + '">';
@@ -1821,21 +1951,27 @@ function renderPhone() {
       else if (q.t === 'ho') h += '<p>' + esc(q.o[0]) + ': <b>' + esc(rv.vals[0]) + '</b><br>' + esc(q.o[1]) + ': <b>' + esc(rv.vals[1]) + '</b></p>';
       else if (!l.ok && q.t !== 'lie' && q.t !== 'match') h += '<p>Richtig war: <b style="color:var(--okl)">' + esc(q.o[rv.c]) + '</b></p>';
       if (S.md === 'leiter') h += '<p><span class="badge">Leiter: Stufe ' + (m.lad || 0) + ' von 8</span></p>';
-      if (S.mob && S.pl.length > 1) h += rankHtml();
+      if (S.mob && S.pl.length > 1) h += mobAnswers(S, q, rv) + rankHtml();
       if (navigator.vibrate) navigator.vibrate(good ? 40 : [60, 60, 60]);
+      h += ME.flag[q.id] ? '<p class="mut" style="font-size:14px">Danke, Frage gemeldet ✓</p>' : ME.flagOpen === q.id ?
+        '<div class="flagbox"><p>Was stimmt nicht?</p>' + FLAG_WHY.map(function (w, i) { return '<button data-flag="' + i + '">' + esc(w) + '</button>'; }).join('') + '<button class="sec" data-flag="-1">Abbrechen</button></div>' :
+        '<button class="flagbtn" id="bFlag">⚑ Frage melden</button>';
       break;
     case 'scores':
       h = '<h2>' + (S.r < S.nr ? 'Zwischenstand' : 'Endstand') + '</h2>' + rankHtml();
       break;
     case 'podium':
+      if (S.mob) { h = mobPodium(S, m, rank); if (rank === 1) confetti(); break; }
       h = '<p>Du bist</p><h1 style="font-size:62px">Platz ' + rank + '</h1><p>mit <b style="color:var(--peach)">' + fmt(m.s) + '</b> Punkten</p>' + rankHtml() + wishHtml(S) +
         (S.host === ME.pid ? settingsHtml(S) + '<button class="pbtn" id="pStart">Nochmal spielen</button>' : '<p>Wähl schon mal deine Wunschkategorie – ' + esc(S.pl[0].n) + ' startet die nächste Partie.</p>');
       if (rank === 1) confetti();
       break;
   }
+  if (S.mob && ['intro', 'pick', 'picked', 'question', 'reveal', 'scores'].indexOf(S.ph) >= 0) h = mobProg(S) + h;
   var pB = S.ph + '|' + qid + '|' + (answered ? 1 : 0) + '|' + (S.hl || '');
   $('pMain').innerHTML = h; $('pMain').classList.toggle('noanim', pB === renderPhone.b); renderPhone.b = pB;
   if ($('inEst')) $('inEst').value = ME.estDraft || '';
+  if ($('inLie')) $('inLie').value = ME.lieDraft || '';
   bindPhone();
 }
 
@@ -1847,7 +1983,7 @@ function menuPhone(S, m) {
     if (V.by === ME.pid || V.yes.indexOf(ME.pid) >= 0 || ME.voted === V.id) return head + '<p><b style="color:var(--peach)">' + cnt + '</b></p><p>Warte auf die anderen …</p>';
     return head + '<p>Bist du einverstanden?</p><button class="pbtn" data-vote="1">Ja</button><button class="pbtn no" data-vote="0">Nein</button><p>' + cnt + '</p>';
   }
-  if (S.go) return '<h1>Weiter geht’s!</h1><p>Schau auf den Fernseher.</p>';
+  if (S.go) return '<h1>Weiter geht’s!</h1><p>' + (S.mob ? 'Gleich geht’s weiter …' : 'Schau auf den Fernseher.') + '</p>';
   var acts = S.pz ? ['weiter', 'neu', 'ende'] : ['pause', 'neu', 'ende'];
   var lbl = { pause: '⏸ Pause', weiter: '▶ Weiterspielen', neu: '↺ Neustart', ende: '■ Spiel beenden' };
   var h = S.pz ? '<h1>Pause</h1><p>Zum Weiterspielen müssen alle zustimmen.</p>' : '<h2>Menü</h2><p>Die anderen müssen zustimmen. Während der Abstimmung ist das Spiel angehalten.</p>';
@@ -1869,7 +2005,9 @@ function questionPhone(S, m, answered, fx) {
   if (q.t === 'br') {
     var B = S.bs || { h: {}, m: {}, out: [] }, mine = B.turn === ME.pid, out = B.out.indexOf(ME.pid) >= 0;
     h = '<p>' + esc(q.k) + ' · ' + esc(q.bl) + '</p>' + (S.mob ? mobQ(q) : '<div><span class="lookup">Lies die Frage am Fernseher</span></div>');
-    if (out) return h + '<h2 style="color:#ff9a9a">Du bist raus für dieses Brett</h2><p>Schau den anderen zu …</p>';
+    var view = '<div class="brp">' + q.o.map(function (o, i) { var c = B.h[i] !== undefined ? 'hit' : B.m[i] !== undefined ? 'miss' : ''; return '<button class="' + c + '" disabled>' + esc(o) + (c ? ' ' + avOf(S, c === 'hit' ? B.h[i] : B.m[i]) : '') + '</button>'; }).join('') + '</div>';
+    if (out) return h + '<h2 style="color:#ff9a9a">Du bist raus für dieses Brett</h2><p>Schau den anderen zu …</p>' + (B.turn ? '<p>' + esc(nameOf(S, B.turn)) + ' ist dran</p>' : '') + view;
+    if (!mine && S.mob) return h + (B.turn ? '<h2>' + esc(nameOf(S, B.turn)) + ' ist dran …</h2>' : '<h2>Gleich geht’s los …</h2>') + view + '<div class="ptimer"><i data-timer></i></div>';
     if (!mine) return h + (B.turn ? '<div style="font-size:30px">' + avOf(S, B.turn) + '</div><h2>' + esc(nameOf(S, B.turn)) + ' ist dran …</h2>' : '<h2>Gleich geht’s los …</h2>') + '<div class="ptimer"><i data-timer></i></div>';
     return h + '<h2 style="color:var(--peach)">Du bist dran!</h2><p>Tippe einen Begriff, der passt</p><div class="brp">' + q.o.map(function (o, i) {
       var c = B.h[i] !== undefined ? 'hit' : B.m[i] !== undefined ? 'miss' : '';
@@ -1878,7 +2016,7 @@ function questionPhone(S, m, answered, fx) {
   }
   h += (S.heim === ME.pid ? '<div><span class="badge">Heimspiel: +50 % / −50 %</span></div>' : '') +
     (S.md === 'leiter' ? '<div><span class="badge">Deine Stufe: ' + (m.lad || 0) + ' von 8 · richtig bringt ' + LEITER[Math.min(7, m.lad || 0)] + '</span></div>' : '') +
-    '<p>' + esc(q.k) + ' · ' + esc(q.t === 'hint' ? 'Jetzt: ' + q.pts + ' Punkte' : q.bl) + '</p>' + (S.mob ? mobQ(q) : '<div><span class="lookup">' + (q.t === 'hint' ? 'Lies die Hinweise am Fernseher' : 'Lies die Frage am Fernseher') + '</span></div>');
+    '<p>' + esc(q.k) + ' · ' + esc(q.t === 'hint' ? 'Jetzt: ' + q.pts + ' Punkte' : q.bl) + '</p>' + (S.mob || q.t === 'bf' ? mobQ(q) : '<div><span class="lookup">' + (q.t === 'hint' ? 'Lies die Hinweise am Fernseher' : 'Lies die Frage am Fernseher') + '</span></div>');
   if (fx.spy) {
     var sp = pl(S, fx.spy.id), sv = fx.spy.v, stxt;
     if (q.t === 'est') stxt = 'schätzt ' + fmtV(sv) + ' ' + esc(q.u);
@@ -1887,6 +2025,7 @@ function questionPhone(S, m, answered, fx) {
     else stxt = 'hat ' + esc(q.t === 'tf' || q.t === 'ho' ? q.o[sv] : LET[sv] + ': ' + q.o[sv]) + ' getippt';
     h += '<div class="resbox ok" style="padding:12px;background:#8fb8de26;border-color:var(--sky)"><b>Spion: ' + esc(sp.n) + '</b> ' + stxt + '</div>';
   }
+  if (q.t === 'bf') return h + bfPhone(S, q, answered);
   if (S.fan && S.fan !== ME.pid) {
     var fnm = esc(nameOf(S, S.fan));
     if (answered) return h + '<h2 style="color:var(--okl)">Tipp ist drin ✓</h2><p>Du tippst: ' + fnm + (myAns[q.id] ? ' schafft es.' : ' blamiert sich.') + '</p><p>Mal sehen …</p><div class="ptimer"><i data-timer></i></div>';
@@ -1964,8 +2103,51 @@ function questionPhone(S, m, answered, fx) {
   return h;
 }
 
+/* ---------- Unterwegs-Modus: was sonst der Fernseher zeigt ---------- */
+function mobProg(S) {
+  var t = 'Runde ' + S.r + ' von ' + S.nr + (S.md && MODES[S.md] ? ' · ' + MODES[S.md].t : '');
+  if (S.qt && (S.ph === 'question' || S.ph === 'reveal')) t += ' · Frage ' + S.qn + ' von ' + S.qt;
+  var pct = Math.round(((S.r - 1) + (S.qt ? (S.qn || 0) / S.qt : 0)) / S.nr * 100);
+  var got = S.ph === 'question' && S.pl.length > 1 ? '<div class="pgot">' + S.pl.map(function (p) { var y = S.got.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div>' : '';
+  return '<div class="pprog"><div>' + esc(t) + '</div><i style="width:' + Math.min(100, pct) + '%"></i></div>' + got;
+}
+function mobAnsTxt(q, v) {
+  if (v === null || v === undefined) return '–';
+  if (q.t === 'est') return fmtV(v) + ' ' + q.u;
+  if (q.t === 'sort' || q.t === 'match') return '';
+  return (q.t === 'tf' || q.t === 'ho' ? '' : LET[v] + ': ') + (q.o && q.o[v] !== undefined ? q.o[v] : '');
+}
+function mobAnswers(S, q, rv) {
+  return '<div class="pans2"><div class="hd">So haben alle getippt</div>' + S.pl.map(function (p) {
+    var l = p.l || {}, good = l.ok || l.half || (l.part && l.d > 0), a = q.t === 'br' ? (l.hits || 0) + ' Treffer' : (q.t === 'sort' || q.t === 'match') && rv.part && rv.part[p.id] !== undefined ? rv.part[p.id] + ' von 4 richtig' : mobAnsTxt(q, l.v);
+    return '<div class="' + (good ? 'ok' : 'no') + '">' + avHtml(p.av, p.c) + '<span><b>' + esc(p.n) + '</b><small>' + esc(a) + '</small></span><em>' + (good ? '✓' : '✗') + ' ' + (l.d ? sgn(l.d) : '±0') + '</em></div>';
+  }).join('') + '</div>';
+}
+function mobPodium(S, m, rank) {
+  var rows = S.pod ? S.pod.rows : [], aw = S.pod ? S.pod.aw : [];
+  var h = '<h1 style="font-size:40px;margin-bottom:2px">Spiel vorbei!</h1><p>' + (rank === 1 ? '🏆 <b style="color:var(--mustard)">Du hast gewonnen!</b>' : 'Du bist auf <b style="color:var(--peach)">Platz ' + rank + '</b>') + '</p>';
+  h += '<div class="ppod">' + [1, 0, 2].map(function (i) { var r = rows[i]; if (!r) return '<div></div>'; var p = pl(S, r.id);
+    return '<div class="st s' + (i + 1) + '">' + avHtml(p.av, p.c, 'pop') + '<b>' + esc(r.n) + '</b><small>' + fmt(r.s) + '</small><div class="blk">' + (i + 1) + '</div></div>'; }).join('') + '</div>';
+  if (aw.length) h += '<div class="paw">' + aw.map(function (a) { return '<div><b>' + esc(a.t) + ':</b> ' + esc(a.n) + '<small>' + esc(a.x) + '</small></div>'; }).join('') + '</div>';
+  h += rankHtml() + wishHtml(S) + (S.host === ME.pid ? settingsHtml(S) + '<button class="pbtn" id="pStart">Nochmal spielen</button>' : '<p>' + esc(S.pl[0].n) + ' startet die nächste Partie.</p>');
+  return h;
+}
+function bfPhone(S, q, answered) {
+  var B = S.bf || { st: 'write', bad: {}, own: null }, t = '<div class="ptimer"><i data-timer></i></div>';
+  if (B.st === 'write') {
+    if (S.got.indexOf(ME.pid) >= 0) return '<h2 style="color:var(--okl)">Dein Fake ist drin ✓</h2>' + (ME.lies[q.id] ? '<p>„' + esc(ME.lies[q.id]) + '“</p>' : '') + '<p>Warte auf die anderen …</p>' + t;
+    return (B.bad[ME.pid] ? '<div class="resbox no" style="padding:10px"><b>Zu nah an der Wahrheit!</b><br>Denk dir was anderes aus.</div>' : '<p>Erfinde eine glaubwürdige <b style="color:var(--peach)">falsche</b> Antwort – je echter sie klingt, desto mehr fallen drauf rein.</p>') +
+      '<input id="inLie" maxlength="30" placeholder="Deine Fake-Antwort" autocomplete="off" autocapitalize="off"><button class="pbtn" id="bLie">Fake abschicken</button>' + t;
+  }
+  if (answered) return '<h2 style="color:var(--okl)">Tipp ist drin ✓</h2><p>Du hast „' + esc(q.o[myAns[q.id]] || '') + '“ gewählt.</p><p>Warte auf die anderen …</p>' + t;
+  return '<p>Welche Antwort ist die <b style="color:var(--okl)">echte</b>?</p><div class="pans">' + q.o.map(function (o, i) {
+    var mine = B.own && B.own[i] && B.own[i].indexOf(ME.pid) >= 0;
+    return mine ? '<button disabled style="opacity:.45"><span class="L" style="background:' + LCOL[i] + '">' + LET[i] + '</span><span>' + esc(o) + ' <small>(dein Fake)</small></span></button>' :
+      '<button data-a="' + i + '" style="animation-delay:' + (i * 0.06) + 's"><span class="L" style="background:' + LCOL[i] + '">' + LET[i] + '</span><span>' + esc(o) + '</span></button>';
+  }).join('') + '</div>' + t;
+}
 function wishHtml(S) {
-  var off = S.cfg.off, opts = '<option value="">Egal – überrasch mich</option>' + Object.keys(CATS).filter(function (k) { return off.indexOf(k) < 0 && QS.some(function (q) { return q.k === k; }); }).map(function (k) {
+  var off = S.cfg.off, opts = '<option value="">Egal – überrasch mich</option>' + Object.keys(CATS).filter(function (k) { return off.indexOf(k) < 0 && (S.cq ? S.cq.indexOf(k) >= 0 : QS.some(function (q) { return q.k === k; })); }).map(function (k) {
     return '<option value="' + k + '"' + (ME.wish === k ? ' selected' : '') + '>' + (isSpez(k) ? '★ ' : '') + esc(CATS[k]) + '</option>';
   }).join('');
   return '<div class="wl">Deine Wunschkategorie für die Tafel</div><select id="selWish">' + opts + '</select>';
@@ -1999,6 +2181,17 @@ function answer(v) {
 }
 function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 function bindPhone() {
+  var bl2 = $('bLie');
+  if (bl2) {
+    var goL = function () { var v = $('inLie').value.replace(/\s+/g, ' ').trim(); if (!v) return; ME.lies[S.q.id] = v; ME.lieDraft = ''; send('lie', { pid: ME.pid, qid: S.q.id, v: v }); bl2.textContent = 'Wird geschickt …'; };
+    bl2.onclick = goL; $('inLie').onkeydown = function (e) { if (e.key === 'Enter') goL(); };
+  }
+  var bf = $('bFlag'); if (bf) bf.onclick = function () { ME.flagOpen = S.q.id; viewKey = ''; renderPhone(); };
+  each('[data-flag]', function (el) { el.onclick = function () {
+    var i = +el.getAttribute('data-flag'), qid = S.q.id; ME.flagOpen = null;
+    if (i >= 0) { ME.flag[qid] = 1; send('flag', { pid: ME.pid, qid: qid, why: FLAG_WHY[i] }); }
+    viewKey = ''; renderPhone();
+  }; });
   var bx = $('bMenuX'); if (bx) bx.onclick = function () { ME.menu = false; viewKey = ''; renderPhone(); };
   each('[data-menu]', function (el) { el.onclick = function () { send('menu', { pid: ME.pid, act: el.getAttribute('data-menu') }); ME.menu = false; el.textContent = '…'; if (navigator.vibrate) navigator.vibrate(30); }; });
   each('[data-bet]', function (el) { el.onclick = function () { var v = +el.getAttribute('data-bet'); send('bet', { pid: ME.pid, qid: S.q.id, v: v }); ME.bets[S.q.id] = v; viewKey = ''; renderPhone(); if (navigator.vibrate) navigator.vibrate(30); }; });
@@ -2060,12 +2253,17 @@ function bindPhone() {
 }
 
 /* ---------- Start ---------- */
-$('bTv').onclick = tvBoot;
+var CQ_VER = '41';
+$('bTv').onclick = function () {
+  auInit();
+  if (!loadData.done) $('bootMsg').textContent = 'Lade Fragen …';
+  loadData(function () { voLoad(); tvBoot(); });
+};
 $('bMob').onclick = function () { phoneBoot('', true); };
 $('bPh').onclick = function () { phoneBoot(''); };
 var mCode = location.search.match(/[?&]code=([A-Za-z]{4})/);
 if (!window.supabase) $('bootMsg').textContent = 'Verbindungsbibliothek konnte nicht geladen werden. Internet prüfen.';
-if (mCode) phoneBoot(mCode[1].toUpperCase()); else $('bTv').focus();
+if (mCode) phoneBoot(mCode[1].toUpperCase()); else { $('bTv').focus(); loadData(function () {}); }
 })();
 </script>
 </body>
