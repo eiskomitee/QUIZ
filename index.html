@@ -416,6 +416,7 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 .pft{display:flex;align-items:center;gap:10px;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;color:var(--mustard)}
 .pft .ftb{width:150px;height:12px}
 .cpp{display:grid;gap:10px}.cpp button{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;min-height:64px;background:var(--ink)}
+.catsep{flex-basis:100%;font-size:13px;font-weight:800;color:var(--mustard);margin-top:6px;text-align:left}
 </style>
 </head>
 <body>
@@ -2541,10 +2542,16 @@ function bfPhone(S, q, answered) {
       '<button data-a="' + i + '" style="animation-delay:' + (i * 0.06) + 's"><span class="L" style="background:' + LCOL[i] + '">' + LET[i] + '</span><span>' + esc(o) + '</span></button>';
   }).join('') + '</div>' + t;
 }
+/* Kategorien sortiert: erst die normalen alphabetisch, dann die Spezialkategorien alphabetisch */
+function catOrder(keys) {
+  var by = function (a, b) { return String(CATS[a]).localeCompare(String(CATS[b]), 'de', { numeric: true }); };
+  return { n: keys.filter(function (k) { return !isSpez(k); }).sort(by), s: keys.filter(isSpez).sort(by) };
+}
 function wishHtml(S) {
-  var off = S.cfg.off, opts = '<option value="">Egal – überrasch mich</option>' + Object.keys(CATS).filter(function (k) { return off.indexOf(k) < 0 && (S.cq ? S.cq.indexOf(k) >= 0 : QS.some(function (q) { return q.k === k; })); }).map(function (k) {
-    return '<option value="' + k + '"' + (ME.wish === k ? ' selected' : '') + '>' + (isSpez(k) ? '★ ' : '') + esc(CATS[k]) + '</option>';
-  }).join('');
+  var off = S.cfg.off, o = catOrder(Object.keys(CATS).filter(function (k) { return off.indexOf(k) < 0 && (S.cq ? S.cq.indexOf(k) >= 0 : QS.some(function (q) { return q.k === k; })); }));
+  var opt = function (k) { return '<option value="' + k + '"' + (ME.wish === k ? ' selected' : '') + '>' + (isSpez(k) ? '★ ' : '') + esc(CATS[k]) + '</option>'; };
+  var opts = '<option value="">Egal – überrasch mich</option><optgroup label="Normale Kategorien">' + o.n.map(opt).join('') + '</optgroup>' +
+    (o.s.length ? '<optgroup label="★ Spezialkategorien">' + o.s.map(opt).join('') + '</optgroup>' : '');
   return '<div class="wl">Deine Wunschkategorie für die Tafel</div><select id="selWish">' + opts + '</select>';
 }
 function settingsHtml(S) {
@@ -2558,7 +2565,8 @@ function settingsHtml(S) {
   });
   h += '<div class="presets"><button data-rd="-"' + (S.cfg.plan.length <= 2 ? ' disabled style="opacity:.4"' : '') + '>– Runde</button><button data-rd="+"' + (S.cfg.plan.length >= 8 ? ' disabled style="opacity:.4"' : '') + '>+ Runde</button></div>' +
     '<p style="font-size:13px">' + S.cfg.plan.length + ' Runden, ca. ' + planMin(S.cfg.plan) + ' Minuten. „Zufall“ nimmt einen Modus, der sonst nicht im Ablauf ist.</p><h3>Kategorien</h3><div class="catg">' +
-    Object.keys(CATS).map(function (k) { return '<button data-cat="' + k + '" class="' + (S.cfg.off.indexOf(k) >= 0 ? 'off' : '') + '">' + (isSpez(k) ? '★ ' : '') + esc(CATS[k]) + '</button>'; }).join('') +
+    (function () { var o = catOrder(Object.keys(CATS)), b = function (k) { return '<button data-cat="' + k + '" class="' + (S.cfg.off.indexOf(k) >= 0 ? 'off' : '') + '">' + (isSpez(k) ? '★ ' : '') + esc(CATS[k]) + '</button>'; };
+      return o.n.map(b).join('') + (o.s.length ? '<div class="catsep">★ Spezialkategorien</div>' + o.s.map(b).join('') : ''); })() +
     '</div><p style="font-size:13px">Antippen zum An- und Abwählen. Mindestens 4 normale Kategorien bleiben an.</p><div class="err" id="setErr"></div></div>';
   return h;
 }
