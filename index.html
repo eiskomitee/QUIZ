@@ -360,6 +360,62 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 .prank small{color:var(--mustard);font-size:12px;display:block}
 @media(max-width:900px){body.tv{font-size:12px}.lobby{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Neue Modi (v42) */
+.ftb{position:relative;height:.55em;width:7em;background:var(--bg3);border-radius:99px;overflow:hidden}
+.ftb i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--coral),var(--mustard));border-radius:99px;width:100%}
+.ftb.low i{background:var(--bad)}
+.pc .fts{font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--mustard);min-width:2.6em;text-align:right}
+.pc.fout{opacity:.4}.pc.fout .fts{color:var(--bad)}
+.ftimes{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center;font-size:1.35em;margin-top:.6em}
+.ftimes span{background:var(--bg2);border-radius:99px;padding:.25em .9em .25em .3em;display:flex;align-items:center;gap:.45em;animation:fadeup .5s both}
+.ftimes b{font-family:'Baloo 2',sans-serif;color:var(--mustard);font-size:1.2em}.ftimes small{color:var(--mut)}
+.wcat{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:5em;color:var(--bg);background:var(--mustard);border-radius:.3em;padding:.1em .6em;margin:.3em auto;display:inline-block;animation:zoom .6s cubic-bezier(.3,1.5,.5,1) both}
+.ddh{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.4em 0}
+.ddh span{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:3.6em;padding:.1em .6em;border-radius:.4em;color:var(--bg);animation:zoom .6s both}
+.ddh em{font-style:normal;font-size:2em;color:var(--mut);font-weight:800}
+.ddrev{display:grid;grid-template-columns:1fr 1fr;gap:1.2em;margin:.4em 0}
+.ddrev>div{background:var(--bg2);border-radius:1em;padding:.6em}
+.ddrev h3{margin:0 0 .3em;font-family:'Baloo 2',sans-serif;font-size:1.8em;text-align:center}
+.ddrev p{margin:.25em 0;font-size:1.5em;font-weight:700;background:var(--bg3);border-radius:.5em;padding:.2em .6em;animation:flyin .4s both}
+.tlsub{font-size:1.5em;color:var(--mut);font-weight:700;margin:-.2em 0 .4em}
+.tlrow{display:flex;align-items:stretch;justify-content:center;gap:.4em;flex-wrap:wrap;margin:.6em 0}
+.tlc{background:var(--ink);color:var(--bg);border-radius:.8em;padding:.5em .8em;font-weight:800;font-size:1.5em;text-align:center;min-width:5em;display:flex;flex-direction:column;justify-content:center;animation:flyin .4s both}
+.tlc small{display:block;color:#7a6457;font-family:'Baloo 2',sans-serif;font-size:1.05em}
+.tlc.new{background:var(--mustard);box-shadow:0 0 0 .2em var(--peach)}
+.tls{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;min-width:2.4em}
+.tls b{font-family:'Baloo 2',sans-serif;font-size:1.6em;width:1.6em;height:1.6em;border-radius:.4em;display:flex;align-items:center;justify-content:center;color:var(--bg)}
+.tls .who{display:flex;flex-direction:column;gap:.1em;font-size:.8em}
+.tls.ok b{box-shadow:0 0 0 .15em var(--ok)}
+.tlnew{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:2.4em;color:var(--bg);background:var(--mustard);display:inline-block;padding:.05em .7em;border-radius:.4em;margin:.2em auto}
+.cpgrid{display:grid;grid-template-columns:1fr 1fr;gap:.8em;max-width:40em;margin:.8em auto}
+.cpgrid div{background:var(--bg2);border:.12em solid var(--line);border-radius:1em;padding:.5em;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:2em;text-align:center;color:var(--peach);animation:flyin .4s both}
+.zw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.5em;align-items:end;height:100%}
+.zw h1{grid-column:1/-1;font-size:4em;color:var(--peach);text-align:center;margin:0;animation:zoom .6s both}
+.zw .steps{height:auto;min-height:20em}
+.zw .step{width:8.5em}
+.zw .step .blk span{font-size:2.6em}
+.zrows{display:flex;flex-direction:column;gap:.45em;align-self:center}
+.zrow{display:grid;grid-template-columns:1.8em 2.2em minmax(0,1fr) 4.2em 5em;gap:.6em;align-items:center;font-size:1.55em;background:var(--bg2);border-radius:99px;padding:.25em .9em .25em .4em;animation:slidein .5s both}
+.zrow .rk{font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--mustard);text-align:center}
+.zrow .mv{font-weight:800;font-size:.85em;text-align:center}.mv.up{color:var(--okl)}.mv.dn{color:#ffb4b4}
+.zrow .gd{font-weight:800;color:var(--okl);font-size:.85em;text-align:right}
+.zrow .pt{font-family:'Baloo 2',sans-serif;font-weight:800;text-align:right;color:var(--peach)}
+.zrow small{display:block;color:var(--mustard);font-size:.65em;font-weight:800}
+.znext{grid-column:1/-1;text-align:center;font-size:1.3em;color:var(--mut)}
+/* Handy */
+.ddp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.ddp button{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px;hyphens:auto;overflow-wrap:anywhere;min-height:120px;line-height:1.1;padding:10px;color:var(--bg)}
+.dditem{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;background:var(--ink);color:var(--bg);border-radius:16px;padding:18px 10px;margin:8px 0;animation:zoom .25s both}
+.ddprog{display:flex;gap:5px;justify-content:center}.ddprog i{width:22px;height:8px;border-radius:9px;background:var(--bg3)}.ddprog i.on{background:var(--mustard)}
+.tlp{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.tlp .card{background:var(--bg2);border-radius:12px;padding:8px 12px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.tlp .card small{color:var(--mustard)}
+.tlp button{background:var(--ink);font-size:16px;padding:10px;display:flex;align-items:center;gap:10px;min-height:48px;text-align:left}
+.tlp button .L{font-family:'Baloo 2',sans-serif;font-weight:800;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--bg);flex:none}
+.pft{display:flex;align-items:center;gap:10px;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;color:var(--mustard)}
+.pft .ftb{width:150px;height:12px}
+.cpp{display:grid;gap:10px}.cpp button{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;min-height:64px;background:var(--ink)}
 </style>
 </head>
 <body>
@@ -405,9 +461,8 @@ function isSpez(k) { return SPEZ.indexOf(k) >= 0; }
 var LET = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
 var LCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5', '#7fd1ae', '#f2a0c4', '#ffb36b', '#9fd8e8', '#d4c07a'];
 var PCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5', '#ffb86b', '#f49ac1', '#d4a373', '#9fd3e6'];
-var TIME = { mc: 20, tf: 15, est: 30, sort: 40, blitz: 10, ho: 12, lie: 25, match: 45, nn: 20 };
+var TIME = { mc: 20, tf: 15, est: 30, sort: 40, ho: 12, lie: 25, match: 45, nn: 20, dd: 35 };
 var JOK = { f: '50:50', k: 'Klauen', p: 'Spion' };
-var BLITZ = [150, 120, 90, 60];
 var ICONS = {
   krone: '<path d="M3 18h18l1-10-5 4-5-7-5 7-5-4z"/>',
   stern: '<path d="M12 2l3 7 7 .6-5.3 4.6 1.6 7.3L12 17.8 5.7 21.5l1.6-7.3L2 9.6 9 9z"/>',
@@ -429,25 +484,32 @@ var ICON_KEYS = Object.keys(ICONS);
 var MODES = {
   warm: { t: 'Aufwärmen', s: '8 Fragen · je 100 Punkte', mus: 0, r: ['Multiple Choice und Wahr oder Falsch, quer durch alle Kategorien', 'Schnell antworten bringt bis zu 20 % Bonus', 'Joker gibt’s ab jetzt auf dem Handy'] },
   tafel: { t: 'Die Tafel', s: '12 Felder · 100 bis 300 Punkte', mus: 0, r: ['Eure Wunschkategorien liegen auf der Tafel', 'Wer hinten liegt, wählt zuerst – jeder kommt gleich oft dran', 'Der Wähler spielt Heimspiel: richtig +50 %, falsch −50 %'] },
-  schaetz: { t: 'Schätzen & Sortieren', s: '6 Aufgaben · je 200 Punkte', mus: 1, r: ['Schätzen: Wer am nächsten dran ist, holt die Punkte', 'Sortieren: Tippt die Begriffe in der richtigen Reihenfolge an', 'Ab 3 Spielern gibt’s für Platz 2 die halben Punkte'] },
-  hinweis: { t: 'Hinweis-Jagd', s: '6 Rätsel · bis zu 300 Punkte', mus: 1, r: ['Alle 6 Sekunden kommt ein neuer Hinweis', 'Je früher du richtig tippst, desto mehr Punkte: 300 – 250 – 200 – 150 – 100', 'Nur ein Versuch: Falsch getippt gibt 0'] },
+  hinweis: { t: 'Hinweis-Jagd', s: '6 Rätsel · bis zu 300 Punkte', mus: 1, r: ['Alle 6 Sekunden kommt ein neuer Hinweis – mal vom Schweren zum Leichten, mal vier Begriffe mit etwas gemeinsam', 'Je früher du richtig tippst, desto mehr Punkte: 300 – 250 – 200 – 150 – 100', 'Nur ein Versuch: Falsch getippt gibt 0'] },
+  zeit: { t: 'Zeitstrahl', s: '3 Reihen · 100 bis 200 Punkte', mus: 1, r: ['Ein Begriff liegt schon in der Reihe – die anderen kommen einzeln dazu', 'Tippt, wo der neue hingehört: davor, dazwischen oder danach', 'Je voller die Reihe, desto mehr Punkte: 100, 150, 200 – schnell sein bringt Bonus'] },
+  dis: { t: 'Dis oder Dat', s: '5 Runden · bis zu 250 Punkte', mus: 2, nj: 1, r: ['Zwei Kategorien, sieben Begriffe – im Eiltempo zuordnen', 'Die Begriffe kommen nacheinander auf dein Handy: links oder rechts?', 'Jeder Treffer 30 Punkte, alle 7 richtig: +40 Bonus'] },
+  stuhl: { t: 'Der heiße Stuhl', s: 'Reihum auf dem Stuhl · 200 / 100 Punkte', mus: 1, nj: 1, r: ['Einer sitzt auf dem heißen Stuhl – die anderen suchen ihm die Kategorie aus', 'Nur er antwortet, alle anderen tippen: Schafft er’s oder blamiert er sich?', 'Richtig auf dem Stuhl: 200 Punkte · richtig getippt: 100 Punkte'] },
+  wette: { t: 'Kategorie-Wette', s: '6 Fragen · Einsatz 0 bis 300', mus: 1, nj: 1, r: ['Erst seht ihr nur die Kategorie – dann setzt ihr 0, 100, 200 oder 300', 'Richtig: Einsatz + 50 Punkte · Falsch: Einsatz weg', 'Eure Wunschkategorien sind dabei – wer sich auskennt, setzt groß!'] },
   hoeher: { t: 'Mehr oder weniger', s: '10 Duelle · erst 100, dann 200 Punkte', mus: 2, r: ['Zwei Dinge, eine Frage: schwerer, länger, älter, schneller …?', 'Lies genau – manchmal wird nach dem Kleineren gefragt!', 'Schnell sein bringt Bonus, ab Duell 6 gibt’s doppelte Punkte'] },
   leiter: { t: 'Die Leiter', s: '8 Fragen · jede Stufe mehr wert', mus: 0, r: ['Richtig: eine Stufe hoch und deren Punkte kassieren (50 bis 400)', 'Falsch oder keine Antwort: eine Stufe runter', 'Die Fragen werden immer schwerer'] },
   luege: { t: '3 Wahrheiten, 1 Lüge', s: '6 Themen · je 200 Punkte', mus: 1, r: ['Vier Aussagen zu einem Thema – drei stimmen, eine ist gelogen', 'Findet die Lüge!', 'Schnell sein bringt bis zu 20 % Bonus'] },
   zuordnen: { t: 'Zuordnen', s: '6 Aufgaben · je 200 Punkte', mus: 0, r: ['Vier Paare gehören zusammen – ordnet sie richtig zu', 'Auf dem Handy wählst du für jeden Begriff das passende Gegenstück', 'Jedes richtige Paar bringt ein Viertel der Punkte'] },
   brett: { t: 'Treffer-Brett', s: '3 Bretter · jeder Treffer mehr wert', mus: 1, nj: 1, r: ['10 Begriffe – 6 oder 7 davon passen zur Frage', 'Ihr tippt reihum einen Begriff an, wer hinten liegt, fängt an', 'Treffer bringen 50, 75, 100 … Punkte. Daneben oder zu langsam: raus für dieses Brett'] },
   poker: { t: 'Zahlen-Poker', s: '5 Schätzfragen · Einsatz 50, 100 oder 200', mus: 1, nj: 1, r: ['Erst setzen (10 Sekunden), dann schätzen (25 Sekunden)', 'Am nächsten dran: Einsatz doppelt zurück – alle anderen verlieren ihren Einsatz', 'Genau getroffen bringt +100 extra. Wer unsicher ist, setzt lieber wenig!'] },
-  nenner: { t: 'Der gemeinsame Nenner', s: '6 Rätsel · je 200 Punkte', mus: 1, r: ['Vier Hinweise auf einmal – was haben sie gemeinsam?', 'Mal eine Person oder Sache, mal ein Wort, das überall passt', 'Schnell sein bringt bis zu 20 % Bonus'] },
-  fan: { t: 'Fan-Check', s: 'Fragen aus euren Wunschkategorien · 200 / 100 Punkte', mus: 1, nj: 1, r: ['Jeder bekommt Fragen aus seiner Wunschkategorie – nur der Fan antwortet', 'Alle anderen tippen: Weiß er’s oder blamiert er sich?', 'Fan richtig: 200 Punkte · richtig getippt: 100 Punkte'] },
+  final: { t: 'Countdown-Finale', s: 'Wer zuletzt noch Zeit hat, gewinnt', mus: 2, nj: 1, r: ['Punkte werden Startzeit: Spitzenreiter 60 s, je 100 Punkte Rückstand 1 s weniger (mindestens 25 s)', 'Deine Uhr läuft, solange du überlegst – antworten stoppt sie', 'Falsch kostet 5 Sekunden extra. Bei 0 bist du raus – wer übrig bleibt, gewinnt das Spiel!'] },
   bluff: { t: 'Bluff', s: '4 Fragen · bis zu 400 Punkte', mus: 1, nj: 1, r: ['Kuriose Frage mit Lücke – erfindet eine glaubwürdige falsche Antwort', 'Dann findet die echte Antwort zwischen allen Fakes: 200 Punkte', 'Wer auf deinen Fake reinfällt, bringt dir 100 Punkte (max. 200 pro Frage)'] },
-  blitz: { t: 'Blitzrunde', s: '10 Fragen · bis zu 150 Punkte · 10 Sekunden', mus: 2, nj: 1, r: ['Wer zuerst richtig antwortet, holt 150 Punkte', 'Danach gibt’s 120, 90 und 60 Punkte', 'Falsch gibt 0, egal wie schnell – hier kann man nochmal aufholen!'] }
 };
-var MODE_KEYS = ['warm', 'tafel', 'schaetz', 'poker', 'hinweis', 'nenner', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett', 'fan', 'bluff', 'blitz'];
-var POOL = ['tafel', 'schaetz', 'poker', 'hinweis', 'nenner', 'hoeher', 'leiter', 'luege', 'zuordnen', 'brett', 'fan', 'bluff'];
+var MODE_KEYS = ['warm', 'tafel', 'poker', 'hinweis', 'hoeher', 'zeit', 'leiter', 'luege', 'zuordnen', 'brett', 'dis', 'stuhl', 'wette', 'bluff', 'final'];
+var POOL = ['tafel', 'poker', 'hinweis', 'hoeher', 'zeit', 'leiter', 'luege', 'zuordnen', 'brett', 'dis', 'stuhl', 'wette', 'bluff'];
+/* alte Modusnamen aus gespeicherten Einstellungen */
+var OLD_MODE = { blitz: 'final', schaetz: 'zeit', nenner: 'hinweis', fan: 'stuhl' };
 var BLUFF_WRITE = 45000, BLUFF_VOTE = 20000;
-var DEF_PLAN = ['warm', 'zufall', 'zufall', 'blitz'];
-var PRESETS = { kurz: ['warm', 'zufall', 'blitz'], normal: ['warm', 'zufall', 'zufall', 'blitz'], gross: ['warm', 'zufall', 'zufall', 'zufall', 'zufall', 'blitz'] };
-var MINUTES = { warm: 4, tafel: 9, schaetz: 5, hinweis: 5, hoeher: 4, leiter: 4, luege: 4, zuordnen: 5, brett: 6, blitz: 3, poker: 5, nenner: 4, fan: 4, bluff: 7, zufall: 5 };
+var DEF_PLAN = ['warm', 'zufall', 'zufall', 'final'];
+var PRESETS = { kurz: ['warm', 'zufall', 'final'], normal: ['warm', 'zufall', 'zufall', 'final'], gross: ['warm', 'zufall', 'zufall', 'zufall', 'zufall', 'final'] };
+var MINUTES = { warm: 4, tafel: 9, hinweis: 5, hoeher: 4, zeit: 5, leiter: 4, luege: 4, zuordnen: 5, brett: 6, poker: 5, dis: 4, stuhl: 5, wette: 5, bluff: 7, final: 4, zufall: 5 };
+/* Countdown-Finale: Startzeit aus dem Punkterückstand */
+var FIN_MAX = 60000, FIN_MIN = 25000, FIN_PER100 = 1000, FIN_WRONG = 5000, FIN_Q = 12;
+function finTime(lead, s) { return Math.max(FIN_MIN, FIN_MAX - Math.floor((lead - s) / 100) * FIN_PER100); }
+var WETTE_BETS = [0, 100, 200, 300], WETTE_BASE = 50, DD_PTS = 30, DD_ALL = 40, DD_N = 7, DD_SECS = 35, TL_PTS = [100, 150, 200], STUHL_PICK = 15000;
 var POKER_BETS = [50, 100, 200], POKER_BET = 10000, POKER_EST = 25000;
 function planMin(p) { return p.reduce(function (a, m) { return a + (MINUTES[m] || 5); }, 0); }
 var BR_TURN = 15000;
@@ -465,7 +527,7 @@ function cmpWord(q) {
 function cmpType(q) { var c = cmpFind(Array.isArray(q.q) ? q.q[0] : q.q); return c ? c[1] : 'sonst'; }
 var LEITER = [50, 100, 150, 200, 250, 300, 350, 400];
 var HINT_PTS = [300, 250, 200, 150, 100], HINT_MS = 6000;
-function cleanPlan(p) { if (!Array.isArray(p) || p.length < 2) p = DEF_PLAN; return p.slice(0, 8).map(function (m) { return m === 'zufall' || MODES[m] ? m : 'zufall'; }); }
+function cleanPlan(p) { if (!Array.isArray(p) || p.length < 2) p = DEF_PLAN; return p.slice(0, 8).map(function (m) { m = OLD_MODE[m] || m; return m === 'zufall' || MODES[m] ? m : 'zufall'; }); }
 function planName(m) { return m === 'zufall' ? 'Zufall' : MODES[m].t; }
 
 function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'q' + (h >>> 0).toString(36); }
@@ -473,7 +535,7 @@ function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s
 var QID = {};
 function initQS() {
   QS = window.FRAGEN || []; QID = {}; CATS = window.KATEGORIEN || CATS; SPEZ = window.SPEZIAL || SPEZ;
-QS.forEach(function (q) { q.id = hash(q.k + '|' + q.t + '|' + q.q + '|' + (q.items ? q.items[0][0] : q.t === 'hint' ? q.a : q.t === 'ho' ? q.a[0] + '/' + q.b[0] : q.t === 'lie' ? q.a[0] : q.t === 'match' ? q.p[0][0] : q.t === 'br' ? q.r[0] : q.t === 'nn' ? q.a : ''));
+QS.forEach(function (q) { q.id = hash(q.k + '|' + q.t + '|' + q.q + '|' + (q.items ? q.items[0][0] : q.t === 'hint' ? q.a : q.t === 'ho' ? q.a[0] + '/' + q.b[0] : q.t === 'lie' ? q.a[0] : q.t === 'match' ? q.p[0][0] : q.t === 'br' ? q.r[0] : q.t === 'nn' ? q.a : q.t === 'dd' ? q.a[0] : ''));
   if (QID[q.id] && q.a) q.id = hash(q.id + '|' + q.a[0]);
   QID[q.id] = 1; });
   var bl = {}; LS.get('cq_block', []).forEach(function (id) { bl[id] = 1; }); QS = QS.filter(function (q) { return !bl[q.id]; });
@@ -485,7 +547,7 @@ function loadData(cb) {
   var files = ['fragen.js', 'stimme.js'], n = 0;
   var next = function () {
     if (n >= files.length) { initQS(); loadData.done = 1; var q = loadData.q; loadData.q = []; q.forEach(function (f) { f(); }); return; }
-    var el = document.createElement('script'); el.src = files[n++] + '?v=' + (window.CQ_VER || 1);
+    var el = document.createElement('script'); el.src = files[n++] + '?v=' + (CQ_VER || 1);
     el.onload = el.onerror = function () { setTimeout(next, 0); };
     document.head.appendChild(el);
   };
@@ -604,8 +666,8 @@ function say(g, prio, chance, wait) {
 }
 /* Figur Axel: erscheint unten links nur, solange er spricht; Mund folgt der Lautstärke */
 var AX = { el: null, img: {}, mood: 'zu', t: 0, open: false, sw: 0, raf: 0 };
-var AX_JUBEL = { alle_richtig: 1, volltreffer: 1, serie: 1, klau_geklappt: 1, finale_sieger: 1 };
-var AX_MIES = { keiner: 1, verzockt: 1, klau_daneben: 1, menu_abgelehnt: 1, brett_raus: 1 };
+var AX_JUBEL = { alle_richtig: 1, volltreffer: 1, serie: 1, klau_geklappt: 1, finale_sieger: 1, stuhl_bestanden: 1 };
+var AX_MIES = { keiner: 1, verzockt: 1, klau_daneben: 1, menu_abgelehnt: 1, brett_raus: 1, stuhl_verbrannt: 1, final_raus: 1 };
 function axInit() {
   if (AX.el || !window.AXEL || document.body.className !== 'tv') return !!AX.el;
   var el = $('axel'); if (!el) return false;
@@ -730,14 +792,29 @@ function musicTick() {
 }
 document.addEventListener('keydown', function (e) { if (document.body.className === 'tv' && (e.key === 'm' || e.key === 'M')) cycleSound(); });
 
+/* Finale: Zeitbalken (data-fe = Ende in ms, solange die Uhr läuft; sonst data-fv = Restzeit) */
+function finBar(rem, run, base) {
+  var a = run ? ' data-fe="' + (base + rem) + '"' : ' data-fv="' + rem + '"';
+  return '<span class="ftb' + (rem < 10000 ? ' low' : '') + '"><i' + a + ' style="width:' + Math.min(100, rem / FIN_MAX * 100).toFixed(1) + '%"></i></span><span class="fts">' + Math.ceil(rem / 1000) + ' s</span>';
+}
+function finTickUI() {
+  var el = document.querySelectorAll('[data-fe]'), now = Date.now();
+  for (var i = 0; i < el.length; i++) {
+    var rem = Math.max(0, +el[i].getAttribute('data-fe') - now);
+    el[i].style.width = Math.min(100, rem / FIN_MAX * 100).toFixed(1) + '%';
+    var bar = el[i].parentNode, t = bar.nextSibling; bar.classList.toggle('low', rem < 10000);
+    if (t && t.className === 'fts') t.textContent = Math.ceil(rem / 1000) + ' s';
+  }
+}
 /* Timer-Balken + Ticken */
 var TIMER = { end: 0, dur: 0, lastSec: -1, tickOn: false, frz: false };
 (function tick() {
+  if (!TIMER.frz) finTickUI();
   var el = document.querySelectorAll('[data-timer]');
   if (el.length && TIMER.dur && !TIMER.frz) {
     var left = TIMER.end - Date.now(), f = Math.max(0, Math.min(1, left / TIMER.dur)), hurry = left > 0 && left <= 5000;
     for (var i = 0; i < el.length; i++) { el[i].style.transform = 'scaleX(' + f + ')'; el[i].parentNode.classList.toggle('hurry', hurry); }
-    if (TIMER.tickOn) { var sec = Math.ceil(left / 1000); if (hurry && sec !== TIMER.lastSec) { if (G && sec === 5 && TIMER.dur >= 15000 && G.mode !== 'blitz' && !(G.pk && G.pk.st === 'bet')) say('zeit_knapp', 1, 0.4, 0); TIMER.lastSec = sec; sfx(sec <= 3 ? 'tock' : 'tick'); } }
+    if (TIMER.tickOn) { var sec = Math.ceil(left / 1000); if (hurry && sec !== TIMER.lastSec) { if (G && sec === 5 && TIMER.dur >= 15000 && G.mode !== 'final' && !(G.pk && G.pk.st === 'bet')) say('zeit_knapp', 1, 0.4, 0); TIMER.lastSec = sec; sfx(sec <= 3 ? 'tock' : 'tick'); } }
   }
   requestAnimationFrame(tick);
 })();
@@ -841,6 +918,7 @@ function unfreeze() {
   if (!G.frz) return; var d = Date.now() - G.frz; G.frz = 0;
   if (G.deadline) G.deadline += d;
   if (G.hT0) G.hT0 += d;
+  if (G.fin && G.fin.tq) G.fin.tq += d;
   Object.keys(G.ans).forEach(function (id) { G.ans[id].t += d; });
   if (G.tfn && G.trem !== null) later(G.trem, G.tfn);
   setDuck(G.phase === 'question');
@@ -885,7 +963,7 @@ function voteDone(ok, why) {
   else { stopGame(); podium(); }
 }
 function stopGame() {
-  clearTimeout(G.tid); G.tfn = null; clearInterval(G.ht); clearTimeout(G.vtid);
+  clearTimeout(G.tid); G.tfn = null; clearInterval(G.ht); clearInterval(G.fti); clearTimeout(G.vtid); G.cp = null; G.cpk = null; G.tl = null; G.fan = null;
   G.frz = 0; G.pz = 0; G.go = 0; G.vote = null; G.hT0 = 0; G.pk = null;
   G.bs = null; G.q = null; G.list = null; G.rev = null; G.picker = null; G.pickCell = null; G.heim = null;
   G.ans = {}; G.fx = {}; G.sab = {}; G.klau = []; G.pickQ = []; G.deadline = 0; G.dur = 0; setDuck(false);
@@ -893,7 +971,7 @@ function stopGame() {
 function toLobby() {
   stopGame();
   G.order.forEach(function (id) { var P = G.players[id]; P.score = 0; P.streak = 0; P.lad = 0; P.last = null; P.st = freshStats(); P.j = 'fkp'; P.mcd = 0; });
-  G.board = null; G.round = 0; G.mode = null; G.modes = []; G.L = {}; G.pod = null; G.phase = 'lobby'; musStyle(0);
+  G.board = null; G.round = 0; G.mode = null; G.modes = []; G.L = {}; G.pod = null; G.fin = null; G.finRank = null; G.rs = null; G.phase = 'lobby'; musStyle(0);
   G.ev = { id: ++toastId, t: 'Neustart – zurück in der Lobby' }; push(); sfx('whoosh');
 }
 function ovHtml(S) {
@@ -910,7 +988,7 @@ function ovHtml(S) {
   return '';
 }
 function rankHtmlTV(S) {
-  return '<div class="vlist">' + S.pl.slice().sort(function (a, b) { return b.s - a.s; }).map(function (p, i) { return '<span>' + avHtml(p.av, p.c) + (i + 1) + '. ' + esc(p.n) + ' · ' + fmt(p.s) + '</span>'; }).join('') + '</div>';
+  return '<div class="vlist">' + plSorted(S).map(function (p, i) { return '<span>' + avHtml(p.av, p.c) + (i + 1) + '. ' + esc(p.n) + ' · ' + fmt(p.s) + '</span>'; }).join('') + '</div>';
 }
 /* ---------- OLED-Schutz: Bild wandert leicht, Schoner bei Stillstand ---------- */
 var BURN = { last: Date.now(), key: '' };
@@ -960,17 +1038,30 @@ function snap() {
     ph: G.phase, r: G.round, md: G.mode, nr: G.modes.length, mds: G.modes, host: G.order[0] || null, picker: G.picker, heim: G.heim, pc: G.pickCell,
     rem: G.frz ? G.frem : (G.deadline ? Math.max(0, G.deadline - Date.now()) : 0), dur: G.dur, fz: G.frz ? 1 : 0, pz: G.pz ? 1 : 0, go: G.go ? 1 : 0,
     vt: G.vote ? { id: G.vote.id, act: G.vote.act, by: G.vote.by, yes: Object.keys(G.vote.yes), rem: Math.max(0, G.vote.end - Date.now()) } : null,
-    got: G.bf && G.bf.st === 'write' ? Object.keys(G.bf.lies) : Object.keys(G.ans), fx: G.fx, sab: Object.keys(G.sab), ev: G.ev,
+    got: G.bf && G.bf.st === 'write' ? Object.keys(G.bf.lies) : G.q && G.q.t === 'dd' ? Object.keys(G.ans).filter(ddDone) : Object.keys(G.ans).filter(function (id) { return !G.ans[id].dead; }), fx: G.fx, sab: Object.keys(G.sab), ev: G.ev,
     cfg: { off: Object.keys(G.cfg.off), plan: G.cfg.plan, vo: VO.on ? 1 : 0 },
-    fan: G.mode === 'fan' ? G.fan : null, mob: G.mob ? 1 : 0, cq: G.phase === 'lobby' || G.phase === 'podium' ? CATQ() : null, cn: G.phase === 'lobby' || G.phase === 'podium' ? CATS : null, sp: G.phase === 'lobby' || G.phase === 'podium' ? SPEZ : null,
+    fan: G.mode === 'stuhl' ? G.fan : null, fr: G.finRank || null, rs: G.rs || null, mob: G.mob ? 1 : 0, cq: G.phase === 'lobby' || G.phase === 'podium' ? CATQ() : null, cn: G.phase === 'lobby' || G.phase === 'podium' ? CATS : null, sp: G.phase === 'lobby' || G.phase === 'podium' ? SPEZ : null,
     pl: G.order.map(function (id) { var p = G.players[id]; return { id: id, n: p.name, av: p.av, c: p.col, s: p.score, o: p.online, l: p.last, j: p.j, w: p.wish || '', lad: p.lad || 0, cd: p.mcd && p.mcd > Date.now() ? 1 : 0 }; })
   };
-  if (G.mode === 'tafel') { s.qn = 12 - boardLeft().length; s.qt = 12; } else if (G.list) { s.qn = G.qn; s.qt = G.list.length; }
+  if (G.mode === 'tafel') { s.qn = 12 - boardLeft().length; s.qt = 12; }
+  else if (G.mode === 'zeit' && G.list) { s.qt = G.list.reduce(function (a, q) { return a + q.items.length - 1; }, 0); s.qn = G.list.slice(0, Math.max(0, G.qn - 1)).reduce(function (a, q) { return a + q.items.length - 1; }, 0) + (G.tl ? G.tl.step - (G.phase === 'reveal' ? 1 : 0) : 0); }
+  else if (G.mode === 'final') { s.qn = G.qn; s.qt = 0; }
+  else if (G.list) { s.qn = G.qn; s.qt = G.list.length; }
+  if (G.cp) s.cp = { o: G.cp.o.map(function (k) { return CATS[k]; }), v: Object.keys(G.cp.v) };
+  if (G.cpk) s.cpk = { k: CATS[G.cpk.k], n: G.cpk.n };
+  if (G.fin && G.mode === 'final') {
+    var F = G.fin, now = Date.now();
+    s.fin = { t: {}, run: [], out: F.out, s0: F.s0, lead: F.lead, done: F.done ? 1 : 0 };
+    G.order.forEach(function (id) { if (F.t[id] === undefined) return; s.fin.t[id] = finRem(id, now); if (!G.frz && G.phase === 'question' && G.q && !G.ans[id] && F.out.indexOf(id) < 0) s.fin.run.push(id); });
+  }
   if (G.q) {
     s.q = { id: G.q.id, t: G.q.t, text: G.q.q, o: G.q.opts || null, u: G.q.u || '', k: CATS[G.q.k] || '', base: G.base, bl: G.bl };
     if (G.q.o2) s.q.o2 = G.q.o2;
     if (G.q.cw) s.q.cw = G.q.cw;
     if (G.q.clu) s.q.clu = G.q.clu;
+    if (G.q.t === 'tl') { s.q.sub = G.q.sub; s.q.tli = G.q.tli; s.q.tlv = G.q.tlv; s.q.tlp = G.q.tlp; }
+    if (G.q.dl) s.q.dl = G.q.dl;
+    if (G.pk && G.pk.st === 'bet' && G.mode === 'wette') { s.q.text = ''; s.q.o = null; }
     if (G.pk) s.pk = { st: G.pk.st, b: Object.keys(G.pk.b) };
     if (G.bf) s.bf = { st: G.bf.st, bad: G.bf.bad, own: G.bf.src ? G.bf.src.map(function (x) { return x.by; }) : null };
     if (G.bs) s.bs = { h: G.bs.h, m: G.bs.m, out: Object.keys(G.bs.out), turn: G.bs.turn };
@@ -1011,10 +1102,10 @@ function onHello(p) {
   push();
 }
 
-function pickN(n, f, used) {
+function pickN(n, f, used, fresh) {
   var seen = {}; LS.get('cq_seen', []).forEach(function (id) { seen[id] = 1; });
   var cand = QS.filter(function (q) { return f(q) && !used[q.id]; });
-  var pool = shuffle(cand.filter(function (q) { return !seen[q.id]; })).concat(shuffle(cand.filter(function (q) { return seen[q.id]; })));
+  var pool = shuffle(cand.filter(function (q) { return !seen[q.id]; })).concat(fresh ? [] : shuffle(cand.filter(function (q) { return seen[q.id]; })));
   var out = pool.slice(0, n); out.forEach(function (q) { used[q.id] = 1; }); return out;
 }
 /* Gesehene Fragen zusätzlich auf den Handys sichern (falls der TV-Browser seinen Speicher verliert) */
@@ -1043,17 +1134,18 @@ function startGame() {
   var modes = G.cfg.plan.slice();
   for (var i = 0; i < modes.length; i++) if (modes[i] === 'zufall') {
     /* Zahlen-Poker nie als erste Runde: mit 0 Punkten kann man nichts verlieren */
-    var free = shuffle(POOL.filter(function (x) { return modes.indexOf(x) < 0 && !(i === 0 && x === 'poker') && (x !== 'bluff' || QS.filter(function (q) { return q.t === 'bf'; }).length >= 8); }));
+    var free = shuffle(POOL.filter(function (x) { return modes.indexOf(x) < 0 && !(i === 0 && (x === 'poker' || x === 'wette')) && (x !== 'bluff' || QS.filter(function (q) { return q.t === 'bf'; }).length >= 8) && (x !== 'dis' || QS.filter(function (q) { return q.t === 'dd'; }).length >= 5) && (x !== 'stuhl' || G.order.length >= 2); }));
     if (!free.length) free = shuffle(POOL.filter(function (x) { return x !== modes[i - 1]; }));
     modes[i] = free[0];
   }
-  G.modes = modes; G.board = null; G.L = {}; G.FAN = {};
+  G.modes = modes; G.board = null; G.L = {}; G.FAN = {}; G.used = used; G.fin = null; G.finRank = null; G.rs = null;
   /* Ab 5 Runden gibt es jeden Joker zweimal */
   if (modes.length >= 5) G.order.forEach(function (id) { G.players[id].j = 'ffkkpp'; });
   var avoid = {}, prev = [];
   modes.forEach(function (m, i) { if (m === 'tafel') { var b = buildBoard(used, prev); G.L[i + 1] = { board: b }; b.forEach(function (c) { avoid[c.k] = 1; prev.push(c.k); }); } });
   modes.forEach(function (m, i) {
-    if (m === 'fan') { var fb = buildFan(used); G.L[i + 1] = fb.q; G.FAN[i + 1] = fb.f; }
+    if (m === 'stuhl') { G.L[i + 1] = buildStuhl(); }
+    else if (m === 'wette') G.L[i + 1] = buildWette(used, norm);
     else if (m !== 'tafel') G.L[i + 1] = buildList(m, used, norm, avoid);
   });
   G.pod = null; G.lead = null;
@@ -1064,15 +1156,17 @@ function startGame() {
 function buildBoard(used, prev) {
   var off = G.cfg.off;
   var tq = function (x) { return isChoice(x) || x.t === 'est'; };
-  var has = function (k) { return QS.some(function (q) { return q.k === k && tq(q); }); };
+  var has = function (k) { return QS.filter(function (q) { return q.k === k && tq(q) && !used[q.id]; }).length >= 3; };
+  /* Jeder Spieler bekommt seine eigene Spalte – wünschen sich zwei dasselbe, steht die Kategorie zweimal da */
   var wishes = [];
-  G.order.forEach(function (id) { var w = G.players[id].wish; if (w && CATS[w] && !off[w] && has(w) && wishes.indexOf(w) < 0) wishes.push(w); });
-  wishes = shuffle(wishes).slice(0, 4);
-  var fill = shuffle(Object.keys(CATS).filter(function (k) { return !isSpez(k) && !off[k] && has(k) && wishes.indexOf(k) < 0; }));
+  shuffle(G.order.slice()).forEach(function (id) { var w = G.players[id].wish; if (wishes.length < 4 && w && CATS[w] && !off[w] && has(w)) wishes.push({ k: w, id: id }); });
+  var taken = wishes.map(function (x) { return x.k; });
+  var fill = shuffle(Object.keys(CATS).filter(function (k) { return !isSpez(k) && !off[k] && has(k) && taken.indexOf(k) < 0; }));
   fill = fill.filter(function (k) { return prev.indexOf(k) < 0; }).concat(fill.filter(function (k) { return prev.indexOf(k) >= 0; }));
-  var cats = shuffle(wishes.concat(fill.slice(0, 4 - wishes.length)));
-  return cats.map(function (k) {
-    return { k: k, w: G.order.filter(function (id) { return G.players[id].wish === k; }), cells: [1, 2, 3].map(function (d) {
+  var cols = shuffle(wishes.concat(fill.slice(0, 4 - wishes.length).map(function (k) { return { k: k, id: null }; })));
+  return cols.map(function (col) {
+    var k = col.k;
+    return { k: k, w: col.id ? [col.id] : [], cells: [1, 2, 3].map(function (d) {
       var f = function (x) { return x.k === k && tq(x); };
       var q = pickN(1, function (x) { return f(x) && x.d === d; }, used)[0] || pickN(1, f, used)[0];
       return { q: q, done: !q };
@@ -1086,8 +1180,9 @@ function pickSpread(ds, f, used, avoid) {
   ds.forEach(function (d) {
     var w = function (k) { return (took[k] ? 2 : 0) + (avoid && avoid[k] ? 1 : 0); };
     var cats = shuffle(Object.keys(CATS)).sort(function (a, b) { return w(a) - w(b); });
-    for (var i = 0; i < cats.length; i++) {
-      var k = cats[i], q = pickN(1, function (x) { return f(x) && x.k === k && x.d === d; }, used)[0];
+    /* erst eine noch nie gespielte Frage aus irgendeiner Kategorie suchen, erst dann Wiederholungen zulassen */
+    for (var pass = 0; pass < 2; pass++) for (var i = 0; i < cats.length; i++) {
+      var k = cats[i], q = pickN(1, function (x) { return f(x) && x.k === k && x.d === d; }, used, pass === 0)[0];
       if (q) { out.push(q); took[k] = 1; return; }
     }
     var q2 = pickN(1, f, used)[0]; if (q2) { out.push(q2); took[q2.k] = 1; }
@@ -1095,36 +1190,55 @@ function pickSpread(ds, f, used, avoid) {
   return out;
 }
 
-/* Fan-Check: jeder Spieler bekommt Fragen aus seiner Wunschkategorie (sonst zugelost), abwechselnd, Schwierigkeit steigt */
-function buildFan(used) {
-  var off = G.cfg.off, ids = G.order.slice(), per = ids.length <= 2 ? 3 : 2, ds = per === 3 ? [2, 2, 3] : [2, 3];
-  var avail = function (k) { return CATS[k] && !off[k] && QS.filter(function (q) { return q.k === k && isChoice(q) && !used[q.id]; }).length >= per; };
-  var pool = shuffle(SPEZ.filter(avail)), out = [], fans = [], took = {};
-  ids.forEach(function (id) {
-    var P = G.players[id], w = P.wish;
-    if (w && avail(w)) { P.fanK = w; P.fanR = 0; }
-    else { var free = pool.filter(function (k) { return !took[k]; }); P.fanK = (free.length ? free : pool)[0] || null; P.fanR = 1; }
-    if (P.fanK) took[P.fanK] = 1;
-  });
-  for (var j = 0; j < per; j++) ids.forEach(function (id) {
-    var k = G.players[id].fanK; if (!k) return;
+/* Heißer Stuhl: Reihenfolge der Spieler auf dem Stuhl (die Fragen werden erst gezogen, wenn die anderen die Kategorie gewählt haben) */
+function buildStuhl() {
+  var n = G.order.length, per = n <= 2 ? 3 : n <= 4 ? 2 : 1, out = [];
+  for (var j = 0; j < per; j++) G.order.forEach(function (id) { out.push(id); });
+  return out;
+}
+/* Kategorien für den Stuhl: 4 normale Kategorien mit genug mittleren/schweren Fragen */
+function stuhlCats() {
+  var off = G.cfg.off, has = {};
+  QS.forEach(function (q) { if (!isSpez(q.k) && !off[q.k] && isChoice(q) && q.d >= 2 && !G.used[q.id]) has[q.k] = (has[q.k] || 0) + 1; });
+  var last = G.stuhlLast || [];
+  var ks = shuffle(Object.keys(has).filter(function (k) { return has[k] >= 2; }));
+  ks = ks.filter(function (k) { return last.indexOf(k) < 0; }).concat(ks.filter(function (k) { return last.indexOf(k) >= 0; }));
+  return ks.slice(0, 4);
+}
+/* Kategorie-Wette: 6 Fragen, abwechselnd Wunschkategorien (auch Spezial) und normale Kategorien */
+function buildWette(used, norm) {
+  var off = G.cfg.off, wishes = [];
+  /* jede Wunschkategorie pro Spieler – zwei gleiche Wünsche ergeben zwei Fragen daraus */
+  shuffle(G.order.slice()).forEach(function (id) { var w = G.players[id].wish; if (w && CATS[w] && !off[w] && wishes.length < 4 && QS.filter(function (q) { return q.k === w && isChoice(q) && !used[q.id]; }).length >= 2) wishes.push(w); });
+  var normal = shuffle(Object.keys(CATS).filter(function (k) { return !isSpez(k) && !off[k] && wishes.indexOf(k) < 0; }));
+  var cats = [], ds = [1, 2, 2, 2, 3, 3], nw = wishes.length;
+  for (var i = 0; i < 6; i++) cats.push(wishes.length && (i % 2 === 0 || 6 - i <= wishes.length) ? wishes.shift() : normal.shift());
+  var out = [];
+  cats.forEach(function (k, i) {
+    if (!k) return;
     var f = function (x) { return x.k === k && isChoice(x); };
-    var q = pickN(1, function (x) { return f(x) && x.d === ds[j]; }, used)[0] || pickN(1, f, used)[0];
-    if (q) { out.push(q); fans.push(id); }
+    var q = pickN(1, function (x) { return f(x) && x.d === ds[i]; }, used)[0] || pickN(1, f, used)[0];
+    if (q) out.push(q);
   });
-  return { q: out, f: fans };
+  return out;
 }
 
 function buildList(m, used, norm, avoid) {
   var off = function (q) { return G.cfg.off[q.k]; };
   var ch = function (q) { return norm(q) && isChoice(q); };
   if (m === 'warm') return shuffle(pickSpread([1, 1, 1, 1, 2, 2, 2, 2], ch, used, avoid));
-  if (m === 'blitz') return shuffle(pickSpread([1, 1, 1, 1, 1, 2, 2, 2, 2, 2], ch, used, avoid));
+  if (m === 'final') { var fd = []; for (var fi = 0; fi < 40; fi++) fd.push(fi % 3 === 2 ? 2 : 1); return shuffle(pickSpread(fd, ch, used, avoid)); }
   if (m === 'leiter') return pickSpread([1, 1, 2, 2, 2, 3, 3, 3], ch, used, avoid);
-  if (m === 'hinweis') return pickN(6, function (q) { return norm(q) && q.t === 'hint'; }, used);
+  if (m === 'hinweis') {
+    /* Hinweis-Jagd: halb klassische Rätsel, halb „Was verbindet diese vier?“ */
+    var hh = pickN(3, function (q) { return norm(q) && q.t === 'hint'; }, used), nn = pickN(6 - hh.length, function (q) { return norm(q) && q.t === 'nn'; }, used);
+    if (hh.length + nn.length < 6) hh = hh.concat(pickN(6 - hh.length - nn.length, function (q) { return norm(q) && q.t === 'hint'; }, used));
+    return shuffle(hh.concat(nn));
+  }
+  if (m === 'zeit') return pickN(3, function (q) { return norm(q) && q.t === 'sort'; }, used);
+  if (m === 'dis') return pickN(5, function (q) { return !off(q) && q.t === 'dd'; }, used);
   if (m === 'luege') return pickN(6, function (q) { return norm(q) && q.t === 'lie'; }, used);
   if (m === 'zuordnen') return pickN(6, function (q) { return norm(q) && q.t === 'match'; }, used);
-  if (m === 'nenner') return pickN(6, function (q) { return norm(q) && q.t === 'nn'; }, used);
   if (m === 'poker') return pickN(5, function (q) { return norm(q) && q.t === 'est'; }, used);
   if (m === 'bluff') return pickN(4, function (q) { return !off(q) && q.t === 'bf'; }, used);
   if (m === 'brett') return pickN(3, function (q) { return norm(q) && q.t === 'br'; }, used);
@@ -1136,48 +1250,80 @@ function buildList(m, used, norm, avoid) {
     out.forEach(function (q) { used[q.id] = 1; });
     return out.sort(function (a, b) { return a.d - b.d; });
   }
-  if (m === 'schaetz') {
-    var sorts = pickN(3, function (q) { return norm(q) && q.t === 'sort'; }, used);
-    var ests = pickN(6 - sorts.length, function (q) { return norm(q) && q.t === 'est'; }, used), L = [];
-    for (var i = 0; i < 6; i++) { var x = i % 2 ? sorts.shift() : ests.shift(); if (!x) x = ests.shift() || sorts.shift(); if (x) L.push(x); }
-    return L;
-  }
   return [];
 }
 
 function roundIntro(r) {
   G.round = r; G.mode = G.modes[r - 1]; G.fan = null; G.q = null; G.deadline = 0; G.dur = 0; G.picker = null; G.heim = null; G.rev = null; G.ans = {}; G.fx = {}; G.sab = {}; G.klau = []; G.pickQ = [];
-  G.qn = 0; G.list = G.mode === 'tafel' ? null : G.L[r]; G.bs = null; G.pk = null;
+  G.qn = 0; G.list = G.mode === 'tafel' ? null : G.L[r]; G.bs = null; G.pk = null; G.tl = null; G.cp = null; G.cpk = null;
   if (G.mode === 'tafel') G.board = G.L[r].board;
+  /* Stand zu Rundenbeginn merken (für Zwischenstand: Punkte dieser Runde und Platzwechsel) */
+  G.rs = {}; ranked().forEach(function (id, i) { G.rs[id] = [G.players[id].score, i + 1]; });
+  if (G.mode === 'final') finInit();
   musStyle(MODES[G.mode].mus);
   G.phase = 'intro'; setDuck(false); push(); sfx('jingle'); syncSeen();
   var rm = 'runde_' + G.mode;
   if (r === G.modes.length && r > 1) setTimeout(function () { say('runde_letzte', 3); say(rm, 2, 1, 4000); }, 700);
   else setTimeout(function () { say(rm, 3); }, r === 1 ? 2800 : 700);
-  later(8000, function () { if (G.mode === 'tafel') nextPick(); else nextQ(); });
+  later(G.mode === 'final' ? 14000 : 8000, function () { if (G.mode === 'tafel') nextPick(); else nextQ(); });
 }
 
 function nextQ() {
+  if (G.mode === 'final') { finNext(); return; }
+  if (G.mode === 'stuhl') { stuhlNext(); return; }
+  if (G.mode === 'zeit' && G.tl && G.tl.step < G.tl.q.items.length) { tlAsk(); return; }
   if (!G.list || G.qn >= G.list.length) { showScores(); return; }
   var q = G.list[G.qn]; G.qn++;
   var m = G.mode, base = 100, secs = TIME[q.t], bl = null;
-  if (m === 'schaetz') base = 200;
-  else if (m === 'blitz') { base = 150; secs = TIME.blitz; bl = 'bis 150 Punkte'; }
+  if (m === 'zeit') { G.tl = { q: q, ord: shuffle([0, 1, 2, 3].slice(0, q.items.length)), step: 1 }; G.tl.placed = [G.tl.ord[0]]; tlAsk(); return; }
+  if (m === 'dis') { base = DD_PTS; secs = DD_SECS; bl = 'Dis oder Dat ' + G.qn + ' von ' + G.list.length + ' · ' + DD_PTS + ' pro Treffer'; }
+  else if (m === 'wette') { base = WETTE_BASE; bl = 'Wette ' + G.qn + ' von ' + G.list.length; }
   else if (m === 'hoeher') { base = G.qn > 5 ? 200 : 100; secs = TIME.ho; bl = 'Duell ' + G.qn + ' · ' + base + ' Punkte'; }
-  else if (m === 'hinweis') { base = HINT_PTS[0]; secs = HINT_PTS.length * HINT_MS / 1000; bl = 'bis 300 Punkte'; }
+  else if (m === 'hinweis') { base = HINT_PTS[0]; secs = Math.min(q.h.length, HINT_PTS.length) * HINT_MS / 1000; bl = 'bis 300 Punkte'; }
   else if (m === 'leiter') bl = 'Stufe für Stufe: 50 bis 400 Punkte';
-  else if (m === 'luege' || m === 'zuordnen' || m === 'nenner') base = 200;
+  else if (m === 'luege' || m === 'zuordnen') base = 200;
   else if (m === 'poker') { base = 0; secs = POKER_EST / 1000; bl = 'Zahlen-Poker ' + G.qn + ' von ' + G.list.length; }
   else if (m === 'bluff') { base = 200; secs = BLUFF_WRITE / 1000; bl = 'Bluff ' + G.qn + ' von ' + G.list.length; }
   else if (m === 'brett') { bl = 'Brett ' + G.qn + ' von ' + G.list.length + ' · Treffer: 50, 75, 100 …'; secs = 15; }
-  else if (m === 'fan') {
-    G.fan = (G.FAN[G.round] || [])[G.qn - 1] || null; var FP = G.players[G.fan];
-    if (!FP || !FP.online) { nextQ(); return; }
-    base = 200; bl = 'Fan-Check: ' + FP.name + (FP.fanR ? ' (zugelost)' : '');
-    if (G.qn > 1) setTimeout(function () { say('fan_tippen', 1, 0.5, 0); }, 1500);
-  }
-  if (G.qn > 1 && m !== 'blitz' && m !== 'brett' && m !== 'hoeher' && m !== 'poker' && m !== 'fan' && m !== 'bluff') say('frage_naechste', 1, 0.25, 0);
+  if (G.qn > 1 && m !== 'dis' && m !== 'brett' && m !== 'hoeher' && m !== 'poker' && m !== 'wette' && m !== 'bluff') say('frage_naechste', 1, 0.25, 0);
   ask(q, base, secs, null, bl);
+}
+
+/* ---------- Zeitstrahl: Begriffe einzeln in die Reihe einordnen ---------- */
+function tlAsk() {
+  var T = G.tl, st = T.step;
+  ask(T.q, TL_PTS[Math.min(st - 1, TL_PTS.length - 1)], 15, null, 'Reihe ' + G.qn + ' von ' + G.list.length + ' · ' + TL_PTS[Math.min(st - 1, TL_PTS.length - 1)] + ' Punkte');
+}
+
+/* ---------- Der heiße Stuhl: die anderen wählen die Kategorie ---------- */
+function stuhlNext() {
+  if (!G.list || G.qn >= G.list.length) { showScores(); return; }
+  var id = G.list[G.qn]; G.qn++;
+  var P = G.players[id]; if (!P || !P.online) { stuhlNext(); return; }
+  G.fan = id; G.q = null; G.rev = null; G.ans = {}; G.fx = {}; G.sab = {}; G.klau = []; G.cpk = null;
+  var opts = stuhlCats(), others = G.order.filter(function (x) { return x !== id && G.players[x].online; });
+  if (!opts.length) { stuhlNext(); return; }
+  G.cp = { o: opts, v: {} };
+  if (!others.length) { stuhlGo(); return; }
+  G.phase = 'cpick'; G.dur = STUHL_PICK; G.deadline = Date.now() + G.dur; setDuck(false); push(); sfx('blip');
+  say('stuhl_waehlen', 1, G.qn === 1 ? 1 : 0.5, 0);
+  later(G.dur + 300, stuhlGo);
+}
+function stuhlGo() {
+  if (!G.cp) return;
+  var cnt = G.cp.o.map(function () { return 0; });
+  Object.keys(G.cp.v).forEach(function (id) { cnt[G.cp.v[id]]++; });
+  var mx = Math.max.apply(null, cnt), top = [];
+  cnt.forEach(function (c, i) { if (c === mx) top.push(i); });
+  var k = G.cp.o[top[Math.floor(Math.random() * top.length)]];
+  G.stuhlLast = (G.stuhlLast || []).concat([k]).slice(-6);
+  var d = (G.qn % 2) ? 2 : 3, f = function (x) { return x.k === k && isChoice(x); };
+  var q = pickN(1, function (x) { return f(x) && x.d === d; }, G.used)[0] || pickN(1, function (x) { return f(x) && x.d >= 2; }, G.used)[0] || pickN(1, f, G.used)[0];
+  G.cpk = { k: k, n: mx ? cnt[G.cp.o.indexOf(k)] : 0 };
+  G.cp = null;
+  if (!q) { stuhlNext(); return; }
+  var FP = G.players[G.fan];
+  ask(q, 200, TIME[q.t], null, 'Stuhl ' + G.qn + ' von ' + G.list.length + ' · 200 Punkte');
 }
 
 function nextPick() {
@@ -1194,6 +1340,12 @@ function nextPick() {
 }
 function onPick(p) {
   if (G.frz) return;
+  if (G.phase === 'cpick' && p && G.cp && p.pid !== G.fan && G.players[p.pid] && G.cp.v[p.pid] === undefined) {
+    var ki = parseInt(p.k, 10); if (!(ki >= 0 && ki < G.cp.o.length)) return;
+    G.cp.v[p.pid] = ki; push(); sfx('select');
+    if (G.order.every(function (id) { return id === G.fan || G.cp.v[id] !== undefined || !G.players[id].online; })) later(900, stuhlGo);
+    return;
+  }
   if (G.phase !== 'pick' || !p || p.pid !== G.picker) return;
   var c = G.board[p.ci]; if (!c || !c.cells[p.di] || c.cells[p.di].done) return;
   doPick(p.ci, p.di);
@@ -1208,6 +1360,24 @@ function ask(q, base, secs, heim, bl) {
   var Q = { id: q.id + Date.now().toString(36), k: q.k, t: q.t, q: q.q, u: q.u };
   if (q.t === 'mc') { var ord = shuffle([0, 1, 2, 3]); Q.opts = ord.map(function (i) { return q.a[i]; }); Q.c = ord.indexOf(0); }
   else if (q.t === 'tf') { Q.opts = ['Wahr', 'Falsch']; Q.c = q.ok ? 0 : 1; }
+  else if (q.t === 'sort' && G.mode === 'zeit' && G.tl) {
+    var T = G.tl, idx = T.ord[T.step], plc = T.placed.slice().sort(function (a, b) { return a - b; });
+    var nm = function (i) { return q.items[i][0]; };
+    Q.t = 'tl'; Q.sub = q.q; Q.q = 'Wo gehört „' + nm(idx) + '“ hin?'; Q.tli = nm(idx); Q.tlv = fmtV(q.items[idx][1]);
+    Q.tlp = plc.map(function (i) { return [nm(i), fmtV(q.items[i][1])]; });
+    Q.c = plc.filter(function (i) { return i < idx; }).length;
+    Q.opts = [];
+    for (var si = 0; si <= plc.length; si++) Q.opts.push(si === 0 ? 'vor „' + nm(plc[0]) + '“' : si === plc.length ? 'nach „' + nm(plc[plc.length - 1]) + '“' : 'zwischen „' + nm(plc[si - 1]) + '“ und „' + nm(plc[si]) + '“');
+  }
+  else if (q.t === 'dd') {
+    var na = Math.min(q.a.length, Math.random() < 0.5 ? 3 : 4), nb = Math.min(q.b.length, DD_N - na);
+    var dit = shuffle(shuffle(q.a).slice(0, na).map(function (x) { return [x, 0]; }).concat(shuffle(q.b).slice(0, nb).map(function (x) { return [x, 1]; })));
+    Q.opts = dit.map(function (x) { return x[0]; }); Q.c = dit.map(function (x) { return x[1]; }); Q.dl = q.l;
+  }
+  else if (q.t === 'nn' && G.mode === 'hinweis') {
+    var an0 = [q.a].concat(q.w), on0 = shuffle([0, 1, 2, 3]);
+    Q.t = 'hint'; Q.opts = on0.map(function (i) { return an0[i]; }); Q.c = on0.indexOf(0); Q.hints = q.h;
+  }
   else if (q.t === 'sort') {
     var o; do { o = shuffle([0, 1, 2, 3]); } while (o.join('') === '0123');
     Q.opts = o.map(function (i) { return q.items[i][0]; });
@@ -1243,7 +1413,7 @@ function ask(q, base, secs, heim, bl) {
   }
   else if (q.t === 'bf') { Q.a = q.a; Q.w = q.w || []; Q.opts = null; }
   else Q.c = q.v;
-  clearInterval(G.ht); G.hl = 0; G.pk = null; G.bf = null;
+  clearInterval(G.ht); clearInterval(G.fti); G.hl = 0; G.pk = null; G.bf = null;
   G.q = Q; G.ans = {}; G.base = base; G.bl = bl || base + ' Punkte'; G.heim = heim; G.rev = null; G.fx = {}; G.sab = {}; G.klau = []; G.prevGot = {};
   G.dur = secs * 1000; G.deadline = Date.now() + G.dur; G.phase = 'question';
   if (Q.t === 'hint') {
@@ -1256,12 +1426,14 @@ function ask(q, base, secs, heim, bl) {
   }
   G.bs = null;
   setDuck(true);
-  if (G.mode === 'poker' && Q.t === 'est') {
-    G.pk = { st: 'bet', b: {} }; G.dur = POKER_BET; G.deadline = Date.now() + G.dur; push(); sfx('whoosh');
-    say('poker_setzen', 2, G.qn === 1 ? 1 : 0.4);
+  if ((G.mode === 'poker' && Q.t === 'est') || (G.mode === 'wette' && isChoice(Q))) {
+    G.pk = { st: 'bet', b: {}, sec: secs }; G.dur = POKER_BET; G.deadline = Date.now() + G.dur; push(); sfx('whoosh');
+    if (G.mode === 'poker') say('poker_setzen', 2, G.qn === 1 ? 1 : 0.4);
+    else say('wette_setzen', 2, G.qn === 1 ? 1 : 0.35);
     later(G.dur + 300, pokerGo);
     return;
   }
+  if (G.mode === 'final') { G.fin.tq = Date.now(); G.fti = setInterval(finTick, 100); }
   if (Q.t === 'bf') {
     G.bf = { st: 'write', lies: {}, bad: {} }; push(); sfx('whoosh');
     later(G.dur + 300, bluffVote);
@@ -1280,16 +1452,17 @@ function ask(q, base, secs, heim, bl) {
 /* ---------- Zahlen-Poker: erst setzen, dann schätzen ---------- */
 function pokerGo() {
   if (!G.pk || G.pk.st !== 'bet' || G.phase !== 'question') return;
-  G.order.forEach(function (id) { if (!G.pk.b[id]) G.pk.b[id] = POKER_BETS[0]; });
-  G.pk.st = 'est'; G.dur = POKER_EST; G.deadline = Date.now() + G.dur; push(); sfx('blip');
-  say('poker_schaetzen', 2, G.qn === 1 ? 1 : 0.4);
+  var wt = G.mode === 'wette';
+  G.order.forEach(function (id) { if (G.pk.b[id] === undefined) G.pk.b[id] = wt ? 0 : POKER_BETS[0]; });
+  G.pk.st = 'est'; G.dur = wt ? G.pk.sec * 1000 : POKER_EST; G.deadline = Date.now() + G.dur; push(); sfx(wt ? 'whoosh' : 'blip');
+  if (!wt) say('poker_schaetzen', 2, G.qn === 1 ? 1 : 0.4);
   later(G.dur + 400, reveal);
 }
 function onBet(p) {
-  if (G.frz || !p || !G.pk || G.pk.st !== 'bet' || !G.q || p.qid !== G.q.id || !G.players[p.pid] || G.pk.b[p.pid]) return;
-  var v = parseInt(p.v, 10); if (POKER_BETS.indexOf(v) < 0) return;
+  if (G.frz || !p || !G.pk || G.pk.st !== 'bet' || !G.q || p.qid !== G.q.id || !G.players[p.pid] || G.pk.b[p.pid] !== undefined) return;
+  var v = parseInt(p.v, 10); if ((G.mode === 'wette' ? WETTE_BETS : POKER_BETS).indexOf(v) < 0) return;
   G.pk.b[p.pid] = v; push(); sfx('coin');
-  if (G.order.every(function (id) { return G.pk.b[id] || !G.players[id].online; })) later(800, pokerGo);
+  if (G.order.every(function (id) { return G.pk.b[id] !== undefined || !G.players[id].online; })) later(800, pokerGo);
 }
 
 /* ---------- Bluff: Fakes schreiben, echte Antwort finden ---------- */
@@ -1377,9 +1550,12 @@ function brEnd() {
 
 function onAns(p) {
   if (G.frz || (G.pk && G.pk.st === 'bet') || (G.bf && G.bf.st !== 'vote')) return;
-  if (G.phase !== 'question' || !p || !G.q || p.qid !== G.q.id || G.ans[p.pid] || !G.players[p.pid]) return;
+  if (G.phase !== 'question' || !p || !G.q || p.qid !== G.q.id || !G.players[p.pid]) return;
+  if (G.q.t === 'dd') { ddAns(p); return; }
+  if (G.ans[p.pid]) return;
   var v, Q = G.q;
   if (Q.t === 'br') { brPick(p.pid, parseInt(p.v, 10)); return; }
+  if (G.mode === 'final') { finAns(p); return; }
   if (Q.t === 'est') { v = Number(p.v); if (!isFinite(v)) return; }
   else if (Q.t === 'sort' || Q.t === 'match') {
     if (!Array.isArray(p.v) || p.v.length !== 4) return;
@@ -1391,6 +1567,104 @@ function onAns(p) {
   push(); sfx('blip');
   var allIn = G.order.every(function (id) { return G.ans[id] || !G.players[id].online; });
   if (allIn) { later(900, reveal); if (G.order.length > 1) say('alle_drin', 1, 0.35, 0); }
+}
+
+/* Dis oder Dat: das Handy schickt nach jedem Tipp die bisherige Liste */
+function ddAns(p) {
+  var Q = G.q, n = Q.opts.length, old = G.ans[p.pid];
+  if (!Array.isArray(p.v) || !p.v.length || p.v.length > n) return;
+  var v = p.v.map(function (x) { return x ? 1 : 0; });
+  if (old && old.v.length >= v.length) return;
+  G.ans[p.pid] = { v: v, t: Date.now() };
+  if (v.length < n) return;
+  push(); sfx('blip');
+  if (G.order.every(function (id) { return (G.ans[id] && G.ans[id].v.length === n) || !G.players[id].online; })) later(900, reveal);
+}
+function ddDone(id) { return !!(G.q && G.q.t === 'dd' && G.ans[id] && G.ans[id].v.length === G.q.opts.length); }
+
+/* ---------- Countdown-Finale ---------- */
+function finInit() {
+  var lead = Math.max.apply(null, G.order.map(function (id) { return G.players[id].score; }).concat([0]));
+  G.fin = { t: {}, s0: {}, out: [], tq: 0, lead: lead };
+  G.order.forEach(function (id) { var t = finTime(lead, G.players[id].score); G.fin.t[id] = t; G.fin.s0[id] = t; });
+}
+function finAct() { var F = G.fin; return G.order.filter(function (id) { return F.t[id] !== undefined && F.out.indexOf(id) < 0; }); }
+function finRem(id, now) {
+  var F = G.fin; if (!F || F.t[id] === undefined) return 0;
+  if (F.out.indexOf(id) >= 0) return 0;
+  if (G.phase === 'question' && G.q && F.tq && !G.ans[id]) return Math.max(0, F.t[id] - ((G.frz || now || Date.now()) - F.tq));
+  return Math.max(0, F.t[id]);
+}
+function finNext() {
+  var F = G.fin, act = finAct(), n = G.order.filter(function (id) { return F.t[id] !== undefined; }).length;
+  if (act.length <= (n > 1 ? 1 : 0) || G.qn >= G.list.length) { finEnd(); return; }
+  var q = G.list[G.qn]; G.qn++;
+  ask(q, 0, FIN_Q, null, 'Noch im Rennen: ' + act.length);
+}
+function finTick() {
+  if (G.frz || G.phase !== 'question' || G.mode !== 'final' || !G.q) return;
+  var F = G.fin, now = Date.now(), ch = false;
+  finAct().forEach(function (id) {
+    if (G.ans[id]) return;
+    if (F.t[id] - (now - F.tq) <= 0) { F.t[id] = 0; G.ans[id] = { v: -1, t: now, dead: 1 }; F.out.push(id); ch = true; G.ev = { id: ++toastId, t: G.players[id].name + ' ist raus – die Zeit ist abgelaufen!' }; }
+  });
+  if (ch) { push(); sfx('zap'); if (finAct().length === 2 && !F.duo) { F.duo = 1; say('final_duell', 3); } else say('final_raus', 2); finAllIn(); }
+}
+function finAllIn() {
+  var F = G.fin;
+  if (G.order.every(function (id) { return F.t[id] === undefined || G.ans[id] || (F.out.indexOf(id) >= 0); })) { clearInterval(G.fti); later(700, reveal); }
+}
+function finAns(p) {
+  var F = G.fin, id = p.pid;
+  if (G.ans[id] || F.t[id] === undefined || F.out.indexOf(id) >= 0) return;
+  var v = parseInt(p.v, 10); if (!(v >= 0 && v < G.q.opts.length)) return;
+  var now = Date.now();
+  F.t[id] = Math.max(0, F.t[id] - (now - F.tq));
+  G.ans[id] = { v: v, t: now };
+  push(); sfx('blip');
+  finAllIn();
+}
+function finReveal() {
+  clearInterval(G.fti);
+  var F = G.fin, Q = G.q, now = Math.min(Date.now(), G.deadline || Date.now()), picks = {}, anyOk = false, fresh = [];
+  G.countFrom = {}; G.order.forEach(function (id) { G.countFrom[id] = G.players[id].score; });
+  G.order.forEach(function (id) {
+    var P = G.players[id], a = G.ans[id];
+    if (F.t[id] === undefined) { P.last = { ok: false, d: 0, b: ['schaut im Finale zu'], v: null, qid: Q.id }; return; }
+    var wasOut = F.out.indexOf(id) >= 0 && !(a && a.dead);
+    if (wasOut) { P.last = { ok: false, d: 0, b: ['schon raus'], v: null, qid: Q.id, fo: 1 }; return; }
+    var b = [], ok = false;
+    if (a && a.dead) b.push('Zeit abgelaufen – raus!');
+    else if (a) {
+      picks[id] = a.v; P.st.ans++;
+      ok = a.v === Q.c;
+      if (ok) { anyOk = true; P.st.ok++; P.streak++; if (P.streak > P.st.best) P.st.best = P.streak; b.push('Richtig – die Uhr steht'); var rt = a.t - F.tq; if (P.st.fast === null || rt < P.st.fast) P.st.fast = rt; }
+      else { P.streak = 0; F.t[id] = Math.max(0, F.t[id] - FIN_WRONG); b.push('Falsch: −5 Sekunden'); }
+    } else { P.streak = 0; F.t[id] = Math.max(0, F.t[id] - (now - F.tq)); b.push('Keine Antwort – die Uhr lief weiter'); }
+    if (F.t[id] <= 0 && F.out.indexOf(id) < 0) fresh.push(id);
+    P.last = { ok: ok, d: 0, b: b, v: a && !a.dead ? a.v : null, qid: Q.id };
+  });
+  /* Wer jetzt rausfliegt: wer die wenigste Zeit hatte, fliegt zuerst */
+  fresh.sort(function (x, y) { return F.t[x] - F.t[y]; }).forEach(function (id) { F.out.push(id); });
+  if (fresh.length) G.ev = { id: ++toastId, t: fresh.map(function (id) { return G.players[id].name; }).join(' & ') + (fresh.length > 1 ? ' sind' : ' ist') + ' raus!' };
+  var left = finAct().length;
+  if (fresh.length && left === 2 && !F.duo) { F.duo = 1; say('final_duell', 3); }
+  else if (fresh.length && left >= 1) say('final_raus', 2);
+  G.rev = { rank: [], c: Q.c, p: picks, g: [], part: {}, vals: null, names: null, lv: {}, bets: null };
+  G.phase = 'reveal'; G.deadline = 0; setDuck(false); push();
+  sfx(fresh.length ? 'bad' : anyOk ? 'ok' : 'bad');
+  if (!fresh.length) { if (!anyOk) say('keiner', 2, 0.5); else if (Math.random() < 0.4) say('richtig', 2, 0.6); }
+  later(fresh.length ? 4500 : 3500, finNext);
+}
+function finEnd() {
+  var F = G.fin; clearInterval(G.fti);
+  var act = finAct().sort(function (a, b) { return F.t[b] - F.t[a]; });
+  var fr = act.concat(F.out.slice().reverse()).concat(G.order.filter(function (id) { return F.t[id] === undefined; }));
+  /* Finale als letzte Runde entscheidet das Spiel; steht es mittendrin, gibt es Bonuspunkte für die Plätze */
+  if (G.round >= G.modes.length) G.finRank = fr;
+  else fr.slice(0, 3).forEach(function (id, i) { if (F.t[id] === undefined) return; var bn = [300, 200, 100][i]; G.players[id].score += bn; G.ev = { id: ++toastId, t: 'Finale-Bonus: ' + fr.slice(0, 3).map(function (x, j) { return G.players[x].name + ' +' + [300, 200, 100][j]; }).join(' · ') }; });
+  F.done = 1; G.q = null;
+  showScores();
 }
 
 function onJoker(p) {
@@ -1422,6 +1696,7 @@ function onJoker(p) {
 function reveal() {
   if (G.q && G.q.t === 'bf') { if (G.phase === 'question' && G.bf && G.bf.st === 'vote') bluffEnd(); return; }
   if (G.phase !== 'question') return;
+  if (G.mode === 'final') { finReveal(); return; }
   clearInterval(G.ht); if (G.q.t === 'hint') G.hl = G.q.hints.length;
   var Q = G.q, base = G.base, start = G.deadline - G.dur, n = G.order.length, win = {}, half = {}, guesses = [], anyOk = false;
   G.countFrom = {};
@@ -1433,20 +1708,16 @@ function reveal() {
       if (n >= 3 && !G.pk) { var rest = guesses.filter(function (x) { return !win[x.id]; }); if (rest.length) { var b2 = rest[0].d; rest.forEach(function (x) { if (x.d === b2) half[x.id] = 1; }); } }
     }
   }
-  var picks = {}, parts = {}, blitz = {}, rank = [];
-  if (G.mode === 'blitz' && isChoice(Q)) {
-    G.order.filter(function (id) { return G.ans[id] && G.ans[id].v === Q.c; }).sort(function (x, y) { return G.ans[x].t - G.ans[y].t; })
-      .forEach(function (id, i) { blitz[id] = { pl: i + 1, pts: BLITZ[Math.min(i, BLITZ.length - 1)] }; rank.push({ id: id, pts: blitz[id].pts }); });
-  }
+  var picks = {}, parts = {}, rank = [];
   var fanOk = false, tips = {};
-  if (G.mode === 'fan') { var FA = G.ans[G.fan]; fanOk = !!FA && FA.v === Q.c; }
+  if (G.mode === 'stuhl') { var FA = G.ans[G.fan]; fanOk = !!FA && FA.v === Q.c; }
   G.order.forEach(function (id) {
-    if (G.mode === 'fan') {
+    if (G.mode === 'stuhl') {
       var P2 = G.players[id], a2 = G.ans[id], d2 = 0, ok2 = false, b2 = [], isFan = id === G.fan;
       if (isFan) {
         if (a2) { picks[id] = a2.v; P2.st.ans++; }
         ok2 = fanOk;
-        if (ok2) { d2 = 200; b2.push('Fan-Check bestanden'); P2.st.ok++; anyOk = true; } else b2.push(a2 ? 'Fan-Check vergeigt' : 'Keine Antwort');
+        if (ok2) { d2 = 200; b2.push('Auf dem Stuhl bestanden'); P2.st.ok++; P2.st.stuhl = (P2.st.stuhl || 0) + 1; anyOk = true; } else b2.push(a2 ? 'Auf dem Stuhl verbrannt' : 'Keine Antwort');
       } else if (a2) {
         tips[id] = a2.v; ok2 = (a2.v === 1) === fanOk;
         if (ok2) { d2 = 100; b2.push('Richtig getippt'); anyOk = true; } else b2.push('Falsch getippt');
@@ -1464,6 +1735,15 @@ function reveal() {
       else { d = -bet; bonus.push('Einsatz ' + bet + ' verloren'); }
     }
     else if (Q.t === 'est') { ok = !!win[id]; if (ok) d = base; else if (half[id]) { d = Math.round(base / 2); bonus.push('Platz 2: halbe Punkte'); } }
+    else if (Q.t === 'dd') {
+      if (a) { part = 0; a.v.forEach(function (x, i) { if (x === Q.c[i]) part++; }); parts[id] = part; ok = part === Q.c.length; d = part * DD_PTS; if (part) bonus.push(part + ' von ' + Q.c.length + ' richtig'); if (ok) { d += DD_ALL; bonus.push('Alle richtig +' + DD_ALL); P.st.dd = (P.st.dd || 0) + 1; } }
+    }
+    else if (G.mode === 'wette' && isChoice(Q)) {
+      var wb = G.pk ? G.pk.b[id] || 0 : 0; ok = !!a && a.v === Q.c;
+      if (ok) { d = wb + WETTE_BASE; bonus.push('Einsatz ' + wb + ' + ' + WETTE_BASE); }
+      else if (a || P.online) { d = -wb; if (wb) bonus.push('Einsatz ' + wb + ' verloren'); }
+      P.st.wt = (P.st.wt || 0) + d;
+    }
     else if (Q.t === 'sort' || Q.t === 'match') {
       if (a) { part = 0; for (var i = 0; i < 4; i++) if (a.v[i] === Q.c[i]) part++; parts[id] = part; ok = part === 4; if (!ok && part) { d = Math.round(base * part / 4 / 5) * 5; bonus.push(part + ' von 4 richtig'); } if (ok) d = base; }
     }
@@ -1471,9 +1751,9 @@ function reveal() {
     else ok = !!a && a.v === Q.c;
     if (ok) {
       anyOk = true;
-      if (blitz[id]) { d = blitz[id].pts; bonus.push('Platz ' + blitz[id].pl + ' der Schnellsten'); }
+      if (G.mode === 'wette' || Q.t === 'dd') { /* Punkte stehen schon fest */ }
       else if (G.mode === 'leiter') { P.lad = Math.min(LEITER.length, (P.lad || 0) + 1); d = LEITER[P.lad - 1]; bonus.push('Stufe ' + P.lad + ' erreicht'); if (P.lad > P.st.lad) P.st.lad = P.lad; }
-      else if (isChoice(Q) || Q.t === 'ho' || Q.t === 'lie') { var tb = Math.round(base * 0.2 * Math.max(0, G.deadline - a.t) / G.dur / 5) * 5; d = base + tb; if (tb) bonus.push('Tempo +' + tb); }
+      else if (isChoice(Q) || Q.t === 'ho' || Q.t === 'lie' || Q.t === 'tl') { var tb = Math.round(base * 0.2 * Math.max(0, G.deadline - a.t) / G.dur / 5) * 5; d = base + tb; if (tb) bonus.push('Tempo +' + tb); }
       P.streak++;
       if (P.streak >= 3 && G.round >= 2 && G.mode !== 'leiter') { d += 25; bonus.push('Serie +25'); }
       P.st.ok++; if (P.streak > P.st.best) P.st.best = P.streak;
@@ -1484,8 +1764,9 @@ function reveal() {
       if (G.mode === 'leiter' && P.lad > 0) { P.lad--; bonus.push('Eine Stufe runter'); }
     }
     if (G.heim === id) { var h = Math.round(base * 0.5); if (ok) { d += h; bonus.push('Heimspiel +' + h); P.st.heim += h; } else { d -= h; bonus.push('Heimspiel −' + h); P.st.heim -= h; } }
+    if (G.mode === 'wette' && d < 0 && P.score + d < 0) bonus.push('Weniger als 0 geht nicht');
     var before = P.score; P.score = Math.max(0, P.score + d); var real = P.score - before;
-    if (G.pk) { P.st.pk += real; if (d < 0 && real > d) bonus.push('Weniger als 0 geht nicht'); }
+    if (G.pk && G.mode === 'poker') { P.st.pk += real; if (d < 0 && real > d) bonus.push('Weniger als 0 geht nicht'); }
     if (real > 0) P.st.cat[Q.k] = (P.st.cat[Q.k] || 0) + real;
     P.last = { ok: ok, half: !!half[id], part: part, d: real, b: bonus, v: a ? a.v : null, qid: Q.id };
   });
@@ -1505,17 +1786,18 @@ function reveal() {
   if (klauTxt.length) G.ev = { id: ++toastId, t: klauTxt.join(' · '), klau: 1 };
   var lvs = {}; if (Q.t === 'hint') Object.keys(G.ans).forEach(function (id) { lvs[id] = G.ans[id].lv; });
   G.rev = { rank: rank, c: Q.c, p: picks, g: guesses.map(function (x) { return { id: x.id, v: x.v }; }), part: parts, vals: Q.vals || null, names: Q.names || null, lv: lvs, bets: G.pk ? G.pk.b : null };
-  if (G.mode === 'fan') { G.rev.tips = tips; G.rev.fan = G.fan; G.rev.fok = fanOk ? 1 : 0; }
+  if (G.mode === 'stuhl') { G.rev.tips = tips; G.rev.fan = G.fan; G.rev.fok = fanOk ? 1 : 0; }
+  if (Q.t === 'tl') { var T = G.tl; T.placed.push(T.ord[T.step]); T.step++; }
   G.phase = 'reveal'; G.deadline = 0; setDuck(false); push();
   sfx(anyOk ? 'ok' : 'bad');
   revealVoice(Q, guesses);
   if (klauTxt.length) setTimeout(function () { sfx('coin'); }, 900);
-  later(Q.t === 'est' || Q.t === 'sort' ? 9500 : Q.t === 'hint' ? 8000 : 7000, function () { if (G.mode === 'tafel') nextPick(); else nextQ(); });
+  later(Q.t === 'est' || Q.t === 'sort' || Q.t === 'dd' ? 9500 : Q.t === 'hint' ? 8000 : Q.t === 'tl' ? 6000 : 7000, function () { if (G.mode === 'tafel') nextPick(); else nextQ(); });
 }
 
 /* Axel bei der Auflösung: genau ein Kommentar, danach ggf. das Klau-Ergebnis */
 function revealVoice(Q, guesses) {
-  if (G.mode === 'fan') { var ok = G.rev && G.rev.fok, g = ok ? 'fan_liefert' : 'fan_blamiert'; if (VO.groups[g]) say(g, 2); else if (ok) say('richtig', 2, 0.8); return; }
+  if (G.mode === 'stuhl') { var sg = G.rev && G.rev.fok ? 'stuhl_bestanden' : 'stuhl_verbrannt'; if (VO.groups[sg]) say(sg, 2); else if (G.rev && G.rev.fok) say('richtig', 2, 0.8); else say('keiner', 2, 0.6); return; }
   var on = G.order.filter(function (id) { return G.players[id].online || G.ans[id]; });
   var okIds = on.filter(function (id) { return G.players[id].last && G.players[id].last.ok; });
   var g = null;
@@ -1528,11 +1810,13 @@ function revealVoice(Q, guesses) {
     else if (best !== null && Q.c && best / Math.abs(Q.c) <= 0.05) g = 'knapp';
     else if (!guesses.length) g = 'keiner';
     else g = Math.random() < 0.5 ? 'richtig' : null;
+  } else if (Q.t === 'dd') {
+    var bp = Math.max.apply(null, on.map(function (id) { var l = G.players[id].last; return l && l.part ? l.part : 0; }).concat([0]));
+    g = bp === Q.c.length ? 'volltreffer' : bp <= 3 ? 'keiner' : Math.random() < 0.5 ? 'richtig' : null;
   } else if (!okIds.length) g = 'keiner';
   else if (okIds.length === on.length && on.length >= 2) g = 'alle_richtig';
   else if (okIds.some(function (id) { return G.players[id].streak === 3; })) g = 'serie';
   else g = 'richtig';
-  if (G.mode === 'blitz' && g !== 'keiner' && g !== 'alle_richtig' && Math.random() < 0.5) g = null;
   if (g) say(g, 2, g === 'richtig' ? 0.7 : 1);
   if (G.klau.length) {
     var hit = G.klau.some(function (k) { var A = G.players[k.from]; return A && A.last && A.last.ok; });
@@ -1545,7 +1829,10 @@ function welcomeBack(P) {
   P.wbT = Date.now(); say('wieder_da', 2, 1, 3000);
 }
 
-function ranked() { return G.order.slice().sort(function (a, b) { return G.players[b].score - G.players[a].score; }); }
+function ranked() {
+  if (G.finRank) return G.finRank.filter(function (id) { return G.players[id]; }).concat(G.order.filter(function (id) { return G.finRank.indexOf(id) < 0; }));
+  return G.order.slice().sort(function (a, b) { return G.players[b].score - G.players[a].score; });
+}
 
 function showScores() {
   G.q = null; G.picker = null; G.heim = null; G.deadline = 0; G.phase = 'scores'; setDuck(false); push(); sfx('drum');
@@ -1573,6 +1860,9 @@ function podium() {
   best(function (p) { return p.st.est; }, 'Schätzmeister', function (v) { return v + '× am nächsten dran'; }, 1);
   best(function (p) { return p.st.lad; }, 'Kletterkönig', function (v) { return 'Stufe ' + v + ' von 8 auf der Leiter'; }, 3);
   best(function (p) { return p.st.pk; }, 'Pokerface', function (v) { return sgn(v) + ' Punkte im Zahlen-Poker'; }, 1);
+  best(function (p) { return p.st.stuhl || 0; }, 'Stuhlprofi', function (v) { return v + '× auf dem heißen Stuhl bestanden'; }, 2);
+  best(function (p) { return p.st.wt === undefined ? null : p.st.wt; }, 'Zocker', function (v) { return sgn(v) + ' Punkte in der Kategorie-Wette'; }, 1);
+  best(function (p) { return p.st.dd || 0; }, 'Schubladen-Profi', function (v) { return v + '× bei Dis oder Dat alles richtig'; }, 1);
   best(function (p) { return p.st.klau; }, 'Meisterdieb', function (v) { return fmt(v) + ' Punkte geklaut'; }, 1);
   best(function (p) { return p.st.ans ? p.st.ok / p.st.ans : null; }, 'Trefferquote', function (v) { return Math.round(v * 100) + ' % richtig'; });
   G.pod = {
@@ -1580,7 +1870,7 @@ function podium() {
     rows: ranked().map(function (id) {
       var p = G.players[id], bc = null, bv = 0;
       Object.keys(p.st.cat).forEach(function (k) { if (p.st.cat[k] > bv) { bv = p.st.cat[k]; bc = k; } });
-      return { id: id, n: p.name, s: p.score, ok: p.st.ok, ans: p.st.ans, cat: bc ? CATS[bc] : '–' };
+      return { id: id, n: p.name, s: p.score, ok: p.st.ok, ans: p.st.ans, cat: bc ? CATS[bc] : '–', fin: G.finRank ? 1 : 0 };
     })
   };
   G.q = null; G.board = null; G.round = 0; G.mode = null; G.deadline = 0; G.phase = 'podium'; musStyle(0); setDuck(false); push(); syncSeen();
@@ -1593,6 +1883,14 @@ function nameOf(S, id) { return pl(S, id).n; }
 function avOf(S, id, cls) { var p = pl(S, id); return avHtml(p.av, p.c, cls); }
 
 function stripHtml(S, anim) {
+  if (S.fin && S.ph !== 'scores') {
+    var base = Date.now();
+    return S.pl.map(function (p) {
+      var t = S.fin.t[p.id], out = S.fin.out.indexOf(p.id) >= 0, answered = S.ph === 'question' && S.got.indexOf(p.id) >= 0;
+      if (t === undefined) return '<div class="pc off">' + avHtml(p.av, p.c) + '<b>' + esc(p.n) + '</b><span class="mut" style="font-size:.8em">schaut zu</span></div>';
+      return '<div class="pc' + (out ? ' fout' : '') + '">' + avHtml(p.av, p.c) + (answered ? '<span class="chk">✓</span>' : '') + '<b>' + esc(p.n) + '</b>' + (out ? '<span class="fts">raus</span>' : finBar(t, S.fin.run.indexOf(p.id) >= 0, base)) + '</div>';
+    }).join('');
+  }
   return S.pl.map(function (p) {
     var cls = 'pc' + (p.o ? '' : ' off') + ((S.ph === 'pick' || S.ph === 'picked') && S.picker === p.id || ((S.heim === p.id || S.fan === p.id) && (S.ph === 'question' || S.ph === 'reveal')) || (S.bs && S.ph === 'question' && S.bs.turn === p.id) ? ' act' : '') + (S.bs && S.bs.out.indexOf(p.id) >= 0 && S.ph === 'question' ? ' off' : '');
     var extra = '', answered = S.ph === 'question' && S.got.indexOf(p.id) >= 0, fresh = answered && !G.prevGot[p.id];
@@ -1617,12 +1915,12 @@ function renderTV() {
   var S = snap(), h = '', head = '';
   TIMER.end = Date.now() + S.rem; TIMER.dur = S.dur; TIMER.tickOn = S.ph === 'question'; TIMER.frz = !!S.fz;
   renderOv(S);
-  var key = [S.ph, S.r, S.q ? S.q.id : '', S.picker, S.pc ? S.pc.join() : '', S.hl || '', S.bs ? JSON.stringify(S.bs) : '', S.pk ? JSON.stringify(S.pk) : '', S.bf ? S.bf.st : '', S.ph === 'lobby' ? S.pl.map(function (p) { return p.id + p.av + p.n + p.w; }).join() + JSON.stringify(S.cfg) : ''].join('|');
+  var key = [S.ph, S.r, S.q ? S.q.id : '', S.picker, S.pc ? S.pc.join() : '', S.hl || '', S.bs ? JSON.stringify(S.bs) : '', S.pk ? JSON.stringify(S.pk) : '', S.bf ? S.bf.st : '', S.cp ? S.cp.v.join() : '', S.fin ? S.fin.out.join() : '', S.ph === 'lobby' ? S.pl.map(function (p) { return p.id + p.av + p.n + p.w; }).join() + JSON.stringify(S.cfg) : ''].join('|');
   var rebuild = key !== tvKey; tvKey = key;
   if (rebuild) {
     if (S.ph !== 'lobby') {
       var rl = S.r && S.md ? 'Runde ' + S.r + ' · ' + MODES[S.md].t : (S.ph === 'podium' ? 'Siegerehrung' : '');
-      var rr = (S.ph === 'question' || S.ph === 'reveal' || S.ph === 'pick' || S.ph === 'picked') && S.qt ? (S.md === 'tafel' ? 'Feld ' + Math.min(S.qn + (S.ph === 'pick' ? 1 : 0), 12) + ' von 12' : 'Frage ' + S.qn + ' von ' + S.qt) : 'Raum ' + G.code;
+      var rr = (S.ph === 'question' || S.ph === 'reveal' || S.ph === 'pick' || S.ph === 'picked') && S.qt ? (S.md === 'tafel' ? 'Feld ' + Math.min(S.qn + (S.ph === 'pick' ? 1 : 0), 12) + ' von 12' : 'Frage ' + S.qn + ' von ' + S.qt) : S.md === 'final' && S.qn && (S.ph === 'question' || S.ph === 'reveal') ? 'Frage ' + S.qn : 'Raum ' + G.code;
       head = '<div class="logo">Couch<span>quiz</span></div><div class="rl">' + esc(rl) + '</div><div class="rr"><span>' + esc(rr) + '</span><button class="snd" id="sndBtn">' + SND_LABEL[AU.mode] + '</button><button class="snd" id="vBtn">' + (VO.on ? 'Stimme: an' : 'Stimme: aus') + '</button></div>';
     } else head = '<span></span><span></span><div class="rr"><button class="snd" id="sndBtn">' + SND_LABEL[AU.mode] + '</button><button class="snd" id="vBtn">' + (VO.on ? 'Stimme: an' : 'Stimme: aus') + '</button></div>';
     switch (S.ph) {
@@ -1635,23 +1933,26 @@ function renderTV() {
         break;
       case 'intro':
         var R = MODES[S.md];
-        h = '<div class="intro"><div class="rn">RUNDE ' + S.r + '</div><h1>' + esc(R.t) + '</h1><div class="sub">' + esc(R.s) + '</div><ul>' + R.r.map(function (x, i) { return '<li style="animation-delay:' + (0.8 + i * 0.25) + 's">' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+        h = '<div class="intro"><div class="rn">' + (S.md === 'final' ? 'FINALE' : 'RUNDE ' + S.r) + '</div><h1' + (S.md === 'final' ? ' style="font-size:6em"' : '') + '>' + esc(R.t) + '</h1><div class="sub">' + esc(R.s) + '</div><ul>' + R.r.map(function (x, i) { return '<li style="animation-delay:' + (0.8 + i * 0.25) + 's">' + esc(x) + '</li>'; }).join('') + '</ul>' +
+          (S.md === 'final' && S.fin ? '<div class="ftimes">' + plSorted(S).filter(function (p) { return S.fin.s0[p.id] !== undefined; }).map(function (p, i) { var gap = S.fin.lead - p.s; return '<span style="animation-delay:' + (1.8 + i * 0.3) + 's">' + avHtml(p.av, p.c) + esc(p.n) + ' <b>' + Math.round(S.fin.s0[p.id] / 1000) + ' s</b><small>' + (gap > 0 ? '−' + fmt(gap) + ' Punkte' : 'Spitzenreiter') + '</small></span>'; }).join('') + '</div>' : '') + '</div>';
         break;
       case 'pick':
       case 'picked':
         h = '<div class="pickhead">' + avOf(S, S.picker) + '<span><b>' + esc(nameOf(S, S.picker)) + '</b> ' + (S.ph === 'pick' ? 'wählt ein Feld' : 'hat gewählt!') + '</span><span class="chip h" style="font-size:.5em">Heimspiel</span></div>' + boardHtml(S) +
           (S.ph === 'pick' ? '<div class="timer"><i data-timer></i></div>' : '');
         break;
+      case 'cpick':
+        h = '<div class="pickhead">' + avOf(S, S.fan) + '<span><b>' + esc(nameOf(S, S.fan)) + '</b> sitzt auf dem heißen Stuhl</span></div>' +
+          '<div class="mut" style="font-size:1.6em;font-weight:700;text-align:center;margin-top:.3em">Die anderen wählen am Handy die Kategorie – am besten eine, die ' + esc(nameOf(S, S.fan)) + ' <b style="color:var(--mustard)">nicht</b> kann!</div>' +
+          '<div class="cpgrid">' + S.cp.o.map(function (k, i) { return '<div style="animation-delay:' + (0.2 + i * 0.1) + 's">' + esc(k) + '</div>'; }).join('') + '</div>' +
+          '<div class="betlist" style="font-size:1.4em">' + S.pl.filter(function (p) { return p.id !== S.fan && p.o; }).map(function (p) { var y = S.cp.v.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div><div class="timer"><i data-timer></i></div>';
+        break;
       case 'question':
       case 'reveal':
         h = questionHtml(S);
         break;
       case 'scores':
-        var max = Math.max.apply(null, S.pl.map(function (p) { return p.s; }).concat([1]));
-        var rk = S.pl.slice().sort(function (a, b) { return b.s - a.s; });
-        h = '<div class="scores"><h1>' + (S.r < S.nr ? 'Zwischenstand' : 'Endstand') + '</h1>' + rk.map(function (p, i) {
-          return '<div class="srow" style="animation-delay:' + (i * 0.15) + 's"><div class="rk">' + (i + 1) + '</div>' + avHtml(p.av, p.c) + '<div>' + esc(p.n) + '</div><div class="bar"><i style="width:' + Math.max(2, Math.round(p.s / max * 100)) + '%"></i></div><div class="pt">' + fmt(p.s) + '</div></div>';
-        }).join('') + (S.r < S.nr ? '<p class="mut" style="text-align:center;font-size:1.3em;margin-top:1em">Gleich geht’s weiter mit Runde ' + (S.r + 1) + ': ' + esc(MODES[S.mds[S.r]].t) + '</p>' : '') + '</div>';
+        h = scoresHtml(S);
         break;
       case 'podium':
         var rows = S.pod.rows, order = [1, 0, 2], hts = [11, 15, 8];
@@ -1660,7 +1961,8 @@ function renderTV() {
           return '<div class="step">' + avOf(S, r.id) + '<div class="n">' + esc(r.n) + '</div><div class="s">' + fmt(r.s) + '</div><div class="blk" style="height:' + hts[j] + 'em;animation-delay:' + (j * 0.2) + 's"><span>' + (i + 1) + '</span></div></div>';
         }).join('') + '</div><div class="awards"><h2 style="font-size:2.6em;color:var(--peach)">Siegerehrung</h2>' +
           S.pod.aw.map(function (a, i) { return '<div class="aw" style="animation-delay:' + (0.6 + i * 0.2) + 's"><b>' + esc(a.t) + ':</b> ' + esc(a.n) + '<div class="mut">' + esc(a.x) + '</div></div>'; }).join('') +
-          rows.map(function (r, i) { return '<div class="mut" style="font-size:1.05em">' + (i + 1) + '. ' + esc(r.n) + ' · ' + r.ok + '/' + r.ans + ' richtig · stärkste Kategorie: ' + esc(r.cat) + '</div>'; }).join('') +
+          (rows[0] && rows[0].fin ? '<div style="font-size:1.2em;font-weight:800;color:var(--okl)">' + esc(rows[0].n) + ' hat im Countdown-Finale am längsten durchgehalten!</div>' : '') +
+          rows.map(function (r, i) { return '<div class="mut" style="font-size:1.05em">' + (i + 1) + '. ' + esc(r.n) + ' · ' + fmt(r.s) + ' Punkte · ' + r.ok + '/' + r.ans + ' richtig · stärkste Kategorie: ' + esc(r.cat) + '</div>'; }).join('') +
           '<div><button class="bigbtn" id="tvAgain" style="margin-top:.6em">Nochmal spielen</button></div></div></div>';
         break;
     }
@@ -1683,6 +1985,29 @@ function renderTV() {
     renderTV.lastEv = S.ev.id; var t = $('toast'); t.textContent = S.ev.t; t.classList.add('show');
     clearTimeout(renderTV.tt); renderTV.tt = setTimeout(function () { t.classList.remove('show'); }, 3500);
   }
+}
+
+/* Rangfolge: nach dem Finale zählt die Reihenfolge des Finales, sonst die Punkte */
+function plSorted(S) {
+  var a = S.pl.slice();
+  if (S.fr) return a.sort(function (x, y) { var i = S.fr.indexOf(x.id), j = S.fr.indexOf(y.id); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+  return a.sort(function (x, y) { return y.s - x.s; });
+}
+/* Zwischenstand mit Podest: Top 3 auf dem Treppchen, daneben alle mit Punkten dieser Runde und Platzwechsel */
+function scoresHtml(S) {
+  var rk = plSorted(S), last = S.r >= S.nr, nextFin = !last && S.mds[S.r] === 'final', lead = rk.length ? Math.max.apply(null, rk.map(function (p) { return p.s; })) : 0;
+  var order = [1, 0, 2], hts = [9, 12.5, 6.5];
+  var h = '<div class="zw"><h1>' + (last ? 'Endstand' : 'Zwischenstand') + '</h1><div class="steps">' + order.map(function (i, j) {
+    var p = rk[i]; if (!p) return '';
+    return '<div class="step">' + avHtml(p.av, p.c) + '<div class="n">' + esc(p.n) + '</div><div class="s">' + fmt(p.s) + '</div><div class="blk" style="height:' + hts[j] + 'em;animation-delay:' + (0.3 + j * 0.2) + 's"><span>' + (i + 1) + '</span></div></div>';
+  }).join('') + '</div><div class="zrows">' + rk.map(function (p, i) {
+    var r0 = S.rs && S.rs[p.id], gain = r0 ? p.s - r0[0] : 0, mv = r0 ? r0[1] - (i + 1) : 0;
+    var sub = nextFin ? '<small>Startzeit im Finale: ' + Math.round(finTime(lead, p.s) / 1000) + ' s</small>' : last && S.fr ? '<small>' + (i === 0 ? 'hat das Finale gewonnen' : 'im Finale Platz ' + (i + 1)) + '</small>' : '';
+    return '<div class="zrow" style="animation-delay:' + (0.2 + i * 0.12) + 's"><div class="rk">' + (i + 1) + '</div>' + avHtml(p.av, p.c) + '<div>' + esc(p.n) + sub + '</div>' +
+      '<div class="mv ' + (mv > 0 ? 'up' : mv < 0 ? 'dn' : '') + '">' + (mv > 0 ? '▲' + mv : mv < 0 ? '▼' + (-mv) : '') + '</div>' +
+      '<div class="pt">' + fmt(p.s) + (gain ? '<small style="color:var(--okl)">' + sgn(gain) + '</small>' : '') + '</div></div>';
+  }).join('') + '</div>' + (!last ? '<div class="znext">Gleich geht’s weiter mit ' + (nextFin ? 'dem Finale: <b style="color:var(--peach)">Countdown-Finale</b> – je 100 Punkte Rückstand 1 Sekunde weniger' : 'Runde ' + (S.r + 1) + ': <b style="color:var(--peach)">' + esc(MODES[S.mds[S.r]].t) + '</b>') + '</div>' : '') + '</div>';
+  return h;
 }
 
 function boardHtml(S) {
@@ -1719,10 +2044,41 @@ function questionHtml(S) {
   var q = S.q, rv = S.ph === 'reveal' ? S.rev : null, h = '';
   h += '<div class="qhead"><span class="chip">' + esc(q.k) + '</span><span class="chip">' + esc(q.bl) + '</span>' +
     (S.heim ? '<span class="chip h">' + avOf(S, S.heim) + 'Heimspiel: ' + esc(nameOf(S, S.heim)) + '</span>' : '') +
-    (S.fan ? '<span class="chip h big">' + avOf(S, S.fan) + esc(nameOf(S, S.fan)) + ' muss liefern!</span>' : '') +
+    (S.fan ? '<span class="chip h big">' + avOf(S, S.fan) + esc(nameOf(S, S.fan)) + ' auf dem heißen Stuhl</span>' : '') +
+    (S.fan && S.cpk ? '<span class="chip">' + (S.cpk.n ? 'Gewählt von den anderen' : 'Zugelost') + '</span>' : '') +
     (q.t === 'hint' && !rv ? '<span class="chip h big">Jetzt: ' + q.pts + ' Punkte</span>' : '') + '</div>';
+  if (S.md === 'wette' && S.pk && S.pk.st === 'bet' && !rv) {
+    return h + '<div style="text-align:center"><div class="mut" style="font-size:1.8em;font-weight:800">Die nächste Frage kommt aus</div><div class="wcat">' + esc(q.k) + '</div></div>' +
+      '<div class="estbox">Wie sicher seid ihr? Setzt <b style="color:var(--mustard)">0 · 100 · 200 · 300</b><div class="betlist">' + S.pl.map(function (p) { var y = S.pk.b.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div></div><div class="timer"><i data-timer></i></div>';
+  }
+  if (q.t === 'dd') {
+    h += '<div class="ddh"><span style="background:' + LCOL[0] + '">' + esc(q.dl[0]) + '</span><em>oder</em><span style="background:' + LCOL[2] + '">' + esc(q.dl[1]) + '</span></div>';
+    if (!rv) return h + '<div class="estbox">Am Handy: Jeder Begriff – <b style="color:' + LCOL[0] + '">' + esc(q.dl[0]) + '</b> oder <b style="color:' + LCOL[2] + '">' + esc(q.dl[1]) + '</b>?<div class="betlist">' + S.pl.map(function (p) { var y = S.got.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div></div><div class="timer"><i data-timer></i></div>';
+    h += '<div class="ddrev">' + [0, 1].map(function (side) {
+      return '<div><h3 style="color:' + LCOL[side * 2] + '">' + esc(q.dl[side]) + '</h3>' + q.o.map(function (o, i) { return rv.c[i] === side ? '<p style="animation-delay:' + (0.2 + i * 0.12) + 's">' + esc(o) + '</p>' : ''; }).join('') + '</div>';
+    }).join('') + '</div><div class="sres">' + S.pl.map(function (p) { var pt = rv.part[p.id]; return '<div class="' + (pt === q.o.length ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (pt === undefined ? '–' : pt + '/' + q.o.length) + '</div>'; }).join('') + '</div>';
+    return h;
+  }
   h += '<div class="qtext' + (q.t === 'sort' || q.t === 'hint' || q.text.length > 90 ? ' sm' : '') + '">' + esc(q.text) + '</div>';
-  if (q.t === 'hint') {
+  if (q.t === 'tl') {
+    h += '<div class="tlsub">' + esc(q.sub) + '</div>';
+    var row = '';
+    if (!rv) {
+      for (var si = 0; si <= q.tlp.length; si++) {
+        row += '<div class="tls"><b style="background:' + LCOL[si] + '">' + LET[si] + '</b></div>';
+        if (si < q.tlp.length) row += '<div class="tlc" style="animation-delay:' + (0.2 + si * 0.1) + 's">' + esc(q.tlp[si][0]) + '<small>' + esc(q.tlp[si][1]) + '</small></div>';
+      }
+    } else {
+      for (var sj = 0; sj <= q.tlp.length; sj++) {
+        var ids = Object.keys(rv.p).filter(function (id) { return rv.p[id] === sj; });
+        if (sj === rv.c) row += '<div class="tlc new">' + esc(q.tli) + '<small style="color:var(--bg)">' + esc(q.tlv) + '</small>' + (ids.length ? '<span class="who" style="justify-content:center;display:flex;gap:.1em;margin-top:.2em">' + ids.map(function (id) { return avOf(S, id, 'pop'); }).join('') + '</span>' : '') + '</div>';
+        else if (ids.length) row += '<div class="tls"><b style="background:var(--bad);color:#fff">✗</b><span class="who">' + ids.map(function (id) { return avOf(S, id, 'pop'); }).join('') + '</span></div>';
+        if (sj < q.tlp.length) row += '<div class="tlc">' + esc(q.tlp[sj][0]) + '<small>' + esc(q.tlp[sj][1]) + '</small></div>';
+      }
+    }
+    h += '<div class="tlrow">' + row + '</div>';
+    if (!rv) h += '<div style="text-align:center"><span class="tlnew">' + esc(q.tli) + '</span></div>';
+  } else if (q.t === 'hint') {
     var hs = '';
     for (var i = 0; i < q.hn; i++) {
       if (i < q.h.length) hs += '<div class="hint' + (!rv && i === q.h.length - 1 ? ' nw' : '') + '"><span class="n">' + (i + 1) + '</span><span>' + esc(q.h[i]) + '</span>' + (rv ? '' : '<span class="p">' + HINT_PTS[i] + '</span>') + '</div>';
@@ -1794,9 +2150,11 @@ function questionHtml(S) {
     h += optsHtml(S, q, rv, q.clu ? ' nn' : '');
   }
   if (S.md === 'leiter') h += ladderHtml(S);
+  if (rv && S.md === 'wette') h += '<div class="sres">' + S.pl.map(function (p) { var l = p.l || {}, bt = rv.bets && rv.bets[p.id] !== undefined ? rv.bets[p.id] : 0; return '<div class="' + (l.ok ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': Einsatz ' + bt + ' → ' + (l.d ? sgn(l.d) : '±0') + '</div>'; }).join('') + '</div>';
+  if (rv && S.md === 'zeit') h += '<div class="sres">' + S.pl.map(function (p) { var l = p.l || {}; return '<div class="' + (l.ok ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (l.ok ? '✓ ' + sgn(l.d) : l.v === null || l.v === undefined ? '–' : '✗') + '</div>'; }).join('') + '</div>';
   if (S.fan && S.pl.length > 1) {
     var tp = S.pl.filter(function (p) { return p.id !== S.fan; });
-    h += '<div class="sres">' + (rv ? '<div class="' + (rv.fok ? 'full' : '') + '" style="font-weight:800">' + esc(nameOf(S, S.fan)) + (rv.fok ? ' hat geliefert! +200' : ' hat sich blamiert!') + '</div>' : '') +
+    h += '<div class="sres">' + (rv ? '<div class="' + (rv.fok ? 'full' : '') + '" style="font-weight:800">' + esc(nameOf(S, S.fan)) + (rv.fok ? ' hat bestanden! +200' : ' ist verbrannt!') + '</div>' : '') +
       tp.map(function (p) {
         var t = rv ? (rv.tips || {})[p.id] : null, did = S.got.indexOf(p.id) >= 0;
         var txt = rv ? (t === undefined ? 'nicht getippt' : t ? 'tippt: schafft es' : 'tippt: blamiert sich') + (p.l && p.l.ok ? ' ✓ +100' : '') : (did ? 'hat getippt ✓' : 'tippt noch …');
@@ -1812,7 +2170,7 @@ function questionHtml(S) {
    HANDY (Mitspieler)
    =================================================================== */
 var FLAG_WHY = ['Lösung steht in der Frage', 'Antwort ist falsch', 'Frage ist unklar / mehrdeutig', 'Zu leicht oder sinnlos'];
-var ME = { flag: {}, flagOpen: null, lies: {}, lieDraft: '', pid: LS.get('cq_pid', null), name: LS.get('cq_name', ''), av: LS.get('cq_av', ''), wish: LS.get('cq_wish', ''), code: '', jt: null, sortSel: [], estDraft: '', set: false, alv: {}, bets: {} },
+var ME = { dd: [], flag: {}, flagOpen: null, lies: {}, lieDraft: '', pid: LS.get('cq_pid', null), name: LS.get('cq_name', ''), av: LS.get('cq_av', ''), wish: LS.get('cq_wish', ''), code: '', jt: null, sortSel: [], estDraft: '', set: false, alv: {}, bets: {} },
   S = null, lastSt = 0, myAns = {}, viewKey = '';
 if (!ME.pid) { ME.pid = 'p' + Math.random().toString(36).slice(2, 10); LS.set('cq_pid', ME.pid); }
 if (!ICONS[ME.av]) ME.av = ICON_KEYS[Math.floor(Math.random() * ICON_KEYS.length)];
@@ -1888,18 +2246,18 @@ function renderPhone() {
     return;
   }
   var ig = S.ph !== 'lobby' && S.ph !== 'podium'; if (!ig) ME.menu = false;
-  var rank = S.pl.slice().sort(function (a, b) { return b.s - a.s; }).map(function (p) { return p.id; }).indexOf(ME.pid) + 1;
+  var rank = plSorted(S).map(function (p) { return p.id; }).indexOf(ME.pid) + 1;
   var mb = ig && !S.vt && !S.pz && !S.go ? '<button class="mbtn" id="bMenu">' + (ME.menu ? '✕' : '☰') + '</button>' : '';
   $('pMe').innerHTML = mb + '<div>' + esc(m.n) + ' · Platz ' + rank + '<br><b>' + fmt(m.s) + '</b></div>' + avHtml(m.av, m.c);
   var bm = $('bMenu'); if (bm) bm.onclick = function () { ME.menu = !ME.menu; viewKey = ''; renderPhone(); };
   var qid = S.q ? S.q.id : '';
   var answered = !!(S.q && (myAns[qid] !== undefined || S.got.indexOf(ME.pid) >= 0));
   if (S.q && myAns[qid] !== undefined && S.got.indexOf(ME.pid) < 0 && S.ph === 'question') send('ans', { pid: ME.pid, qid: qid, v: myAns[qid] });
-  if (ME.lastQ !== qid) { ME.lastQ = qid; ME.jt = null; ME.sortSel = []; ME.estDraft = ''; ME.lieDraft = ''; }
+  if (ME.lastQ !== qid) { ME.lastQ = qid; ME.jt = null; ME.sortSel = []; ME.estDraft = ''; ME.lieDraft = ''; ME.dd = []; }
   var fx = (S.fx && S.fx[ME.pid]) || {};
   var key = [S.ph, S.r, qid, answered ? 1 : 0, S.picker, S.host === ME.pid ? 1 : 0, m.j, JSON.stringify(fx), ME.jt, (m.j.indexOf('p') >= 0 && !answered ? S.got.join(',') : ''), ME.sortSel.join(','), S.sab.join(','),
     S.ph === 'lobby' || S.ph === 'podium' ? S.pl.map(function (p) { return p.n + p.av + p.w; }).join(',') + JSON.stringify(S.cfg) + (ME.set ? 1 : 0) : '', S.hl || '',
-    S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : '', S.bs ? JSON.stringify(S.bs) + S.rem : '', S.pk ? JSON.stringify(S.pk) : '', (S.mob && S.ph === 'question' ? S.got.join(',') : ''), S.bf ? S.bf.st + (S.bf.bad[ME.pid] || '') + (S.got.indexOf(ME.pid) >= 0 ? 'y' : '') : '', ME.menu ? 1 : 0, S.pz, S.go, m.cd, S.vt ? S.vt.id + S.vt.yes.join() + (ME.voted === S.vt.id ? 1 : 0) : ''].join('|');
+    S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : '', S.bs ? JSON.stringify(S.bs) + S.rem : '', S.pk ? JSON.stringify(S.pk) : '', (S.mob && S.ph === 'question' ? S.got.join(',') : ''), S.bf ? S.bf.st + (S.bf.bad[ME.pid] || '') + (S.got.indexOf(ME.pid) >= 0 ? 'y' : '') : '', ME.menu ? 1 : 0, S.pz, S.go, m.cd, S.cp ? S.cp.v.join() : '', S.fin ? S.fin.out.join() + '/' + (S.fin.run.indexOf(ME.pid) >= 0 ? 1 : 0) : '', ME.dd.length, S.vt ? S.vt.id + S.vt.yes.join() + (ME.voted === S.vt.id ? 1 : 0) : ''].join('|');
   if (key === viewKey) return;
   var inp = $('inEst'); if (inp) ME.estDraft = inp.value;
   var inl = $('inLie'); if (inl) ME.lieDraft = inl.value;
@@ -1926,6 +2284,12 @@ function renderPhone() {
     case 'picked':
       h = '<h2>Feld gewählt!</h2><p>Gleich kommt die Frage auf den Fernseher.</p>';
       break;
+    case 'cpick':
+      if (S.fan === ME.pid) h = '<h1 style="font-size:32px">Du sitzt auf dem heißen Stuhl!</h1><p>Die anderen suchen dir gerade eine Kategorie aus …</p><div class="cpp">' + S.cp.o.map(function (k) { return '<button disabled style="opacity:.6">' + esc(k) + '</button>'; }).join('') + '</div><div class="ptimer"><i data-timer></i></div>';
+      else if (S.cp.v.indexOf(ME.pid) >= 0) h = '<h2 style="color:var(--okl)">Stimme abgegeben ✓</h2><p>Warte auf die anderen …</p><div class="ptimer"><i data-timer></i></div>';
+      else h = '<div style="font-size:30px">' + avOf(S, S.fan) + '</div><h2>Welche Kategorie für ' + esc(nameOf(S, S.fan)) + '?</h2><p>Such eine aus, die ' + esc(nameOf(S, S.fan)) + ' <b style="color:var(--peach)">nicht</b> kann – danach tippst du, ob er’s trotzdem schafft.</p><div class="cpp">' +
+        S.cp.o.map(function (k, i) { return '<button data-ck="' + i + '">' + esc(k) + '</button>'; }).join('') + '</div><div class="ptimer"><i data-timer></i></div>';
+      break;
     case 'question':
       h = questionPhone(S, m, answered, fx);
       break;
@@ -1937,11 +2301,19 @@ function renderPhone() {
           (ME.flag[q.id] ? '<p class="mut" style="font-size:14px">Danke, Frage gemeldet ✓</p>' : ME.flagOpen === q.id ? '<div class="flagbox"><p>Was stimmt nicht?</p>' + FLAG_WHY.map(function (w, i) { return '<button data-flag="' + i + '">' + esc(w) + '</button>'; }).join('') + '<button class="sec" data-flag="-1">Abbrechen</button></div>' : '<button class="flagbtn" id="bFlag">⚑ Frage melden</button>');
         break;
       }
+      if (S.fin) {
+        var fo = S.fin.out.indexOf(ME.pid) >= 0, ft = S.fin.t[ME.pid];
+        h = '<div class="resbox ' + (l.ok ? 'ok' : 'no') + '"><div class="res ' + (l.ok ? 'ok' : 'no') + '" style="font-size:40px">' + (l.fo ? 'Du bist raus' : l.ok ? 'Richtig!' : (l.b || [])[0] === 'Zeit abgelaufen – raus!' ? 'Zeit abgelaufen!' : l.v === null || l.v === undefined ? 'Zu spät!' : 'Leider falsch') + '</div>' +
+          (ft !== undefined ? '<div class="pft">' + (fo ? 'raus' : finBar(ft, false, 0)) + '</div>' : '') + (l.b && l.b.length && !l.fo ? '<div class="blist">' + l.b.map(esc).join(' · ') + '</div>' : '') + '</div>';
+        if (!l.ok && q.o) h += '<p>Richtig war: <b style="color:var(--okl)">' + esc(q.o[rv.c]) + '</b></p>';
+        h += '<p>Noch im Rennen: ' + S.pl.filter(function (p) { return S.fin.t[p.id] !== undefined && S.fin.out.indexOf(p.id) < 0; }).map(function (p) { return esc(p.n); }).join(', ') + '</p>';
+        break;
+      }
       h = '<div class="resbox ' + (good ? 'ok' : 'no') + '">';
       if (l.tip) h += '<div class="res ' + (l.ok ? 'ok' : 'no') + '" style="font-size:40px">' + (l.v === null || l.v === undefined ? 'Nicht getippt' : l.ok ? 'Gut getippt!' : 'Falsch getippt') + '</div>';
       else if (l.ok) h += '<div class="res ok">' + (S.md === 'poker' ? 'Gewonnen!' : 'Richtig!') + '</div>';
       else if (l.half) h += '<div class="res ok" style="font-size:42px">Knapp dran!</div>';
-      else if (l.part) h += '<div class="res ' + (l.d > 0 ? 'ok' : 'no') + '" style="font-size:42px">' + l.part + ' von 4</div>';
+      else if (l.part) h += '<div class="res ' + (l.d > 0 ? 'ok' : 'no') + '" style="font-size:42px">' + l.part + ' von ' + (q.t === 'dd' ? q.o.length : 4) + '</div>';
       else h += '<div class="res no">' + (l.v === null || l.v === undefined ? 'Zu spät!' : S.md === 'poker' ? 'Verzockt!' : 'Leider falsch') + '</div>';
       h += '<h1 style="color:var(--ink)">' + (l.d ? sgn(l.d) : '±0') + '</h1>' + (l.b && l.b.length ? '<div class="blist">' + l.b.map(esc).join(' · ') + '</div>' : '') + '</div>';
       if (q.t === 'est') h += '<p>Richtig war: <b style="color:var(--okl)">' + fmtV(rv.c) + ' ' + esc(q.u) + '</b></p>';
@@ -1949,7 +2321,9 @@ function renderPhone() {
       else if (q.t === 'lie') h += '<p>Die Lüge war: <b style="color:var(--okl)">' + esc(q.o[rv.c]) + '</b></p>';
       else if (q.t === 'sort') h += '<p>Richtig: ' + rv.names.map(function (n, i) { return (i + 1) + '. ' + esc(n); }).join(' · ') + '</p>';
       else if (q.t === 'ho') h += '<p>' + esc(q.o[0]) + ': <b>' + esc(rv.vals[0]) + '</b><br>' + esc(q.o[1]) + ': <b>' + esc(rv.vals[1]) + '</b></p>';
-      else if (!l.ok && q.t !== 'lie' && q.t !== 'match') h += '<p>Richtig war: <b style="color:var(--okl)">' + esc(q.o[rv.c]) + '</b></p>';
+      else if (q.t === 'tl') h += '<p>„' + esc(q.tli) + '“ (' + esc(q.tlv) + ') gehört <b style="color:var(--okl)">' + esc(q.o[rv.c]) + '</b></p>';
+      else if (q.t === 'dd') h += '<p>' + q.o.map(function (o, i) { var mine = l.v && l.v[i] !== undefined ? l.v[i] : null; return (mine === rv.c[i] ? '✓ ' : '✗ ') + esc(o) + ' → <b>' + esc(q.dl[rv.c[i]]) + '</b>'; }).join('<br>') + '</p>';
+      else if (!l.ok && q.t !== 'lie' && q.t !== 'match' && q.o) h += '<p>Richtig war: <b style="color:var(--okl)">' + esc(q.o[rv.c]) + '</b></p>';
       if (S.md === 'leiter') h += '<p><span class="badge">Leiter: Stufe ' + (m.lad || 0) + ' von 8</span></p>';
       if (S.mob && S.pl.length > 1) h += mobAnswers(S, q, rv) + rankHtml();
       if (navigator.vibrate) navigator.vibrate(good ? 40 : [60, 60, 60]);
@@ -1967,7 +2341,7 @@ function renderPhone() {
       if (rank === 1) confetti();
       break;
   }
-  if (S.mob && ['intro', 'pick', 'picked', 'question', 'reveal', 'scores'].indexOf(S.ph) >= 0) h = mobProg(S) + h;
+  if (S.mob && ['intro', 'pick', 'picked', 'cpick', 'question', 'reveal', 'scores'].indexOf(S.ph) >= 0) h = mobProg(S) + h;
   var pB = S.ph + '|' + qid + '|' + (answered ? 1 : 0) + '|' + (S.hl || '');
   $('pMain').innerHTML = h; $('pMain').classList.toggle('noanim', pB === renderPhone.b); renderPhone.b = pB;
   if ($('inEst')) $('inEst').value = ME.estDraft || '';
@@ -2026,6 +2400,12 @@ function questionPhone(S, m, answered, fx) {
     h += '<div class="resbox ok" style="padding:12px;background:#8fb8de26;border-color:var(--sky)"><b>Spion: ' + esc(sp.n) + '</b> ' + stxt + '</div>';
   }
   if (q.t === 'bf') return h + bfPhone(S, q, answered);
+  if (S.fin) {
+    var myT = S.fin.t[ME.pid];
+    if (myT === undefined) return h + '<h2>Du schaust beim Finale zu</h2><p>Du bist erst danach eingestiegen.</p><div class="ptimer"><i data-timer></i></div>';
+    if (S.fin.out.indexOf(ME.pid) >= 0) return h + '<h2 style="color:#ff9a9a">Du bist raus</h2><p>Deine Zeit ist abgelaufen. Schau, wer am längsten durchhält!</p>';
+    h = '<div class="pft">' + finBar(myT, S.fin.run.indexOf(ME.pid) >= 0, lastSt) + '</div>' + h;
+  }
   if (S.fan && S.fan !== ME.pid) {
     var fnm = esc(nameOf(S, S.fan));
     if (answered) return h + '<h2 style="color:var(--okl)">Tipp ist drin ✓</h2><p>Du tippst: ' + fnm + (myAns[q.id] ? ' schafft es.' : ' blamiert sich.') + '</p><p>Mal sehen …</p><div class="ptimer"><i data-timer></i></div>';
@@ -2033,15 +2413,23 @@ function questionPhone(S, m, answered, fx) {
       '<div class="pans tf"><button data-a="1" style="background:var(--ok)">Schafft es ✓</button><button data-a="0" style="background:#c0504d">Blamiert sich ✗</button></div>' +
       '<p>Richtig getippt: 100 Punkte</p><div class="ptimer"><i data-timer></i></div>';
   }
-  if (S.fan === ME.pid && !answered) h += '<div><span class="badge">Dein Fan-Check! Nur du antwortest · 200 Punkte</span></div>';
-  if (q.t === 'est' && S.pk) {
+  if (S.fan === ME.pid && !answered) h += '<div><span class="badge">Du sitzt auf dem heißen Stuhl! Nur du antwortest · 200 Punkte</span></div>';
+  if (S.pk && (q.t === 'est' || S.md === 'wette')) {
+    var wt = S.md === 'wette', bets = wt ? WETTE_BETS : POKER_BETS;
     if (S.pk.st === 'bet') {
       var hasB = S.pk.b.indexOf(ME.pid) >= 0;
-      return h + (hasB ? '<h2 style="color:var(--okl)">Dein Einsatz: ' + (ME.bets[q.id] || '✓') + '</h2><p>Warte auf die anderen …</p>' :
-        '<h2>Wie viel setzt du?</h2><p>Am nächsten dran: doppelt zurück.<br>Sonst ist der Einsatz weg.</p><div class="bets">' + POKER_BETS.map(function (b) { return '<button data-bet="' + b + '">' + b + '</button>'; }).join('') + '</div>') +
+      return h + (hasB ? '<h2 style="color:var(--okl)">Dein Einsatz: ' + (ME.bets[q.id] !== undefined ? ME.bets[q.id] : '✓') + '</h2><p>Warte auf die anderen …</p>' :
+        (wt ? '<h2>Kategorie: <span style="color:var(--peach)">' + esc(q.k) + '</span></h2><p>Wie sicher bist du? Richtig: Einsatz + 50.<br>Falsch: Einsatz weg.</p>' : '<h2>Wie viel setzt du?</h2><p>Am nächsten dran: doppelt zurück.<br>Sonst ist der Einsatz weg.</p>') +
+        '<div class="bets"' + (wt ? ' style="grid-template-columns:1fr 1fr"' : '') + '>' + bets.map(function (b) { return '<button data-bet="' + b + '">' + b + '</button>'; }).join('') + '</div>') +
         '<div class="ptimer"><i data-timer></i></div>';
     }
-    h += '<div><span class="badge">Dein Einsatz: ' + (ME.bets[q.id] || 50) + '</span></div>';
+    h += '<div><span class="badge">Dein Einsatz: ' + (ME.bets[q.id] !== undefined ? ME.bets[q.id] : wt ? 0 : 50) + '</span></div>';
+  }
+  if (q.t === 'dd') {
+    var n = q.o.length, k = ME.dd.length;
+    if (answered || k >= n) return h + '<h2 style="color:var(--okl)">Alle zugeordnet ✓</h2><p>Warte auf die anderen …</p><div class="ptimer"><i data-timer></i></div>';
+    return h + '<div class="ddprog">' + q.o.map(function (_, i) { return '<i class="' + (i < k ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="dditem" id="ddI">' + esc(q.o[k]) + '</div>' +
+      '<div class="ddp"><button data-dd="0" style="background:' + LCOL[0] + '">' + esc(q.dl[0]) + '</button><button data-dd="1" style="background:' + LCOL[2] + '">' + esc(q.dl[1]) + '</button></div><div class="ptimer"><i data-timer></i></div>';
   }
   if (answered) {
     var v = myAns[q.id], txt = '';
@@ -2072,7 +2460,14 @@ function questionPhone(S, m, answered, fx) {
       jb += spyable ? '<button class="s" data-j="p">Spion' + jn('p') + '</button>' : '<button class="s" disabled style="opacity:.45">Spion (wartet, bis jemand antwortet)</button>';
     }
   }
-  if (q.t === 'ho') {
+  if (q.t === 'tl') {
+    h += '<p style="margin:4px 0">' + esc(q.sub) + '</p>' + (S.mob ? '' : '<h2 style="margin:4px 0">Wo gehört <span style="color:var(--peach)">„' + esc(q.tli) + '“</span> hin?</h2>') + '<div class="tlp">';
+    for (var ti = 0; ti <= q.tlp.length; ti++) {
+      h += '<button data-a="' + ti + '"><span class="L" style="background:' + LCOL[ti] + '">' + LET[ti] + '</span>' + (ti === 0 ? 'ganz vorne' : ti === q.tlp.length ? 'ganz hinten' : 'hier dazwischen') + '</button>';
+      if (ti < q.tlp.length) h += '<div class="card">' + esc(q.tlp[ti][0]) + '<small>' + esc(q.tlp[ti][1]) + '</small></div>';
+    }
+    h += '</div>';
+  } else if (q.t === 'ho') {
     if (q.cw) h += '<div class="cmpp">' + esc(q.cw) + '</div>';
     h += '<div class="pans tf ho">' + q.o.map(function (o, i) { return '<button data-a="' + i + '" style="background:' + LCOL[i] + ';animation-delay:' + (i * 0.06) + 's">' + esc(o) + '</button>'; }).join('') + '</div>';
   } else if (q.t === 'match') {
@@ -2114,12 +2509,12 @@ function mobProg(S) {
 function mobAnsTxt(q, v) {
   if (v === null || v === undefined) return '–';
   if (q.t === 'est') return fmtV(v) + ' ' + q.u;
-  if (q.t === 'sort' || q.t === 'match') return '';
+  if (q.t === 'sort' || q.t === 'match' || q.t === 'dd') return '';
   return (q.t === 'tf' || q.t === 'ho' ? '' : LET[v] + ': ') + (q.o && q.o[v] !== undefined ? q.o[v] : '');
 }
 function mobAnswers(S, q, rv) {
   return '<div class="pans2"><div class="hd">So haben alle getippt</div>' + S.pl.map(function (p) {
-    var l = p.l || {}, good = l.ok || l.half || (l.part && l.d > 0), a = q.t === 'br' ? (l.hits || 0) + ' Treffer' : (q.t === 'sort' || q.t === 'match') && rv.part && rv.part[p.id] !== undefined ? rv.part[p.id] + ' von 4 richtig' : mobAnsTxt(q, l.v);
+    var l = p.l || {}, good = l.ok || l.half || (l.part && l.d > 0), a = q.t === 'br' ? (l.hits || 0) + ' Treffer' : (q.t === 'sort' || q.t === 'match' || q.t === 'dd') && rv.part && rv.part[p.id] !== undefined ? rv.part[p.id] + ' von ' + (q.t === 'dd' ? q.o.length : 4) + ' richtig' : mobAnsTxt(q, l.v);
     return '<div class="' + (good ? 'ok' : 'no') + '">' + avHtml(p.av, p.c) + '<span><b>' + esc(p.n) + '</b><small>' + esc(a) + '</small></span><em>' + (good ? '✓' : '✗') + ' ' + (l.d ? sgn(l.d) : '±0') + '</em></div>';
   }).join('') + '</div>';
 }
@@ -2168,7 +2563,7 @@ function settingsHtml(S) {
   return h;
 }
 function rankHtml(lobby) {
-  return '<div class="prank">' + (lobby ? S.pl : S.pl.slice().sort(function (a, b) { return b.s - a.s; })).map(function (p, i) {
+  return '<div class="prank">' + (lobby ? S.pl : plSorted(S)).map(function (p, i) {
     return '<div class="' + (p.id === ME.pid ? 'me' : '') + '">' + avHtml(p.av, p.c) + '<span>' + (lobby ? '' : (i + 1) + '. ') + esc(p.n) + (lobby && p.w ? '<small>Wunsch: ' + esc(CATS[p.w] || '') + '</small>' : '') + '</span><b>' + (lobby ? (p.o ? 'bereit' : 'offline') : fmt(p.s)) + '</b></div>';
   }).join('') + '</div>';
 }
@@ -2225,6 +2620,17 @@ function bindPhone() {
     };
   });
   each('[data-a]', function (el) { el.onclick = function () { answer(parseInt(el.getAttribute('data-a'), 10)); }; });
+  each('[data-ck]', function (el) { el.onclick = function () { send('pick', { pid: ME.pid, k: +el.getAttribute('data-ck') }); el.textContent = '✓'; if (navigator.vibrate) navigator.vibrate(30); }; });
+  each('[data-dd]', function (el) {
+    el.onclick = function () {
+      if (!S || !S.q || S.q.t !== 'dd' || S.ph !== 'question' || ME.dd.length >= S.q.o.length) return;
+      ME.dd.push(+el.getAttribute('data-dd'));
+      var v = ME.dd.slice();
+      if (v.length === S.q.o.length) { answer(v); return; }
+      send('ans', { pid: ME.pid, qid: S.q.id, v: v }); if (navigator.vibrate) navigator.vibrate(20);
+      viewKey = ''; renderPhone();
+    };
+  });
   each('[data-ci]', function (el) {
     el.onclick = function () { send('pick', { pid: ME.pid, ci: +el.getAttribute('data-ci'), di: +el.getAttribute('data-di') }); el.textContent = '✓'; if (navigator.vibrate) navigator.vibrate(30); };
   });
@@ -2253,7 +2659,7 @@ function bindPhone() {
 }
 
 /* ---------- Start ---------- */
-var CQ_VER = '41';
+var CQ_VER = '42';
 $('bTv').onclick = function () {
   auInit();
   if (!loadData.done) $('bootMsg').textContent = 'Lade Fragen …';
