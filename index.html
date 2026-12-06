@@ -419,6 +419,7 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 .catsep{flex-basis:100%;font-size:13px;font-weight:800;color:var(--mustard);margin-top:6px;text-align:left}
 .lite #lights{display:none}
 .lite *,.lite *::before,.lite *::after{animation:none!important;transition:none!important}
+.mk{display:inline-block;width:1.1em;text-align:center;font-style:normal;font-weight:800}
 </style>
 </head>
 <body>
@@ -462,6 +463,8 @@ var QS = [];
 var SPEZ = window.SPEZIAL || [];
 function isSpez(k) { return SPEZ.indexOf(k) >= 0; }
 var LET = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
+/* Wahr/Falsch bewusst ohne Rot/Grün und ohne ✓/✗, damit es nicht wie eine Auflösung aussieht */
+var TFCOL = ['#8fb8de', '#c9a7f5'], TFLET = ['W', 'F'];
 var LCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5', '#7fd1ae', '#f2a0c4', '#ffb36b', '#9fd8e8', '#d4c07a'];
 var PCOL = ['#ff7f6e', '#e8b84a', '#8fb8de', '#c9a7f5', '#ffb86b', '#f49ac1', '#d4a373', '#9fd3e6'];
 var TIME = { mc: 20, tf: 15, est: 30, sort: 40, ho: 12, lie: 25, match: 45, nn: 20, dd: 35 };
@@ -499,7 +502,7 @@ var MODES = {
   brett: { t: 'Treffer-Brett', s: '3 Bretter · jeder Treffer mehr wert', mus: 1, nj: 1, r: ['10 Begriffe – 6 oder 7 davon passen zur Frage', 'Ihr tippt reihum einen Begriff an, wer hinten liegt, fängt an', 'Treffer bringen 50, 75, 100 … Punkte. Daneben oder zu langsam: raus für dieses Brett'] },
   poker: { t: 'Zahlen-Poker', s: '5 Schätzfragen · Einsatz 50, 100 oder 200', mus: 1, nj: 1, r: ['Erst setzen (10 Sekunden), dann schätzen (25 Sekunden)', 'Am nächsten dran: Einsatz doppelt zurück – alle anderen verlieren ihren Einsatz', 'Genau getroffen bringt +100 extra. Wer unsicher ist, setzt lieber wenig!'] },
   final: { t: 'Countdown-Finale', s: 'Wer zuletzt noch Zeit hat, gewinnt', mus: 2, nj: 1, r: ['Punkte werden Startzeit: Spitzenreiter 60 s, je 100 Punkte Rückstand 1 s weniger (mindestens 25 s)', 'Deine Uhr läuft, solange du überlegst – antworten stoppt sie', 'Falsch kostet 5 Sekunden extra. Bei 0 bist du raus – wer übrig bleibt, gewinnt das Spiel!'] },
-  bluff: { t: 'Bluff', s: '4 Fragen · bis zu 400 Punkte', mus: 1, nj: 1, r: ['Kuriose Frage mit Lücke – erfindet eine glaubwürdige falsche Antwort', 'Dann findet die echte Antwort zwischen allen Fakes: 200 Punkte', 'Wer auf deinen Fake reinfällt, bringt dir 100 Punkte (max. 200 pro Frage)'] },
+  bluff: { t: 'Bluff', s: '6 Fragen · bis zu 400 Punkte pro Frage', mus: 1, nj: 1, r: ['Kuriose Frage mit Lücke – erfindet eine glaubwürdige falsche Antwort', 'Dann findet die echte Antwort zwischen allen Fakes: 200 Punkte', 'Wer auf deinen Fake reinfällt, bringt dir 100 Punkte (max. 200 pro Frage)'] },
 };
 var MODE_KEYS = ['warm', 'tafel', 'poker', 'hinweis', 'hoeher', 'zeit', 'leiter', 'luege', 'zuordnen', 'brett', 'dis', 'stuhl', 'wette', 'bluff', 'final'];
 var POOL = ['tafel', 'poker', 'hinweis', 'hoeher', 'zeit', 'leiter', 'luege', 'zuordnen', 'brett', 'dis', 'stuhl', 'wette', 'bluff'];
@@ -508,7 +511,7 @@ var OLD_MODE = { blitz: 'final', schaetz: 'zeit', nenner: 'hinweis', fan: 'stuhl
 var BLUFF_WRITE = 45000, BLUFF_VOTE = 20000;
 var DEF_PLAN = ['warm', 'zufall', 'zufall', 'final'];
 var PRESETS = { kurz: ['warm', 'zufall', 'final'], normal: ['warm', 'zufall', 'zufall', 'final'], gross: ['warm', 'zufall', 'zufall', 'zufall', 'zufall', 'final'] };
-var MINUTES = { warm: 4, tafel: 9, hinweis: 5, hoeher: 4, zeit: 5, leiter: 4, luege: 4, zuordnen: 5, brett: 6, poker: 5, dis: 4, stuhl: 5, wette: 5, bluff: 7, final: 4, zufall: 5 };
+var MINUTES = { warm: 4, tafel: 9, hinweis: 5, hoeher: 4, zeit: 5, leiter: 4, luege: 4, zuordnen: 5, brett: 6, poker: 5, dis: 4, stuhl: 5, wette: 5, bluff: 10, final: 4, zufall: 5 };
 /* Countdown-Finale: Startzeit aus dem Punkterückstand */
 var FIN_MAX = 60000, FIN_MIN = 25000, FIN_PER100 = 1000, FIN_WRONG = 5000, FIN_Q = 12;
 function finTime(lead, s) { return Math.max(FIN_MIN, FIN_MAX - Math.floor((lead - s) / 100) * FIN_PER100); }
@@ -994,7 +997,7 @@ function ovHtml(S) {
     var V = S.vt;
     return '<div class="card"><div style="font-size:3em">' + avOf(S, V.by) + '</div><h2><b style="color:var(--peach)">' + esc(nameOf(S, V.by)) + '</b> möchte ' + esc(MENU_ACT[V.act]) + '</h2>' +
       '<p>Alle müssen auf dem Handy zustimmen.</p><div class="vlist">' + S.pl.filter(function (p) { return p.o || V.yes.indexOf(p.id) >= 0; }).map(function (p) {
-        var y = V.yes.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>';
+        var y = V.yes.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + '<i class="mk">' + (y ? '✓' : '…') + '</i>' + '</span>';
       }).join('') + '</div><div class="vbar"><i style="animation-duration:' + V.rem + 'ms"></i></div></div>';
   }
   if (S.go) return '<div class="card"><h1>Weiter geht’s!</h1><p>Gleich läuft das Spiel weiter …</p></div>';
@@ -1255,7 +1258,7 @@ function buildList(m, used, norm, avoid) {
   if (m === 'luege') return pickN(6, function (q) { return norm(q) && q.t === 'lie'; }, used);
   if (m === 'zuordnen') return pickN(6, function (q) { return norm(q) && q.t === 'match'; }, used);
   if (m === 'poker') return pickN(5, function (q) { return norm(q) && q.t === 'est'; }, used);
-  if (m === 'bluff') return pickN(4, function (q) { return !off(q) && q.t === 'bf'; }, used);
+  if (m === 'bluff') return pickN(6, function (q) { return !off(q) && q.t === 'bf'; }, used);
   if (m === 'brett') return pickN(3, function (q) { return norm(q) && q.t === 'br'; }, used);
   if (m === 'hoeher') {
     /* bunt gemischt: höchstens 2 Duelle pro Vergleichsart und 3 pro Kategorie */
@@ -1960,7 +1963,7 @@ function renderTV() {
         h = '<div class="pickhead">' + avOf(S, S.fan) + '<span><b>' + esc(nameOf(S, S.fan)) + '</b> sitzt auf dem heißen Stuhl</span></div>' +
           '<div class="mut" style="font-size:1.6em;font-weight:700;text-align:center;margin-top:.3em">Die anderen wählen am Handy die Kategorie – am besten eine, die ' + esc(nameOf(S, S.fan)) + ' <b style="color:var(--mustard)">nicht</b> kann!</div>' +
           '<div class="cpgrid">' + S.cp.o.map(function (k, i) { return '<div style="animation-delay:' + (0.2 + i * 0.1) + 's">' + esc(k) + '</div>'; }).join('') + '</div>' +
-          '<div class="betlist" style="font-size:1.4em">' + S.pl.filter(function (p) { return p.id !== S.fan && p.o; }).map(function (p) { var y = S.cp.v.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div><div class="timer"><i data-timer></i></div>';
+          '<div class="betlist" style="font-size:1.4em">' + S.pl.filter(function (p) { return p.id !== S.fan && p.o; }).map(function (p) { var y = S.cp.v.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + '<i class="mk">' + (y ? '✓' : '…') + '</i>' + '</span>'; }).join('') + '</div><div class="timer"><i data-timer></i></div>';
         break;
       case 'question':
       case 'reveal':
@@ -1996,6 +1999,12 @@ function renderTV() {
   var anim = rebuild && S.ph === 'reveal';
   $('tvStrip').innerHTML = S.ph === 'lobby' ? '' : stripHtml(S, anim);
   var sh = $('tvStrip').offsetHeight; if (!rebuild && sh !== renderTV.sh) fitMain(); renderTV.sh = sh;
+  /* „wer ist fertig“-Listen ohne Neuaufbau aktualisieren (feste Breite der Markierung → nichts verrutscht) */
+  var gl = document.querySelector('#tvMain .betlist[data-got]');
+  if (gl) Array.prototype.forEach.call(gl.children, function (el, i) {
+    var p = S.pl[i]; if (!p) return; var y = S.got.indexOf(p.id) >= 0, mk = el.querySelector('.mk');
+    if (el.classList.contains('y') !== y) el.classList.toggle('y', y); if (mk && mk.textContent !== (y ? '✓' : '…')) mk.textContent = y ? '✓' : '…';
+  });
   if (anim) countUp();
   G.order.forEach(function (id) { G.players[id].isNew = false; });
   G.prevGot = {}; S.got.forEach(function (id) { G.prevGot[id] = 1; });
@@ -2070,7 +2079,7 @@ function optsHtml(S, q, rv, cls) {
       var ids = Object.keys(rv.p).filter(function (id) { return rv.p[id] === i; });
       if (ids.length) who = '<span class="who">' + ids.map(function (id) { return avOf(S, id, 'pop'); }).join('') + '</span>';
     }
-    return '<div class="' + c + '" style="animation-delay:' + (0.35 + i * 0.12) + 's"><span class="L" style="background:' + LCOL[i] + '">' + (q.t === 'tf' ? (i ? '✗' : '✓') : LET[i]) + '</span><span>' + esc(o) + '</span>' + who + '</div>';
+    return '<div class="' + c + '" style="animation-delay:' + (0.35 + i * 0.12) + 's"><span class="L" style="background:' + (q.t === 'tf' ? TFCOL[i] : LCOL[i]) + '">' + (q.t === 'tf' ? TFLET[i] : LET[i]) + '</span><span>' + esc(o) + '</span>' + who + '</div>';
   }).join('') + '</div>';
 }
 
@@ -2083,11 +2092,11 @@ function questionHtml(S) {
     (q.t === 'hint' && !rv ? '<span class="chip h big">Jetzt: ' + q.pts + ' Punkte</span>' : '') + '</div>';
   if (S.md === 'wette' && S.pk && S.pk.st === 'bet' && !rv) {
     return h + '<div style="text-align:center"><div class="mut" style="font-size:1.8em;font-weight:800">Die nächste Frage kommt aus</div><div class="wcat">' + esc(q.k) + '</div></div>' +
-      '<div class="estbox">Wie sicher seid ihr? Setzt <b style="color:var(--mustard)">0 · 100 · 200 · 300</b><div class="betlist">' + S.pl.map(function (p) { var y = S.pk.b.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div></div><div class="timer"><i data-timer></i></div>';
+      '<div class="estbox">Wie sicher seid ihr? Setzt <b style="color:var(--mustard)">0 · 100 · 200 · 300</b><div class="betlist">' + S.pl.map(function (p) { var y = S.pk.b.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + '<i class="mk">' + (y ? '✓' : '…') + '</i>' + '</span>'; }).join('') + '</div></div><div class="timer"><i data-timer></i></div>';
   }
   if (q.t === 'dd') {
     h += '<div class="ddh"><span style="background:' + LCOL[0] + '">' + esc(q.dl[0]) + '</span><em>oder</em><span style="background:' + LCOL[2] + '">' + esc(q.dl[1]) + '</span></div>';
-    if (!rv) return h + '<div class="estbox">Am Handy: Jeder Begriff – <b style="color:' + LCOL[0] + '">' + esc(q.dl[0]) + '</b> oder <b style="color:' + LCOL[2] + '">' + esc(q.dl[1]) + '</b>?<div class="betlist">' + S.pl.map(function (p) { var y = S.got.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div></div><div class="timer"><i data-timer></i></div>';
+    if (!rv) return h + '<div class="estbox">Am Handy: Jeder Begriff – <b style="color:' + LCOL[0] + '">' + esc(q.dl[0]) + '</b> oder <b style="color:' + LCOL[2] + '">' + esc(q.dl[1]) + '</b>?<div class="betlist" data-got="1">' + S.pl.map(function (p) { var y = S.got.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + '<i class="mk">' + (y ? '✓' : '…') + '</i>' + '</span>'; }).join('') + '</div></div><div class="timer"><i data-timer></i></div>';
     h += '<div class="ddrev">' + [0, 1].map(function (side) {
       return '<div><h3 style="color:' + LCOL[side * 2] + '">' + esc(q.dl[side]) + '</h3>' + q.o.map(function (o, i) { return rv.c[i] === side ? '<p style="animation-delay:' + (0.2 + i * 0.12) + 's">' + esc(o) + '</p>' : ''; }).join('') + '</div>';
     }).join('') + '</div><div class="sres">' + S.pl.map(function (p) { var pt = rv.part[p.id]; return '<div class="' + (pt === q.o.length ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (pt === undefined ? '–' : pt + '/' + q.o.length) + '</div>'; }).join('') + '</div>';
@@ -2140,7 +2149,7 @@ function questionHtml(S) {
         '<div class="sres">' + S.pl.map(function (p) { var pt = rv.part[p.id]; return '<div class="' + (pt === 4 ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (pt === undefined ? '–' : pt + '/4') + '</div>'; }).join('') + '</div>';
     }
   } else if (q.t === 'bf') {
-    if (!rv && (!S.bf || S.bf.st === 'write')) h += '<div class="estbox">Erfindet am Handy eine glaubwürdige <b style="color:var(--mustard)">falsche Antwort</b>!<div class="betlist">' + S.pl.map(function (p) { var y = S.got.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div></div>';
+    if (!rv && (!S.bf || S.bf.st === 'write')) h += '<div class="estbox">Erfindet am Handy eine glaubwürdige <b style="color:var(--mustard)">falsche Antwort</b>!<div class="betlist" data-got="1">' + S.pl.map(function (p) { var y = S.got.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + '<i class="mk">' + (y ? '✓' : '…') + '</i>' + '</span>'; }).join('') + '</div></div>';
     else if (!rv) h += '<div class="estbox" style="margin-bottom:.4em;padding:.5em">Welche Antwort ist die echte?</div>' + optsHtml(S, q, null, ' bfv');
     else {
       h += '<div class="bfrev">' + q.o.map(function (o, i) {
@@ -2166,7 +2175,7 @@ function questionHtml(S) {
     if (!rv && B.turn) h += '<div class="timer"><i data-timer></i></div>';
     return h;
   } else if (q.t === 'est') {
-    if (!rv && S.pk && S.pk.st === 'bet') h += '<div class="estbox">Setzt jetzt eure Einsätze: <b style="color:var(--mustard)">50 · 100 · 200</b><div class="betlist">' + S.pl.map(function (p) { var y = S.pk.b.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div></div>';
+    if (!rv && S.pk && S.pk.st === 'bet') h += '<div class="estbox">Setzt jetzt eure Einsätze: <b style="color:var(--mustard)">50 · 100 · 200</b><div class="betlist">' + S.pl.map(function (p) { var y = S.pk.b.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + '<i class="mk">' + (y ? '✓' : '…') + '</i>' + '</span>'; }).join('') + '</div></div>';
     else if (!rv) h += '<div class="estbox">' + (S.pk ? 'Einsätze stehen – jetzt schätzen!' : 'Schätzt jetzt auf dem Handy!') + (q.u ? ' <span style="color:var(--peach)">Antwort in: ' + esc(q.u) + '</span>' : '') + '</div>';
     else {
       h += '<div class="estrev"><div class="big">' + fmtV(rv.c) + (q.u ? '<small>' + esc(q.u) + '</small>' : '') + '</div><div class="glist">' +
@@ -2289,10 +2298,10 @@ function renderPhone() {
   if (S.q && myAns[qid] !== undefined && S.got.indexOf(ME.pid) < 0 && S.ph === 'question') send('ans', { pid: ME.pid, qid: qid, v: myAns[qid] });
   if (ME.lastQ !== qid) { ME.lastQ = qid; ME.jt = null; ME.sortSel = []; ME.estDraft = ''; ME.lieDraft = ''; ME.dd = []; }
   var fx = (S.fx && S.fx[ME.pid]) || {};
-  var key = [S.ph, S.r, qid, answered ? 1 : 0, S.picker, S.host === ME.pid ? 1 : 0, m.j, JSON.stringify(fx), ME.jt, (m.j.indexOf('p') >= 0 && !answered ? S.got.join(',') : ''), ME.sortSel.join(','), S.sab.join(','),
+  var key = [S.ph, S.r, qid, answered ? 1 : 0, S.picker, S.host === ME.pid ? 1 : 0, m.j, JSON.stringify(fx), ME.jt, ME.sortSel.join(','), S.sab.join(','),
     S.ph === 'lobby' || S.ph === 'podium' ? S.pl.map(function (p) { return p.n + p.av + p.w; }).join(',') + JSON.stringify(S.cfg) + (ME.set ? 1 : 0) : '', S.hl || '',
-    S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : '', S.bs ? JSON.stringify(S.bs) + S.rem : '', S.pk ? JSON.stringify(S.pk) : '', (S.mob && S.ph === 'question' ? S.got.join(',') : ''), S.bf ? S.bf.st + (S.bf.bad[ME.pid] || '') + (S.got.indexOf(ME.pid) >= 0 ? 'y' : '') : '', ME.menu ? 1 : 0, S.pz, S.go, m.cd, S.cp ? S.cp.v.join() : '', S.fin ? S.fin.out.join() + '/' + (S.fin.run.indexOf(ME.pid) >= 0 ? 1 : 0) : '', ME.dd.length, S.vt ? S.vt.id + S.vt.yes.join() + (ME.voted === S.vt.id ? 1 : 0) : ''].join('|');
-  if (key === viewKey) return;
+    S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : '', S.bs ? JSON.stringify(S.bs) + S.rem : '', S.pk ? JSON.stringify(S.pk) : '', S.bf ? S.bf.st + (S.bf.bad[ME.pid] || '') + (S.got.indexOf(ME.pid) >= 0 ? 'y' : '') : '', ME.menu ? 1 : 0, S.pz, S.go, m.cd, S.cp ? S.cp.v.join() : '', S.fin ? S.fin.out.join() + '/' + (S.fin.run.indexOf(ME.pid) >= 0 ? 1 : 0) : '', ME.dd.length, S.vt ? S.vt.id + S.vt.yes.join() + (ME.voted === S.vt.id ? 1 : 0) : ''].join('|');
+  if (key === viewKey) { phonePatch(S); return; }
   var inp = $('inEst'); if (inp) ME.estDraft = inp.value;
   var inl = $('inLie'); if (inl) ME.lieDraft = inl.value;
   viewKey = key;
@@ -2491,7 +2500,7 @@ function questionPhone(S, m, answered, fx) {
     if (m.j.indexOf('k') >= 0 && S.pl.length > 1 && S.sab.length < S.pl.length - 1) jb += '<button class="k" data-j="k">Klauen' + jn('k') + '</button>';
     if (m.j.indexOf('p') >= 0 && S.pl.length > 1 && !fx.spy) {
       var spyable = S.got.some(function (id) { return id !== ME.pid; });
-      jb += spyable ? '<button class="s" data-j="p">Spion' + jn('p') + '</button>' : '<button class="s" disabled style="opacity:.45">Spion (wartet, bis jemand antwortet)</button>';
+      jb += '<button class="s" id="jSpy" data-j="p" data-n="' + jn('p') + '"' + (spyable ? '>Spion' + jn('p') : ' disabled style="opacity:.45">Spion (wartet, bis jemand antwortet)') + '</button>';
     }
   }
   if (q.t === 'tl') {
@@ -2514,7 +2523,7 @@ function questionPhone(S, m, answered, fx) {
   } else if (q.t === 'mc' || q.t === 'tf' || q.t === 'hint' || q.t === 'lie') {
     var order = fx.p || q.o.map(function (_, i) { return i; }), hid = fx.h || [];
     h += '<div class="pans' + (q.t === 'tf' ? ' tf' : q.t === 'lie' ? ' lie' : '') + '">' + order.map(function (i, k) {
-      if (q.t === 'tf') return '<button data-a="' + i + '" style="background:' + LCOL[i] + ';animation-delay:' + (k * 0.06) + 's">' + esc(q.o[i]) + '</button>';
+      if (q.t === 'tf') return '<button data-a="' + i + '" style="background:' + TFCOL[i] + ';animation-delay:' + (k * 0.06) + 's">' + esc(q.o[i]) + '</button>';
       return '<button data-a="' + i + '" class="' + (hid.indexOf(i) >= 0 ? 'gone' : '') + '" style="animation-delay:' + (k * 0.06) + 's"><span class="L" style="background:' + LCOL[i] + '">' + LET[i] + '</span><span>' + esc(q.o[i]) + '</span></button>';
     }).join('') + '</div>';
   } else if (q.t === 'est') {
@@ -2533,11 +2542,21 @@ function questionPhone(S, m, answered, fx) {
 }
 
 /* ---------- Unterwegs-Modus: was sonst der Fernseher zeigt ---------- */
+/* Kleine Änderungen (jemand hat geantwortet) direkt einsetzen statt die ganze Seite neu aufzubauen – sonst springen Knöpfe und Eingabefelder */
+function phonePatch(S) {
+  var sp = $('jSpy');
+  if (sp && sp.disabled && S.got.some(function (id) { return id !== ME.pid; })) { sp.disabled = false; sp.style.opacity = ''; sp.textContent = 'Spion' + (sp.getAttribute('data-n') || ''); }
+  var pg = document.querySelector('.pgot');
+  if (pg) Array.prototype.forEach.call(pg.querySelectorAll('span'), function (el, i) {
+    var p = S.pl[i]; if (!p) return; var y = S.got.indexOf(p.id) >= 0, mk = el.querySelector('.mk');
+    if (el.classList.contains('y') !== y) el.classList.toggle('y', y); if (mk && mk.textContent !== (y ? '✓' : '…')) mk.textContent = y ? '✓' : '…';
+  });
+}
 function mobProg(S) {
   var t = 'Runde ' + S.r + ' von ' + S.nr + (S.md && MODES[S.md] ? ' · ' + MODES[S.md].t : '');
   if (S.qt && (S.ph === 'question' || S.ph === 'reveal')) t += ' · Frage ' + S.qn + ' von ' + S.qt;
   var pct = Math.round(((S.r - 1) + (S.qt ? (S.qn || 0) / S.qt : 0)) / S.nr * 100);
-  var got = S.ph === 'question' && S.pl.length > 1 ? '<div class="pgot">' + S.pl.map(function (p) { var y = S.got.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + (y ? ' ✓' : ' …') + '</span>'; }).join('') + '</div>' : '';
+  var got = S.ph === 'question' && S.pl.length > 1 ? '<div class="pgot">' + S.pl.map(function (p) { var y = S.got.indexOf(p.id) >= 0; return '<span class="' + (y ? 'y' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + '<i class="mk">' + (y ? '✓' : '…') + '</i>' + '</span>'; }).join('') + '</div>' : '';
   return '<div class="pprog"><div>' + esc(t) + '</div><i style="width:' + Math.min(100, pct) + '%"></i></div>' + got;
 }
 function mobAnsTxt(q, v) {
