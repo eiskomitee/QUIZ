@@ -492,7 +492,7 @@ var MODES = {
   tafel: { t: 'Die Tafel', s: '12 Felder · 100 bis 300 Punkte', mus: 0, r: ['Eure Wunschkategorien liegen auf der Tafel', 'Wer hinten liegt, wählt zuerst – jeder kommt gleich oft dran', 'Der Wähler spielt Heimspiel: richtig +50 %, falsch −50 %'] },
   hinweis: { t: 'Hinweis-Jagd', s: '6 Rätsel · bis zu 300 Punkte', mus: 1, r: ['Alle 6 Sekunden kommt ein neuer Hinweis – mal vom Schweren zum Leichten, mal vier Begriffe mit etwas gemeinsam', 'Je früher du richtig tippst, desto mehr Punkte: 300 – 250 – 200 – 150 – 100', 'Nur ein Versuch: Falsch getippt gibt 0'] },
   zeit: { t: 'Zeitstrahl', s: '3 Reihen · 100 bis 200 Punkte', mus: 1, r: ['Ein Begriff liegt schon in der Reihe – die anderen kommen einzeln dazu', 'Tippt, wo der neue hingehört: davor, dazwischen oder danach', 'Je voller die Reihe, desto mehr Punkte: 100, 150, 200 – schnell sein bringt Bonus'] },
-  dis: { t: 'Dis oder Dat', s: '5 Runden · bis zu 250 Punkte', mus: 2, nj: 1, r: ['Zwei Kategorien, sieben Begriffe – im Eiltempo zuordnen', 'Die Begriffe kommen nacheinander auf dein Handy: links oder rechts?', 'Jeder Treffer 30 Punkte, alle 7 richtig: +40 Bonus'] },
+  dis: { t: 'Dis oder Dat', s: '5 Runden · bis zu 310 Punkte', mus: 2, nj: 1, r: ['Zwei Kategorien, sieben Begriffe – im Eiltempo zuordnen', 'Die Begriffe kommen nacheinander auf dein Handy: links oder rechts?', 'Jeder Treffer 30 Punkte, alle 7 richtig: +40 und Tempobonus bis +60'] },
   stuhl: { t: 'Der heiße Stuhl', s: 'Reihum auf dem Stuhl · 200 / 100 Punkte', mus: 1, nj: 1, r: ['Einer sitzt auf dem heißen Stuhl – die anderen suchen ihm die Kategorie aus', 'Nur er antwortet, alle anderen tippen: Schafft er’s oder blamiert er sich?', 'Richtig auf dem Stuhl: 200 Punkte · richtig getippt: 100 Punkte'] },
   wette: { t: 'Kategorie-Wette', s: '6 Fragen · Einsatz 0 bis 300', mus: 1, nj: 1, r: ['Erst seht ihr nur die Kategorie – dann setzt ihr 0, 100, 200 oder 300', 'Richtig: Einsatz + 50 Punkte · Falsch: Einsatz weg', 'Eure Wunschkategorien sind dabei – wer sich auskennt, setzt groß!'] },
   hoeher: { t: 'Mehr oder weniger', s: '10 Duelle · erst 100, dann 200 Punkte', mus: 2, r: ['Zwei Dinge, eine Frage: schwerer, länger, älter, schneller …?', 'Lies genau – manchmal wird nach dem Kleineren gefragt!', 'Schnell sein bringt Bonus, ab Duell 6 gibt’s doppelte Punkte'] },
@@ -511,11 +511,11 @@ var OLD_MODE = { blitz: 'final', schaetz: 'zeit', nenner: 'hinweis', fan: 'stuhl
 var BLUFF_WRITE = 45000, BLUFF_VOTE = 20000;
 var DEF_PLAN = ['warm', 'zufall', 'zufall', 'final'];
 var PRESETS = { kurz: ['warm', 'zufall', 'final'], normal: ['warm', 'zufall', 'zufall', 'final'], gross: ['warm', 'zufall', 'zufall', 'zufall', 'zufall', 'final'] };
-var MINUTES = { warm: 4, tafel: 9, hinweis: 5, hoeher: 4, zeit: 5, leiter: 4, luege: 4, zuordnen: 5, brett: 6, poker: 5, dis: 4, stuhl: 5, wette: 5, bluff: 10, final: 4, zufall: 5 };
+var MINUTES = { warm: 4, tafel: 9, hinweis: 5, hoeher: 4, zeit: 5, leiter: 4, luege: 4, zuordnen: 5, brett: 6, poker: 5, dis: 3, stuhl: 5, wette: 5, bluff: 10, final: 4, zufall: 5 };
 /* Countdown-Finale: Startzeit aus dem Punkterückstand */
 var FIN_MAX = 60000, FIN_MIN = 25000, FIN_PER100 = 1000, FIN_WRONG = 5000, FIN_Q = 12;
 function finTime(lead, s) { return Math.max(FIN_MIN, FIN_MAX - Math.floor((lead - s) / 100) * FIN_PER100); }
-var WETTE_BETS = [0, 100, 200, 300], WETTE_BASE = 50, DD_PTS = 30, DD_ALL = 40, DD_N = 7, DD_SECS = 35, TL_PTS = [100, 150, 200], STUHL_PICK = 15000;
+var WETTE_BETS = [0, 100, 200, 300], WETTE_BASE = 50, DD_PTS = 30, DD_ALL = 40, DD_N = 7, DD_SECS = 20, DD_FAST = 60, TL_PTS = [100, 150, 200], STUHL_PICK = 15000;
 var POKER_BETS = [50, 100, 200], POKER_BET = 10000, POKER_EST = 25000;
 function planMin(p) { return p.reduce(function (a, m) { return a + (MINUTES[m] || 5); }, 0); }
 var BR_TURN = 15000;
@@ -885,6 +885,7 @@ function tvBoot() {
   ch.on('broadcast', { event: 'wake' }, function () { saverWake(); });
   ch.on('broadcast', { event: 'bet' }, function (m) { onBet(m.payload); });
   ch.on('broadcast', { event: 'flag' }, function (m) { onFlag(m.payload); });
+  ch.on('broadcast', { event: 'fhold' }, function (m) { onFHold(m.payload); });
   ch.on('broadcast', { event: 'lie' }, function (m) { onLie(m.payload); });
   ch.on('broadcast', { event: 'menu' }, function (m) { onMenu(m.payload); });
   ch.on('broadcast', { event: 'vote' }, function (m) { onVote(m.payload); });
@@ -969,20 +970,20 @@ function voteDone(ok, why) {
   if (!ok) {
     var by = G.players[V.by]; if (by) by.mcd = Date.now() + MENU_CD;
     G.ev = { id: ++toastId, t: 'Abgelehnt – ' + why }; sfx('bad'); say('menu_abgelehnt', 3);
-    if (!G.pz) unfreeze();
+    if (!G.pz && !flagHeld()) unfreeze();
     push(); return;
   }
   if (V.act === 'pause') { G.pz = 1; G.ev = { id: ++toastId, t: 'Pause!' }; push(); sfx('drum'); say('menu_pause', 3); }
   else if (V.act === 'weiter') {
     G.pz = 0; G.go = Date.now() + 3000; push(); sfx('jingle'); say('menu_weiter', 3);
-    setTimeout(function () { if (!G.go) return; G.go = 0; unfreeze(); push(); }, 3000);
+    setTimeout(function () { if (!G.go) return; G.go = 0; if (!flagHeld()) unfreeze(); push(); }, 3000);
   }
   else if (V.act === 'neu') toLobby();
   else { stopGame(); podium(); }
 }
 function stopGame() {
   clearTimeout(G.tid); G.tfn = null; clearInterval(G.ht); clearInterval(G.fti); clearTimeout(G.vtid); G.cp = null; G.cpk = null; G.tl = null; G.fan = null;
-  G.frz = 0; G.pz = 0; G.go = 0; G.vote = null; G.hT0 = 0; G.pk = null;
+  G.frz = 0; G.pz = 0; G.go = 0; G.vote = null; G.fh = {}; clearTimeout(G.fhT); G.hT0 = 0; G.pk = null;
   G.bs = null; G.q = null; G.list = null; G.rev = null; G.picker = null; G.pickCell = null; G.heim = null;
   G.ans = {}; G.fx = {}; G.sab = {}; G.klau = []; G.pickQ = []; G.deadline = 0; G.dur = 0; setDuck(false);
 }
@@ -1035,6 +1036,29 @@ function renderOv(S) {
 function boardLeft() { var l = []; if (G.board) G.board.forEach(function (c, ci) { c.cells.forEach(function (x, di) { if (!x.done) l.push([ci, di]); }); }); return l; }
 
 function CATQ() { if (!CATQ.v) { var h = {}; QS.forEach(function (q) { h[q.k] = 1; }); CATQ.v = Object.keys(h); } return CATQ.v; }
+/* Solange jemand das Melden-Fenster offen hat, steht das Spiel (max. 60 s je Spieler) */
+var FHOLD_MAX = 60000;
+function flagHeld() { var now = Date.now(); return Object.keys(G.fh || {}).some(function (id) { return G.fh[id] > now && G.players[id] && G.players[id].online; }); }
+function onFHold(d) {
+  if (!d || !G.players[d.pid] || !inGame()) return;
+  G.fh = G.fh || {}; var was = flagHeld();
+  if (d.on) G.fh[d.pid] = Date.now() + FHOLD_MAX; else delete G.fh[d.pid];
+  fholdSync(was);
+}
+function fholdSync(was) {
+  var now = flagHeld();
+  clearTimeout(G.fhT);
+  if (now) {
+    freeze();
+    if (!was) G.ev = { id: ++toastId, t: 'Moment – eine Frage wird gemeldet' };
+    var next = Math.min.apply(null, Object.keys(G.fh).map(function (id) { return G.fh[id]; }));
+    G.fhT = setTimeout(function () { fholdSync(true); }, Math.max(500, next - Date.now() + 50));
+  } else {
+    G.fh = {};
+    if (was && !G.pz && !G.vote && !G.go) unfreeze();
+  }
+  push();
+}
 /* ---------- Frage melden: landet in Supabase (Tabelle quiz_flags) und kommt auf diesem Gerät nie wieder ---------- */
 function onFlag(d) {
   if (!d || !d.qid) return; var P = G.players[d.pid]; if (!P) return;
@@ -1754,7 +1778,7 @@ function reveal() {
     }
     else if (Q.t === 'est') { ok = !!win[id]; if (ok) d = base; else if (half[id]) { d = Math.round(base / 2); bonus.push('Platz 2: halbe Punkte'); } }
     else if (Q.t === 'dd') {
-      if (a) { part = 0; a.v.forEach(function (x, i) { if (x === Q.c[i]) part++; }); parts[id] = part; ok = part === Q.c.length; d = part * DD_PTS; if (part) bonus.push(part + ' von ' + Q.c.length + ' richtig'); if (ok) { d += DD_ALL; bonus.push('Alle richtig +' + DD_ALL); P.st.dd = (P.st.dd || 0) + 1; } }
+      if (a) { part = 0; a.v.forEach(function (x, i) { if (x === Q.c[i]) part++; }); parts[id] = part; ok = part === Q.c.length; d = part * DD_PTS; if (part) bonus.push(part + ' von ' + Q.c.length + ' richtig'); if (ok) { var rest = Math.max(0, G.deadline - a.t), tb = Math.round(DD_FAST * rest / G.dur / 5) * 5, used = Math.max(0, (G.dur - rest) / 1000); d += DD_ALL + tb; bonus.push('Alle 7 · ' + used.toFixed(1).replace('.', ',') + ' s · +' + (DD_ALL + tb)); P.st.dd = (P.st.dd || 0) + 1; } }
     }
     else if (G.mode === 'wette' && isChoice(Q)) {
       var wb = G.pk ? G.pk.b[id] || 0 : 0; ok = !!a && a.v === Q.c;
@@ -2641,9 +2665,9 @@ function bindPhone() {
     var goL = function () { var v = $('inLie').value.replace(/\s+/g, ' ').trim(); if (!v) return; ME.lies[S.q.id] = v; ME.lieDraft = ''; send('lie', { pid: ME.pid, qid: S.q.id, v: v }); bl2.textContent = 'Wird geschickt …'; };
     bl2.onclick = goL; $('inLie').onkeydown = function (e) { if (e.key === 'Enter') goL(); };
   }
-  var bf = $('bFlag'); if (bf) bf.onclick = function () { ME.flagOpen = S.q.id; viewKey = ''; renderPhone(); };
+  var bf = $('bFlag'); if (bf) bf.onclick = function () { ME.flagOpen = S.q.id; send('fhold', { pid: ME.pid, on: 1 }); viewKey = ''; renderPhone(); };
   each('[data-flag]', function (el) { el.onclick = function () {
-    var i = +el.getAttribute('data-flag'), qid = S.q.id; ME.flagOpen = null;
+    var i = +el.getAttribute('data-flag'), qid = S.q.id; ME.flagOpen = null; send('fhold', { pid: ME.pid, on: 0 });
     if (i >= 0) { ME.flag[qid] = 1; send('flag', { pid: ME.pid, qid: qid, why: FLAG_WHY[i] }); }
     viewKey = ''; renderPhone();
   }; });
