@@ -7355,3 +7355,5 @@ mc('simpsons', 1, 'Wie heißt die Nachbarfamilie der Simpsons mit Nachnamen?', [
   oh('musik', 2, 'No Limit – 2 Unlimited', '2 Unlimited No Limit', '90er');
   oh('musik', 2, 'Coco Jamboo – Mr. President', 'Mr. President Coco Jamboo', '90er');
 })();
+/* Gemeldete Fragen, die nach Prüfung in Ordnung sind (Stamm-ID aus quiz_flags) – werden auf den Geräten wieder freigegeben */
+window.CQ_FREI = [];

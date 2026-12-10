@@ -646,7 +646,10 @@ function initQS() {
 QS.forEach(function (q) { q.id = hash(q.k + '|' + q.t + '|' + q.q + '|' + (q.items ? q.items[0][0] : q.t === 'hint' ? q.a : q.t === 'ho' ? q.a[0] + '/' + q.b[0] : q.t === 'lie' ? q.a[0] : q.t === 'match' ? q.p[0][0] : q.t === 'br' ? q.r[0] : q.t === 'nn' ? q.a : q.t === 'dd' ? q.a[0] : ''));
   if (QID[q.id] && q.a) q.id = hash(q.id + '|' + q.a[0]);
   QID[q.id] = 1; });
-  var bl = {}; LS.get('cq_block', []).forEach(function (id) { bl[id] = 1; }); QS = QS.filter(function (q) { return !bl[q.id]; });
+  /* Gemeldete Fragen, die nach Prüfung doch in Ordnung sind, hier eintragen – sie werden wieder freigegeben */
+  var ok = window.CQ_FREI || [], bl0 = LS.get('cq_block', []), bl1 = bl0.filter(function (id) { return ok.indexOf(id) < 0; });
+  if (bl1.length !== bl0.length) LS.set('cq_block', bl1);
+  var bl = {}; bl1.forEach(function (id) { bl[id] = 1; }); QS = QS.filter(function (q) { return !bl[q.id]; });
 }
 function loadData(cb) {
   if (loadData.done) { cb(); return; }
@@ -1171,11 +1174,13 @@ function onFlag(d) {
   G.flags = G.flags || {}; var key = d.qid + '|' + d.pid; if (G.flags[key]) return; G.flags[key] = 1;
   var q = null; for (var i = 0; i < QS.length; i++) if (QS[i].id === d.qid) { q = QS[i]; break; }
   if (!q && G.q && G.q.id === d.qid) q = G.q;
-  var bl = LS.get('cq_block', []); if (bl.indexOf(d.qid) < 0) { bl.push(d.qid); LS.set('cq_block', bl); }
-  QS = QS.filter(function (x) { return x.id !== d.qid; });
+  /* gesperrt wird die Stamm-ID der Frage (die Frage-ID im Spiel hat einen Zeitstempel angehängt) */
+  var bid = q && q.bid ? q.bid : d.qid;
+  var bl = LS.get('cq_block', []); if (bl.indexOf(bid) < 0) { bl.push(bid); LS.set('cq_block', bl); }
+  QS = QS.filter(function (x) { return x.id !== bid; });
   var raw = {}; if (q) Object.keys(q).forEach(function (k) { if (k !== 'id') raw[k] = q[k]; });
   try {
-    sb.from('quiz_flags').insert({ qid: String(d.qid).slice(0, 40), typ: q ? String(q.t).slice(0, 10) : '', kat: q ? String(CATS[q.k] || q.k).slice(0, 40) : '',
+    sb.from('quiz_flags').insert({ qid: String(bid).slice(0, 40), typ: q ? String(q.t).slice(0, 10) : '', kat: q ? String(CATS[q.k] || q.k).slice(0, 40) : '',
       frage: q ? String(q.q).slice(0, 600) : '', antwort: JSON.stringify(raw).slice(0, 600), grund: String(d.why || '').slice(0, 60), spieler: String(P.name).slice(0, 30) })
       .then(function (r) { if (r && r.error) console.warn('Meldung', r.error); });
   } catch (e) {}
@@ -1547,7 +1552,7 @@ function doPick(ci, di) {
 
 function ask(q, base, secs, heim, bl) {
   markSeen(q);
-  var Q = { id: q.id + Date.now().toString(36), k: q.k, t: q.t, q: q.q, u: q.u };
+  var Q = { id: q.id + Date.now().toString(36), bid: q.id, k: q.k, t: q.t, q: q.q, u: q.u };
   if (q.t === 'mc') { var ord = shuffle([0, 1, 2, 3]); Q.opts = ord.map(function (i) { return q.a[i]; }); Q.c = ord.indexOf(0); }
   else if (q.t === 'tf') { Q.opts = ['Wahr', 'Falsch']; Q.c = q.ok ? 0 : 1; }
   else if (q.t === 'sort' && G.mode === 'zeit' && G.tl) {
