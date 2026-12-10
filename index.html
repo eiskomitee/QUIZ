@@ -420,6 +420,17 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 .lite #lights{display:none}
 .lite *,.lite *::before,.lite *::after{animation:none!important;transition:none!important}
 .mk{display:inline-block;width:1.1em;text-align:center;font-style:normal;font-weight:800}
+.mwrap{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center}
+.mbox{position:relative;width:100%;padding-top:56.25%;border-radius:.6em;overflow:hidden;background:var(--bg2);box-shadow:0 .3em 1.2em #0006}
+.mbox img,.mbox canvas{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.mbox canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+.mbox small{position:absolute;right:.6em;bottom:.35em;font-size:.42em;color:#fff;opacity:.75;text-shadow:0 1px 3px #000}
+.mbox.snd .eq{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;align-items:flex-end;gap:.35em;height:45%}
+.mbox.snd .eq i{display:block;width:.75em;height:30%;border-radius:.3em;background:var(--mustard);animation:eqb .8s ease-in-out infinite alternate}
+.mbox.snd .eq i:nth-child(even){background:var(--peach)}
+.mbox.snd b{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:1.3em}
+@keyframes eqb{from{height:15%}to{height:100%}}
+.pmbox{font-size:16px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -490,6 +501,8 @@ var ICON_KEYS = Object.keys(ICONS);
 var MODES = {
   warm: { t: 'Aufwärmen', s: '8 Fragen · je 100 Punkte', mus: 0, r: ['Multiple Choice und Wahr oder Falsch, quer durch alle Kategorien', 'Schnell antworten bringt bis zu 20 % Bonus', 'Joker gibt’s ab jetzt auf dem Handy'] },
   tafel: { t: 'Die Tafel', s: '12 Felder · 100 bis 300 Punkte', mus: 0, r: ['Eure Wunschkategorien liegen auf der Tafel', 'Wer hinten liegt, wählt zuerst – jeder kommt gleich oft dran', 'Der Wähler spielt Heimspiel: richtig +50 %, falsch −50 %'] },
+  bild: { t: 'Bilderrätsel', s: '6 Bilder · bis zu 300 Punkte', mus: 1, nj: 1, r: ['Ein Standbild – welcher Film, welche Serie?', 'Leichte Bilder starten verpixelt und werden schärfer: früh tippen bringt bis zu 300 Punkte', 'Schwere Bilder sind sofort scharf: 250 Punkte + Tempo'] },
+  ohr: { t: 'Ohrwurm', s: '6 Hörproben · 200 Punkte', mus: 0, nj: 1, r: ['Gut hinhören: Titellieder, Filmmusik, Hits der 80er und 90er', 'Welche Serie, welcher Film, welcher Song?', 'Der Spielleiter kann am Handy „Nochmal hören“ drücken'] },
   hinweis: { t: 'Hinweis-Jagd', s: '6 Rätsel · bis zu 300 Punkte', mus: 1, r: ['Alle 6 Sekunden kommt ein neuer Hinweis – mal vom Schweren zum Leichten, mal vier Begriffe mit etwas gemeinsam', 'Je früher du richtig tippst, desto mehr Punkte: 300 – 250 – 200 – 150 – 100', 'Nur ein Versuch: Falsch getippt gibt 0'] },
   zeit: { t: 'Zeitstrahl', s: '3 Reihen · 100 bis 200 Punkte', mus: 1, r: ['Ein Begriff liegt schon in der Reihe – die anderen kommen einzeln dazu', 'Tippt, wo der neue hingehört: davor, dazwischen oder danach', 'Je voller die Reihe, desto mehr Punkte: 100, 150, 200 – schnell sein bringt Bonus'] },
   dis: { t: 'Dis oder Dat', s: '5 Runden · bis zu 310 Punkte', mus: 2, nj: 1, r: ['Zwei Kategorien, sieben Begriffe – im Eiltempo zuordnen', 'Die Begriffe kommen nacheinander auf dein Handy: links oder rechts?', 'Jeder Treffer 30 Punkte, alle 7 richtig: +40 und Tempobonus bis +60'] },
@@ -504,14 +517,14 @@ var MODES = {
   final: { t: 'Countdown-Finale', s: 'Wer zuletzt noch Zeit hat, gewinnt', mus: 2, nj: 1, r: ['Punkte werden Startzeit: Spitzenreiter 60 s, je 100 Punkte Rückstand 1 s weniger (mindestens 25 s)', 'Deine Uhr läuft, solange du überlegst – antworten stoppt sie', 'Falsch kostet 5 Sekunden extra. Bei 0 bist du raus – wer übrig bleibt, gewinnt das Spiel!'] },
   bluff: { t: 'Bluff', s: '6 Fragen · bis zu 400 Punkte pro Frage', mus: 1, nj: 1, r: ['Kuriose Frage mit Lücke – erfindet eine glaubwürdige falsche Antwort', 'Dann findet die echte Antwort zwischen allen Fakes: 200 Punkte', 'Wer auf deinen Fake reinfällt, bringt dir 100 Punkte (max. 200 pro Frage)'] },
 };
-var MODE_KEYS = ['warm', 'tafel', 'poker', 'hinweis', 'hoeher', 'zeit', 'leiter', 'luege', 'zuordnen', 'brett', 'dis', 'stuhl', 'wette', 'bluff', 'final'];
-var POOL = ['tafel', 'poker', 'hinweis', 'hoeher', 'zeit', 'leiter', 'luege', 'zuordnen', 'brett', 'dis', 'stuhl', 'wette', 'bluff'];
+var MODE_KEYS = ['warm', 'bild', 'ohr', 'tafel', 'poker', 'hinweis', 'hoeher', 'zeit', 'leiter', 'luege', 'zuordnen', 'brett', 'dis', 'stuhl', 'wette', 'bluff', 'final'];
+var POOL = ['bild', 'ohr', 'tafel', 'poker', 'hinweis', 'hoeher', 'zeit', 'leiter', 'luege', 'zuordnen', 'brett', 'dis', 'stuhl', 'wette', 'bluff'];
 /* alte Modusnamen aus gespeicherten Einstellungen */
 var OLD_MODE = { blitz: 'final', schaetz: 'zeit', nenner: 'hinweis', fan: 'stuhl' };
 var BLUFF_WRITE = 45000, BLUFF_VOTE = 20000;
 var DEF_PLAN = ['warm', 'zufall', 'zufall', 'final'];
 var PRESETS = { kurz: ['warm', 'zufall', 'final'], normal: ['warm', 'zufall', 'zufall', 'final'], gross: ['warm', 'zufall', 'zufall', 'zufall', 'zufall', 'final'] };
-var MINUTES = { warm: 4, tafel: 9, hinweis: 5, hoeher: 4, zeit: 5, leiter: 4, luege: 4, zuordnen: 5, brett: 6, poker: 5, dis: 3, stuhl: 5, wette: 5, bluff: 10, final: 4, zufall: 5 };
+var MINUTES = { warm: 4, tafel: 9, hinweis: 5, hoeher: 4, zeit: 5, leiter: 4, luege: 4, zuordnen: 5, brett: 6, poker: 5, dis: 3, stuhl: 5, wette: 5, bluff: 10, bild: 4, ohr: 4, final: 4, zufall: 5 };
 /* Countdown-Finale: Startzeit aus dem Punkterückstand */
 var FIN_MAX = 60000, FIN_MIN = 25000, FIN_PER100 = 1000, FIN_WRONG = 5000, FIN_Q = 12;
 function finTime(lead, s) { return Math.max(FIN_MIN, FIN_MAX - Math.floor((lead - s) / 100) * FIN_PER100); }
@@ -533,6 +546,95 @@ function cmpWord(q) {
 function cmpType(q) { var c = cmpFind(Array.isArray(q.q) ? q.q[0] : q.q); return c ? c[1] : 'sonst'; }
 var LEITER = [50, 100, 150, 200, 250, 300, 350, 400];
 var HINT_PTS = [300, 250, 200, 150, 100], HINT_MS = 6000;
+/* ---------- Bilderrätsel & Ohrwurm: Medien kommen live aus dem Netz (TMDB-Standbilder, iTunes/Deezer-Hörproben) ---------- */
+var TMDB_KEY = 'c916896522f40dbc7d85a36ad1898856', TMDB_IMG = 'https://image.tmdb.org/t/p/', PIX_W = [16, 32, 64], BILD_HARD = 250, OHR_PTS = 200, OHR_SECS = 25;
+var MEDIA = {}, SND = { a: null, on: false, pend: null }, JN = 0;
+function jsonp(url, cb) {
+  var n = 'cqj' + (++JN), sc = document.createElement('script'), done = false;
+  var fin = function (d) { if (done) return; done = true; window[n] = function () {}; if (sc.parentNode) sc.parentNode.removeChild(sc); cb(d); };
+  window[n] = fin; sc.onerror = function () { fin(null); }; setTimeout(function () { fin(null); }, 8000);
+  sc.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'callback=' + n; document.head.appendChild(sc);
+}
+function getJSON(u, f) { try { fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(f, function () { f(null); }); } catch (e) { f(null); } }
+function tmdbImgs(q, cb) {
+  var ty = q.ty === 't' ? 'tv' : 'movie', base = 'https://api.themoviedb.org/3/';
+  var srch = function (yr, f) { getJSON(base + 'search/' + ty + '?api_key=' + TMDB_KEY + '&query=' + encodeURIComponent(q.s) + (yr ? (ty === 'tv' ? '&first_air_date_year=' : '&year=') + q.y : ''), function (d) { f(d && d.results && d.results[0]); }); };
+  var imgs = function (id) {
+    getJSON(base + ty + '/' + id + '/images?api_key=' + TMDB_KEY + '&include_image_language=null', function (d) {
+      var b = ((d && d.backdrops) || []).filter(function (x) { return !x.iso_639_1 && x.aspect_ratio > 1.6; });
+      b.sort(function (x, y) { return (y.vote_count - x.vote_count) || (y.vote_average - x.vote_average); });
+      cb(b.slice(0, 8).map(function (x) { return x.file_path; }));
+    });
+  };
+  srch(true, function (r) { if (r) imgs(r.id); else srch(false, function (r2) { if (r2) imgs(r2.id); else cb([]); }); });
+}
+function songPrev(q, cb) {
+  jsonp('https://itunes.apple.com/search?term=' + encodeURIComponent(q.s) + '&media=music&entity=song&country=DE&limit=5', function (d) {
+    var r = d && d.results && d.results.filter(function (x) { return x.previewUrl; })[0];
+    if (r) { cb(r.previewUrl, 'iTunes'); return; }
+    jsonp('https://api.deezer.com/search?q=' + encodeURIComponent(q.s) + '&output=jsonp', function (d2) {
+      var r2 = d2 && d2.data && d2.data.filter(function (x) { return x.preview; })[0]; cb(r2 ? r2.preview : null, 'Deezer');
+    });
+  });
+}
+/* Medium für eine Frage besorgen und vorladen; cb(true/false) */
+function mediaPrep(q, cb) {
+  cb = cb || function () {};
+  var M = MEDIA[q.id];
+  if (M && M.ok) { cb(true); return; }
+  if (M && M.wait) { M.wait.push(cb); return; }
+  M = MEDIA[q.id] = { wait: [cb] };
+  var end = function (ok) { var w = M.wait || []; M.wait = null; M.ok = ok; w.forEach(function (f) { f(ok); }); };
+  var tmo = setTimeout(function () { end(false); }, 15000), fin = function (ok) { clearTimeout(tmo); if (M.wait) end(ok); };
+  if (q.t === 'bild') tmdbImgs(q, function (list) {
+    if (!list.length) { fin(false); return; }
+    var path = list[Math.floor(Math.random() * Math.min(list.length, 6))], im = new Image();
+    im.onload = function () { M.path = path; M.im = im; fin(true); }; im.onerror = function () { fin(false); };
+    im.src = TMDB_IMG + 'w1280' + path;
+  });
+  else songPrev(q, function (u, src) {
+    if (!u) { fin(false); return; }
+    M.url = u; M.src = src;
+    try { var a = new Audio(); a.preload = 'auto'; a.src = u; a.load(); M.au = a; } catch (e) {}
+    fin(true);
+  });
+}
+/* Ton am Fernseher: Musik schweigt, solange die Hörprobe läuft */
+function sndStop() { if (SND.a) { try { SND.a.pause(); } catch (e) {} } SND.a = null; clearTimeout(SND.t); if (SND.on) { SND.on = false; applyMode(); } }
+function sndPlay(u, ms) {
+  sndStop(); if (!u) return;
+  var a = new Audio(u); SND.a = a; SND.on = true; applyMode(); a.volume = 1;
+  var done = function () { if (SND.a === a) sndStop(); };
+  a.onended = done; SND.t = setTimeout(done, ms || 30000);
+  var pr = a.play();
+  if (pr && pr.catch) pr.catch(function () {
+    if (SND.a !== a) return; SND.on = false; applyMode(); SND.pend = [u, ms];
+    G.ev = { id: ++toastId, t: 'Der Fernseher blockiert den Ton – einmal auf den Bildschirm klicken (OK-Taste)' }; push();
+  });
+}
+function sndUnlock() { if (SND.pend) { var p = SND.pend; SND.pend = null; sndPlay(p[0], p[1]); } }
+document.addEventListener('click', sndUnlock); document.addEventListener('keydown', sndUnlock);
+function onReplay(p) {
+  if (!p || p.pid !== G.order[0] || !G.q || !G.q.snd || G.frz) return;
+  if (G.phase === 'question') sndPlay(G.q.snd, Math.max(3000, G.deadline - Date.now()));
+  else if (G.phase === 'reveal') sndPlay(G.q.snd, 12000);
+}
+/* Verpixeln: kleines Canvas, groß gezogen (image-rendering: pixelated) */
+function pixApply(root) {
+  if (!root) return;
+  Array.prototype.forEach.call(root.querySelectorAll('.mbox img[data-pix]'), function (im) {
+    var lv = +im.getAttribute('data-pix'), cv = im.parentNode.querySelector('canvas');
+    if (!cv) return;
+    if (!lv || lv > PIX_W.length) { cv.style.display = 'none'; im.style.visibility = ''; return; }
+    var draw = function () {
+      if (!im.naturalWidth) return;
+      var w = PIX_W[lv - 1], h = Math.max(1, Math.round(w * im.naturalHeight / im.naturalWidth));
+      cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h); cv.style.display = ''; im.style.visibility = 'hidden';
+    };
+    im.style.visibility = 'hidden';
+    if (im.complete && im.naturalWidth) draw(); else im.onload = draw;
+  });
+}
 function cleanPlan(p) { if (!Array.isArray(p) || p.length < 2) p = DEF_PLAN; return p.slice(0, 8).map(function (m) { m = OLD_MODE[m] || m; return m === 'zufall' || MODES[m] ? m : 'zufall'; }); }
 function planName(m) { return m === 'zufall' ? 'Zufall' : MODES[m].t; }
 
@@ -627,7 +729,7 @@ function auInit() {
 function applyMode() {
   if (!AU.ctx) return; var t = AU.ctx.currentTime;
   AU.fx.gain.setTargetAtTime(AU.mode >= 1 ? 0.55 : 0, t, 0.05);
-  AU.mus.gain.setTargetAtTime(AU.mode === 2 ? AU.duck * (typeof VO !== 'undefined' && VO.cur ? 0.35 : 1) : 0, t, VO && VO.cur ? 0.08 : 0.4);
+  AU.mus.gain.setTargetAtTime(AU.mode === 2 && !(typeof SND !== 'undefined' && SND.on) ? AU.duck * (typeof VO !== 'undefined' && VO.cur ? 0.35 : 1) : 0, t, VO && VO.cur ? 0.08 : 0.4);
 }
 function setDuck(on) { var d = on ? 0.16 : 0.3; if (d !== AU.duck) { AU.duck = d; applyMode(); } }
 
@@ -886,6 +988,7 @@ function tvBoot() {
   ch.on('broadcast', { event: 'bet' }, function (m) { onBet(m.payload); });
   ch.on('broadcast', { event: 'flag' }, function (m) { onFlag(m.payload); });
   ch.on('broadcast', { event: 'fhold' }, function (m) { onFHold(m.payload); });
+  ch.on('broadcast', { event: 'replay' }, function (m) { onReplay(m.payload); });
   ch.on('broadcast', { event: 'lie' }, function (m) { onLie(m.payload); });
   ch.on('broadcast', { event: 'menu' }, function (m) { onMenu(m.payload); });
   ch.on('broadcast', { event: 'vote' }, function (m) { onVote(m.payload); });
@@ -931,6 +1034,7 @@ function freeze() {
   if (G.frz) return; G.frz = Date.now();
   clearTimeout(G.tid); G.trem = G.tfn ? Math.max(0, G.tat - G.frz) : null;
   G.frem = G.deadline ? Math.max(0, G.deadline - G.frz) : 0;
+  if (SND.a) { try { SND.a.pause(); } catch (e) {} }
   setDuck(true);
 }
 function unfreeze() {
@@ -940,6 +1044,7 @@ function unfreeze() {
   if (G.fin && G.fin.tq) G.fin.tq += d;
   Object.keys(G.ans).forEach(function (id) { G.ans[id].t += d; });
   if (G.tfn && G.trem !== null) later(G.trem, G.tfn);
+  if (SND.a) { try { SND.a.play(); } catch (e) {} }
   setDuck(G.phase === 'question');
 }
 function inGame() { return G.phase !== 'lobby' && G.phase !== 'podium'; }
@@ -982,6 +1087,7 @@ function voteDone(ok, why) {
   else { stopGame(); podium(); }
 }
 function stopGame() {
+  sndStop();
   clearTimeout(G.tid); G.tfn = null; clearInterval(G.ht); clearInterval(G.fti); clearTimeout(G.vtid); G.cp = null; G.cpk = null; G.tl = null; G.fan = null;
   G.frz = 0; G.pz = 0; G.go = 0; G.vote = null; G.fh = {}; clearTimeout(G.fhT); G.hT0 = 0; G.pk = null;
   G.bs = null; G.q = null; G.list = null; G.rev = null; G.picker = null; G.pickCell = null; G.heim = null;
@@ -1103,6 +1209,8 @@ function snap() {
     if (G.q.clu) s.q.clu = G.q.clu;
     if (G.q.t === 'tl') { s.q.sub = G.q.sub; s.q.tli = G.q.tli; s.q.tlv = G.q.tlv; s.q.tlp = G.q.tlp; }
     if (G.q.dl) s.q.dl = G.q.dl;
+    if (G.q.img) { s.q.img = G.q.img; s.q.pix = G.q.pix ? 1 : 0; }
+    if (G.q.snd) { s.q.snd = 1; s.q.src = G.q.src; }
     if (G.pk && G.pk.st === 'bet' && G.mode === 'wette') { s.q.text = ''; s.q.o = null; }
     if (G.pk) s.pk = { st: G.pk.st, b: Object.keys(G.pk.b) };
     if (G.bf) s.bf = { st: G.bf.st, bad: G.bf.bad, own: G.bf.src ? G.bf.src.map(function (x) { return x.by; }) : null };
@@ -1174,9 +1282,10 @@ function startGame() {
   var norm = function (q) { return !isSpez(q.k) && !off[q.k]; };
   /* Ablauf auflösen: feste Modi übernehmen, „Zufall“ und Doppelte zufällig aus dem Pool füllen */
   var modes = G.cfg.plan.slice();
+  if (G.mob) modes = modes.map(function (m) { return m === 'ohr' ? 'zufall' : m; });
   for (var i = 0; i < modes.length; i++) if (modes[i] === 'zufall') {
     /* Zahlen-Poker nie als erste Runde: mit 0 Punkten kann man nichts verlieren */
-    var free = shuffle(POOL.filter(function (x) { return modes.indexOf(x) < 0 && !(i === 0 && (x === 'poker' || x === 'wette')) && (x !== 'bluff' || QS.filter(function (q) { return q.t === 'bf'; }).length >= 8) && (x !== 'dis' || QS.filter(function (q) { return q.t === 'dd'; }).length >= 5) && (x !== 'stuhl' || G.order.length >= 2); }));
+    var free = shuffle(POOL.filter(function (x) { return modes.indexOf(x) < 0 && !(i === 0 && (x === 'poker' || x === 'wette')) && (x !== 'bluff' || QS.filter(function (q) { return q.t === 'bf'; }).length >= 8) && (x !== 'dis' || QS.filter(function (q) { return q.t === 'dd'; }).length >= 5) && (x !== 'stuhl' || G.order.length >= 2) && !(G.mob && x === 'ohr'); }));
     if (!free.length) free = shuffle(POOL.filter(function (x) { return x !== modes[i - 1]; }));
     modes[i] = free[0];
   }
@@ -1191,6 +1300,9 @@ function startGame() {
     else if (m !== 'tafel') G.L[i + 1] = buildList(m, used, norm, avoid);
   });
   G.pod = null; G.lead = null;
+  /* Bilder und Hörproben schon jetzt im Hintergrund besorgen */
+  MEDIA = {};
+  modes.forEach(function (m, i) { if ((m === 'bild' || m === 'ohr') && G.L[i + 1]) G.L[i + 1].forEach(function (q) { mediaPrep(q); }); });
   say('spiel_start', 3);
   roundIntro(1);
 }
@@ -1277,6 +1389,20 @@ function buildList(m, used, norm, avoid) {
     if (hh.length + nn.length < 6) hh = hh.concat(pickN(6 - hh.length - nn.length, function (q) { return norm(q) && q.t === 'hint'; }, used));
     return shuffle(hh.concat(nn));
   }
+  if (m === 'bild') {
+    /* abwechselnd leicht (verpixelt) und schwer (scharf) */
+    var b1 = pickN(3, function (q) { return q.t === 'bild' && q.d === 1; }, used), b2 = pickN(6 - b1.length, function (q) { return q.t === 'bild' && q.d >= 2; }, used), bo = [];
+    for (var bx = 0; bx < 6; bx++) { var bq = (bx % 2 ? b2 : b1).shift() || b1.shift() || b2.shift(); if (bq) bo.push(bq); }
+    return bo;
+  }
+  if (m === 'ohr') {
+    /* bunt gemischt: höchstens 2 aus derselben Gruppe (Kinderserien, Film, 80er, 90er) */
+    var op = pickN(9999, function (q) { return q.t === 'ohr' && !used[q.id]; }, {}), oo = [], og = {};
+    op.forEach(function (q) { if (oo.length < 6 && (og[q.g] || 0) < 2) { oo.push(q); og[q.g] = (og[q.g] || 0) + 1; } });
+    op.forEach(function (q) { if (oo.length < 6 && oo.indexOf(q) < 0) oo.push(q); });
+    oo.forEach(function (q) { used[q.id] = 1; });
+    return oo;
+  }
   if (m === 'zeit') return pickN(3, function (q) { return norm(q) && q.t === 'sort'; }, used);
   if (m === 'dis') return pickN(5, function (q) { return !off(q) && q.t === 'dd'; }, used);
   if (m === 'luege') return pickN(6, function (q) { return norm(q) && q.t === 'lie'; }, used);
@@ -1316,6 +1442,18 @@ function nextQ() {
   if (G.mode === 'zeit' && G.tl && G.tl.step < G.tl.q.items.length) { tlAsk(); return; }
   if (!G.list || G.qn >= G.list.length) { showScores(); return; }
   var q = G.list[G.qn]; G.qn++;
+  if (q.t === 'bild' || q.t === 'ohr') {
+    var MM = MEDIA[q.id];
+    if (!MM) { mediaPrep(q); MM = MEDIA[q.id]; }
+    if (!MM.ok) {
+      if (MM.ok === false || (G.mwait || 0) > 30) {
+        G.mwait = 0; G.ev = { id: ++toastId, t: (q.t === 'bild' ? 'Bild' : 'Hörprobe') + ' ließ sich nicht laden – weiter geht’s' }; push();
+        nextQ(); return;
+      }
+      G.mwait = (G.mwait || 0) + 1; G.qn--; later(500, nextQ); return;
+    }
+    G.mwait = 0;
+  }
   var m = G.mode, base = 100, secs = TIME[q.t], bl = null;
   if (m === 'zeit') { G.tl = { q: q, ord: shuffle([0, 1, 2, 3].slice(0, q.items.length)), step: 1 }; G.tl.placed = [G.tl.ord[0]]; tlAsk(); return; }
   if (m === 'dis') { base = DD_PTS; secs = DD_SECS; bl = 'Dis oder Dat ' + G.qn + ' von ' + G.list.length + ' · ' + DD_PTS + ' pro Treffer'; }
@@ -1323,11 +1461,13 @@ function nextQ() {
   else if (m === 'hoeher') { base = G.qn > 5 ? 200 : 100; secs = TIME.ho; bl = 'Duell ' + G.qn + ' · ' + base + ' Punkte'; }
   else if (m === 'hinweis') { base = HINT_PTS[0]; secs = Math.min(q.h.length, HINT_PTS.length) * HINT_MS / 1000; bl = 'bis 300 Punkte'; }
   else if (m === 'leiter') bl = 'Stufe für Stufe: 50 bis 400 Punkte';
+  else if (m === 'bild') { if (q.d === 1) { base = HINT_PTS[0]; secs = (PIX_W.length + 1) * HINT_MS / 1000; bl = 'Bild ' + G.qn + ' von ' + G.list.length + ' · wird schärfer'; } else { base = BILD_HARD; secs = 20; bl = 'Bild ' + G.qn + ' von ' + G.list.length + ' · ' + BILD_HARD + ' Punkte'; } }
+  else if (m === 'ohr') { base = OHR_PTS; secs = OHR_SECS; bl = 'Hörprobe ' + G.qn + ' von ' + G.list.length + ' · ' + OHR_PTS + ' Punkte'; }
   else if (m === 'luege' || m === 'zuordnen') base = 200;
   else if (m === 'poker') { base = 0; secs = POKER_EST / 1000; bl = 'Zahlen-Poker ' + G.qn + ' von ' + G.list.length; }
   else if (m === 'bluff') { base = 200; secs = BLUFF_WRITE / 1000; bl = 'Bluff ' + G.qn + ' von ' + G.list.length; }
   else if (m === 'brett') { bl = 'Brett ' + G.qn + ' von ' + G.list.length + ' · Treffer: 50, 75, 100 …'; secs = 15; }
-  if (G.qn > 1 && m !== 'dis' && m !== 'brett' && m !== 'hoeher' && m !== 'poker' && m !== 'wette' && m !== 'bluff') say('frage_naechste', 1, 0.25, 0);
+  if (G.qn > 1 && m !== 'dis' && m !== 'ohr' && m !== 'bild' && m !== 'brett' && m !== 'hoeher' && m !== 'poker' && m !== 'wette' && m !== 'bluff') say('frage_naechste', 1, 0.25, 0);
   ask(q, base, secs, null, bl);
 }
 
@@ -1454,8 +1594,22 @@ function ask(q, base, secs, heim, bl) {
     Q.t = 'mc'; Q.opts = on.map(function (i) { return an[i]; }); Q.c = on.indexOf(0); Q.clu = q.h;
   }
   else if (q.t === 'bf') { Q.a = q.a; Q.w = q.w || []; Q.opts = null; }
+  else if (q.t === 'bild' || q.t === 'ohr') {
+    var MD = MEDIA[q.id] || {}, mp = QS.filter(function (x) { return x.t === q.t && x.a !== q.a && (q.t !== 'bild' || x.ty === q.ty); });
+    var ms = shuffle(mp.filter(function (x) { return x.g === q.g; })).concat(shuffle(mp.filter(function (x) { return x.g !== q.g; }))), mw = [];
+    ms.forEach(function (x) { if (mw.length < 3 && mw.indexOf(x.a) < 0) mw.push(x.a); });
+    var ma = [q.a].concat(mw), mo = shuffle([0, 1, 2, 3]);
+    Q.opts = mo.map(function (i) { return ma[i]; }); Q.c = mo.indexOf(0);
+    if (q.t === 'bild') {
+      Q.img = TMDB_IMG + 'w1280' + MD.path; Q.q = q.ty === 't' ? 'Welche Serie ist das?' : 'Welcher Film ist das?';
+      if (q.d === 1) { Q.t = 'hint'; Q.pix = 1; Q.hints = []; for (var px = 0; px <= PIX_W.length; px++) Q.hints.push(''); } else Q.t = 'mc';
+    } else {
+      Q.t = 'mc'; Q.snd = MD.url; Q.src = MD.src || '';
+      Q.q = q.g === 'kinder' ? 'Zu welcher Serie gehört dieses Titellied?' : q.g === 'film' ? 'Aus welchem Film stammt diese Musik?' : 'Welcher Song ist das?';
+    }
+  }
   else Q.c = q.v;
-  clearInterval(G.ht); clearInterval(G.fti); G.hl = 0; G.pk = null; G.bf = null;
+  clearInterval(G.ht); clearInterval(G.fti); G.hl = 0; G.pk = null; G.bf = null; sndStop();
   G.q = Q; G.ans = {}; G.base = base; G.bl = bl || base + ' Punkte'; G.heim = heim; G.rev = null; G.fx = {}; G.sab = {}; G.klau = []; G.prevGot = {};
   G.dur = secs * 1000; G.deadline = Date.now() + G.dur; G.phase = 'question';
   if (Q.t === 'hint') {
@@ -1488,6 +1642,7 @@ function ask(q, base, secs, heim, bl) {
     return;
   }
   push(); sfx('whoosh');
+  if (Q.snd) setTimeout(function () { if (G.q === Q && G.phase === 'question') sndPlay(Q.snd, G.dur); }, 900);
   later(G.dur + 400, reveal);
 }
 
@@ -1740,6 +1895,7 @@ function reveal() {
   if (G.phase !== 'question') return;
   if (G.mode === 'final') { finReveal(); return; }
   clearInterval(G.ht); if (G.q.t === 'hint') G.hl = G.q.hints.length;
+  if (G.q.snd) sndPlay(G.q.snd, 12000);
   var Q = G.q, base = G.base, start = G.deadline - G.dur, n = G.order.length, win = {}, half = {}, guesses = [], anyOk = false;
   G.countFrom = {};
   G.order.forEach(function (id) { G.countFrom[id] = G.players[id].score; });
@@ -1789,7 +1945,7 @@ function reveal() {
     else if (Q.t === 'sort' || Q.t === 'match') {
       if (a) { part = 0; for (var i = 0; i < 4; i++) if (a.v[i] === Q.c[i]) part++; parts[id] = part; ok = part === 4; if (!ok && part) { d = Math.round(base * part / 4 / 5) * 5; bonus.push(part + ' von 4 richtig'); } if (ok) d = base; }
     }
-    else if (Q.t === 'hint') { ok = !!a && a.v === Q.c; if (ok) { d = HINT_PTS[(a.lv || 1) - 1]; bonus.push('bei Hinweis ' + (a.lv || 1)); } }
+    else if (Q.t === 'hint') { ok = !!a && a.v === Q.c; if (ok) { d = HINT_PTS[(a.lv || 1) - 1]; bonus.push((Q.pix ? 'bei Bildstufe ' : 'bei Hinweis ') + (a.lv || 1)); } }
     else ok = !!a && a.v === Q.c;
     if (ok) {
       anyOk = true;
@@ -2010,7 +2166,7 @@ function renderTV() {
     }
     $('tvHead').innerHTML = head;
     var tvB = S.ph + '|' + (S.q ? S.q.id : '') + '|' + (S.hl || '');
-    $('tvMain').innerHTML = h; $('tvMain').classList.toggle('rv', S.ph === 'reveal'); $('tvMain').classList.toggle('noanim', tvB === renderTV.b); renderTV.b = tvB;
+    $('tvMain').innerHTML = h; pixApply($('tvMain')); $('tvMain').classList.toggle('rv', S.ph === 'reveal'); $('tvMain').classList.toggle('noanim', tvB === renderTV.b); renderTV.b = tvB;
     var b = $('tvStart') || $('tvAgain');
     if (b) { b.onclick = startGame; b.focus(); }
     var sb2 = $('sndBtn'); if (sb2) sb2.onclick = cycleSound;
@@ -2107,6 +2263,10 @@ function optsHtml(S, q, rv, cls) {
   }).join('') + '</div>';
 }
 
+function mediaBox(q, rv) {
+  if (q.img) return '<div class="mbox"><img src="' + esc(q.img) + '" alt="" data-pix="' + (q.pix && !rv ? (q.h || []).length : 0) + '"><canvas></canvas><small>Bild: TMDB</small></div>';
+  return '<div class="mbox snd"><div class="eq">' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<i style="animation-delay:' + (i * 0.13) + 's"></i>'; }).join('') + '</div><b>' + (rv ? '♪' : 'Gut hinhören!') + '</b>' + (q.src ? '<small>Hörprobe: ' + esc(q.src) + '</small>' : '') + '</div>';
+}
 function questionHtml(S) {
   var q = S.q, rv = S.ph === 'reveal' ? S.rev : null, h = '';
   h += '<div class="qhead"><span class="chip">' + esc(q.k) + '</span><span class="chip">' + esc(q.bl) + '</span>' +
@@ -2124,6 +2284,15 @@ function questionHtml(S) {
     h += '<div class="ddrev">' + [0, 1].map(function (side) {
       return '<div><h3 style="color:' + LCOL[side * 2] + '">' + esc(q.dl[side]) + '</h3>' + q.o.map(function (o, i) { return rv.c[i] === side ? '<p style="animation-delay:' + (0.2 + i * 0.12) + 's">' + esc(o) + '</p>' : ''; }).join('') + '</div>';
     }).join('') + '</div><div class="sres">' + S.pl.map(function (p) { var pt = rv.part[p.id]; return '<div class="' + (pt === q.o.length ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (pt === undefined ? '–' : pt + '/' + q.o.length) + '</div>'; }).join('') + '</div>';
+    return h;
+  }
+  if (q.img || q.snd) {
+    h += '<div class="qtext sm">' + esc(q.text) + '</div><div class="hintwrap mwrap">' + mediaBox(q, rv) + optsHtml(S, q, rv, ' col' + (!rv && S.hl > 1 ? ' still' : '')) + '</div>';
+    if (rv && q.pix) h += '<div class="sres">' + S.pl.map(function (p) {
+      var lv = rv.lv[p.id], good = p.l && p.l.ok;
+      return '<div class="' + (good ? 'full' : '') + '">' + avHtml(p.av, p.c) + esc(p.n) + ': ' + (lv ? 'Stufe ' + lv + (good ? ' ✓' : ' ✗') : '–') + '</div>';
+    }).join('') + '</div>';
+    if (!rv) h += '<div class="timer"><i data-timer></i></div>';
     return h;
   }
   h += '<div class="qtext' + (q.t === 'sort' || q.t === 'hint' || q.text.length > 90 ? ' sm' : '') + '">' + esc(q.text) + '</div>';
@@ -2410,7 +2579,7 @@ function renderPhone() {
   }
   if (S.mob && ['intro', 'pick', 'picked', 'cpick', 'question', 'reveal', 'scores'].indexOf(S.ph) >= 0) h = mobProg(S) + h;
   var pB = S.ph + '|' + qid + '|' + (answered ? 1 : 0) + '|' + (S.hl || '');
-  $('pMain').innerHTML = h; $('pMain').classList.toggle('noanim', pB === renderPhone.b); renderPhone.b = pB;
+  $('pMain').innerHTML = h; pixApply($('pMain')); $('pMain').classList.toggle('noanim', pB === renderPhone.b); renderPhone.b = pB;
   if ($('inEst')) $('inEst').value = ME.estDraft || '';
   if ($('inLie')) $('inLie').value = ME.lieDraft || '';
   bindPhone();
@@ -2436,6 +2605,7 @@ function menuPhone(S, m) {
 }
 
 function mobQ(q) {
+  if (q.img) return '<div class="ptxt">' + esc(q.text) + '</div><div class="pmbox">' + mediaBox(q, null) + '</div>';
   var h = q.t === 'hint' ? '' : '<div class="ptxt">' + esc(q.text) + '</div>';
   if (q.t === 'hint') h += '<div class="ptxt">' + esc(q.text) + '</div><div class="pclu">' + (q.h || []).map(function (x, i, a) { return '<div class="' + (i === a.length - 1 ? 'nw' : '') + '">' + (i + 1) + '. ' + esc(x) + '</div>'; }).join('') + '</div>';
   if (q.clu) h += '<div class="pclu">' + q.clu.map(function (x) { return '<div>' + esc(x) + '</div>'; }).join('') + '</div>';
@@ -2457,7 +2627,8 @@ function questionPhone(S, m, answered, fx) {
   }
   h += (S.heim === ME.pid ? '<div><span class="badge">Heimspiel: +50 % / −50 %</span></div>' : '') +
     (S.md === 'leiter' ? '<div><span class="badge">Deine Stufe: ' + (m.lad || 0) + ' von 8 · richtig bringt ' + LEITER[Math.min(7, m.lad || 0)] + '</span></div>' : '') +
-    '<p>' + esc(q.k) + ' · ' + esc(q.t === 'hint' ? 'Jetzt: ' + q.pts + ' Punkte' : q.bl) + '</p>' + (S.mob || q.t === 'bf' ? mobQ(q) : '<div><span class="lookup">' + (q.t === 'hint' ? 'Lies die Hinweise am Fernseher' : 'Lies die Frage am Fernseher') + '</span></div>');
+    '<p>' + esc(q.k) + ' · ' + esc(q.t === 'hint' ? 'Jetzt: ' + q.pts + ' Punkte' : q.bl) + '</p>' + (S.mob || q.t === 'bf' ? mobQ(q) : '<div><span class="lookup">' + (q.img ? 'Schau aufs Bild am Fernseher' : q.snd ? 'Hör genau hin!' : q.t === 'hint' ? 'Lies die Hinweise am Fernseher' : 'Lies die Frage am Fernseher') + '</span></div>') +
+    (q.snd && S.host === ME.pid ? '<div><button class="s" id="bReplay" style="margin-top:8px">🔊 Nochmal hören</button></div>' : '');
   if (fx.spy) {
     var sp = pl(S, fx.spy.id), sv = fx.spy.v, stxt;
     if (q.t === 'est') stxt = 'schätzt ' + fmtV(sv) + ' ' + esc(q.u);
@@ -2665,6 +2836,7 @@ function bindPhone() {
     var goL = function () { var v = $('inLie').value.replace(/\s+/g, ' ').trim(); if (!v) return; ME.lies[S.q.id] = v; ME.lieDraft = ''; send('lie', { pid: ME.pid, qid: S.q.id, v: v }); bl2.textContent = 'Wird geschickt …'; };
     bl2.onclick = goL; $('inLie').onkeydown = function (e) { if (e.key === 'Enter') goL(); };
   }
+  var brp = $('bReplay'); if (brp) brp.onclick = function () { send('replay', { pid: ME.pid }); };
   var bf = $('bFlag'); if (bf) bf.onclick = function () { ME.flagOpen = S.q.id; send('fhold', { pid: ME.pid, on: 1 }); viewKey = ''; renderPhone(); };
   each('[data-flag]', function (el) { el.onclick = function () {
     var i = +el.getAttribute('data-flag'), qid = S.q.id; ME.flagOpen = null; send('fhold', { pid: ME.pid, on: 0 });
