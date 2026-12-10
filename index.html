@@ -1272,6 +1272,14 @@ function markSeen(q) {
   var s = LS.get('cq_seen', []);
   if (s.indexOf(q.id) < 0) { s.push(q.id); var max = Math.floor(QS.length * 0.6); if (s.length > max) s = s.slice(s.length - max); LS.set('cq_seen', s); }
 }
+function tlRank(q) {
+  var v = q.items.map(function (x) { return x[1]; });
+  if (v.every(function (x) { return /^\d+\.(\s|$)/.test(String(x)); })) return true;
+  var n = v.map(function (x) { return typeof x === 'number' ? x : /^\d+$/.test(String(x)) ? +x : NaN; });
+  if (!n.every(function (x) { return x % 1 === 0; })) return false;
+  var s = n.slice().sort(function (a, b) { return a - b; });
+  return s.every(function (x, i) { return !i || x - s[i - 1] === 1; });
+}
 function isChoice(q) { return q.t === 'mc' || q.t === 'tf'; }
 
 function startGame() {
@@ -1545,8 +1553,10 @@ function ask(q, base, secs, heim, bl) {
   else if (q.t === 'sort' && G.mode === 'zeit' && G.tl) {
     var T = G.tl, idx = T.ord[T.step], plc = T.placed.slice().sort(function (a, b) { return a - b; });
     var nm = function (i) { return q.items[i][0]; };
-    Q.t = 'tl'; Q.sub = q.q; Q.q = 'Wo gehört „' + nm(idx) + '“ hin?'; Q.tli = nm(idx); Q.tlv = fmtV(q.items[idx][1]);
-    Q.tlp = plc.map(function (i) { return [nm(i), fmtV(q.items[i][1])]; });
+    /* Ränge (1., 2., …) oder lückenlose Zahlen (2011, 2012, …) verraten, wo noch Platz ist – dann Werte erst bei der Auflösung zeigen */
+    var hideV = tlRank(q), tv = function (i) { return hideV ? '' : fmtV(q.items[i][1]); };
+    Q.t = 'tl'; Q.sub = q.q; Q.q = 'Wo gehört „' + nm(idx) + '“ hin?'; Q.tli = nm(idx); Q.tlv = tv(idx);
+    Q.tlp = plc.map(function (i) { return [nm(i), tv(i)]; });
     Q.c = plc.filter(function (i) { return i < idx; }).length;
     Q.opts = [];
     for (var si = 0; si <= plc.length; si++) Q.opts.push(si === 0 ? 'vor „' + nm(plc[0]) + '“' : si === plc.length ? 'nach „' + nm(plc[plc.length - 1]) + '“' : 'zwischen „' + nm(plc[si - 1]) + '“ und „' + nm(plc[si]) + '“');
