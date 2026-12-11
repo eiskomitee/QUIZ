@@ -615,7 +615,7 @@ function tmdbImgs(q, cb) {
 /* Treffer prüfen: Bei Titelliedern muss das Stichwort im Treffer stehen (sonst lieber gar keine Hörprobe als die falsche),
    Remixe/Karaoke/Phonk fliegen immer raus. Suchbegriff 'Suche|stichwort' setzt das Stichwort selbst. */
 function sndNorm(x) { return String(x || '').toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, ''); }
-var SND_BAD = /phonk|karaoke|remix|lullaby|8[- ]?bit|tribute|wiegenlied|schlaflied/i, SND_STOP = { die: 1, der: 1, das: 1, und: 1, the: 1, von: 1, den: 1 };
+var SND_BAD = /phonk|karaoke|remix|lullaby|8[- ]?bit|tribute|wiegenlied|schlaflied|hard edit|kapitel|teil \d|folge \d|hörspiel/i, SND_STOP = { die: 1, der: 1, das: 1, und: 1, the: 1, von: 1, den: 1 };
 function songKey(q) {
   var p = String(q.s).split('|'); if (p[1]) return sndNorm(p[1]);
   if (q.g !== 'kinder' && q.g !== 'halloween') return '';
@@ -624,12 +624,13 @@ function songKey(q) {
 }
 function songPrev(q, cb) {
   var term = String(q.s).split('|')[0], key = songKey(q);
-  var good = function (txt) { return !SND_BAD.test(txt) && (!key || sndNorm(txt).indexOf(key) >= 0); };
+  /* Stichwort muss in Interpret oder Titel stehen (das Album zählt nicht – sonst rutschen andere Lieder derselben CD durch) */
+  var good = function (who, tit) { return !SND_BAD.test(who + ' ' + tit) && (!key || sndNorm(who + ' ' + tit).indexOf(key) >= 0); };
   jsonp('https://itunes.apple.com/search?term=' + encodeURIComponent(term) + '&media=music&entity=song&country=DE&limit=15', function (d) {
-    var r = d && d.results && d.results.filter(function (x) { return x.previewUrl && good(x.artistName + ' ' + x.trackName + ' ' + (x.collectionName || '')); })[0];
+    var r = d && d.results && d.results.filter(function (x) { return x.previewUrl && good(x.artistName, x.trackName); })[0];
     if (r) { cb(r.previewUrl, 'iTunes', r.artistName + ' – ' + r.trackName); return; }
     jsonp('https://api.deezer.com/search?q=' + encodeURIComponent(term) + '&limit=15&output=jsonp', function (d2) {
-      var r2 = d2 && d2.data && d2.data.filter(function (x) { return x.preview && good((x.artist && x.artist.name) + ' ' + x.title + ' ' + (x.album && x.album.title || '')); })[0];
+      var r2 = d2 && d2.data && d2.data.filter(function (x) { return x.preview && good(x.artist && x.artist.name, x.title); })[0];
       cb(r2 ? r2.preview : null, 'Deezer', r2 ? (r2.artist && r2.artist.name) + ' – ' + r2.title : '');
     });
   });
@@ -650,7 +651,8 @@ function mediaPrep(q, cb) {
     im.onload = function () { M.path = path; M.im = im; fin(true); }; im.onerror = function () { fin(false); };
     im.src = TMDB_IMG + 'w1280' + path;
   });
-  else songPrev(q, function (u, src) {
+  else songPrev(q, function again(u, src) {
+    if (!u && !M.retry) { M.retry = 1; setTimeout(function () { songPrev(q, again); }, 1500); return; }
     if (!u) { fin(false); return; }
     M.url = u; M.src = src;
     try { var a = new Audio(); a.preload = 'auto'; a.src = u; a.load(); M.au = a; } catch (e) {}
@@ -3137,7 +3139,7 @@ function bindPhone() {
 }
 
 /* ---------- Start ---------- */
-var CQ_VER = '57';
+var CQ_VER = '58';
 /* ---------- Medien-Check (?medientest): lädt alle Bilder und Hörproben einmal und schickt das Ergebnis an Supabase (quiz_medientest) ---------- */
 function mediaTest() {
   document.body.className = 'phone'; show('phone');
@@ -3168,7 +3170,7 @@ function mediaTest() {
         var im = new Image(); im.onload = function () { fin(true, nm + ' (' + yr + ') · ' + list.length + ' Bilder'); }; im.onerror = function () { fin(false, nm + ': Bild lädt nicht'); };
         im.src = TMDB_IMG + 'w300' + list[0];
       });
-      else songPrev(q, function (u, src, meta) { fin(!!u, u ? src + ': ' + meta : 'keine Hörprobe gefunden'); });
+      else songPrev(q, function again(u, src, meta) { if (!u && !q._r) { q._r = 1; setTimeout(function () { songPrev(q, again); }, 1500); return; } fin(!!u, u ? src + ': ' + meta : 'keine Hörprobe gefunden'); });
     };
     for (var k = 0; k < 4; k++) next();
   };
