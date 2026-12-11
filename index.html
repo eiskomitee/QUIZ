@@ -601,7 +601,7 @@ function jsonp(url, cb) {
 function getJSON(u, f) { try { fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(f, function () { f(null); }); } catch (e) { f(null); } }
 function tmdbImgs(q, cb) {
   var ty = q.ty === 't' ? 'tv' : 'movie', base = 'https://api.themoviedb.org/3/';
-  var srch = function (yr, f) { getJSON(base + 'search/' + ty + '?api_key=' + TMDB_KEY + '&query=' + encodeURIComponent(q.s) + (yr ? (ty === 'tv' ? '&first_air_date_year=' : '&year=') + q.y : ''), function (d) { f(d && d.results && d.results[0]); }); };
+  var srch = function (yr, f) { getJSON(base + 'search/' + ty + '?api_key=' + TMDB_KEY + '&query=' + encodeURIComponent(q.s) + (yr ? (ty === 'tv' ? '&first_air_date_year=' : '&primary_release_year=') + q.y : ''), function (d) { f(d && d.results && d.results[0]); }); };
   var imgs = function (id) {
     getJSON(base + ty + '/' + id + '/images?api_key=' + TMDB_KEY + '&include_image_language=null', function (d) {
       var b = ((d && d.backdrops) || []).filter(function (x) { return !x.iso_639_1 && x.aspect_ratio > 1.6; });
@@ -612,12 +612,25 @@ function tmdbImgs(q, cb) {
   var yr = 0, nm = '', got = function (r) { yr = parseInt(String(r.release_date || r.first_air_date || '').slice(0, 4), 10) || 0; nm = r.title || r.name || ''; imgs(r.id); };
   srch(true, function (r) { if (r) got(r); else srch(false, function (r2) { if (r2) got(r2); else cb([]); }); });
 }
+/* Treffer prüfen: Bei Titelliedern muss das Stichwort im Treffer stehen (sonst lieber gar keine Hörprobe als die falsche),
+   Remixe/Karaoke/Phonk fliegen immer raus. Suchbegriff 'Suche|stichwort' setzt das Stichwort selbst. */
+function sndNorm(x) { return String(x || '').toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, ''); }
+var SND_BAD = /phonk|karaoke|remix|lullaby|8[- ]?bit|tribute|wiegenlied|schlaflied/i, SND_STOP = { die: 1, der: 1, das: 1, und: 1, the: 1, von: 1, den: 1 };
+function songKey(q) {
+  var p = String(q.s).split('|'); if (p[1]) return sndNorm(p[1]);
+  if (q.g !== 'kinder' && q.g !== 'halloween') return '';
+  var w = String(q.a).split(/[\s,–]+/).filter(function (x) { return x && !SND_STOP[x.toLowerCase()]; });
+  return w.length ? sndNorm(w[0]) : '';
+}
 function songPrev(q, cb) {
-  jsonp('https://itunes.apple.com/search?term=' + encodeURIComponent(q.s) + '&media=music&entity=song&country=DE&limit=5', function (d) {
-    var r = d && d.results && d.results.filter(function (x) { return x.previewUrl; })[0];
+  var term = String(q.s).split('|')[0], key = songKey(q);
+  var good = function (txt) { return !SND_BAD.test(txt) && (!key || sndNorm(txt).indexOf(key) >= 0); };
+  jsonp('https://itunes.apple.com/search?term=' + encodeURIComponent(term) + '&media=music&entity=song&country=DE&limit=15', function (d) {
+    var r = d && d.results && d.results.filter(function (x) { return x.previewUrl && good(x.artistName + ' ' + x.trackName + ' ' + (x.collectionName || '')); })[0];
     if (r) { cb(r.previewUrl, 'iTunes', r.artistName + ' – ' + r.trackName); return; }
-    jsonp('https://api.deezer.com/search?q=' + encodeURIComponent(q.s) + '&output=jsonp', function (d2) {
-      var r2 = d2 && d2.data && d2.data.filter(function (x) { return x.preview; })[0]; cb(r2 ? r2.preview : null, 'Deezer', r2 ? (r2.artist && r2.artist.name) + ' – ' + r2.title : '');
+    jsonp('https://api.deezer.com/search?q=' + encodeURIComponent(term) + '&limit=15&output=jsonp', function (d2) {
+      var r2 = d2 && d2.data && d2.data.filter(function (x) { return x.preview && good((x.artist && x.artist.name) + ' ' + x.title + ' ' + (x.album && x.album.title || '')); })[0];
+      cb(r2 ? r2.preview : null, 'Deezer', r2 ? (r2.artist && r2.artist.name) + ' – ' + r2.title : '');
     });
   });
 }
@@ -3124,7 +3137,7 @@ function bindPhone() {
 }
 
 /* ---------- Start ---------- */
-var CQ_VER = '55';
+var CQ_VER = '56';
 /* ---------- Medien-Check (?medientest): lädt alle Bilder und Hörproben einmal und schickt das Ergebnis an Supabase (quiz_medientest) ---------- */
 function mediaTest() {
   document.body.className = 'phone'; show('phone');
