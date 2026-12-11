@@ -643,13 +643,31 @@ function mediaPrep(q, cb) {
   });
 }
 /* Ton am Fernseher: Musik schweigt, solange die Hörprobe läuft */
-function sndStop() { if (SND.a) { try { SND.a.pause(); } catch (e) {} } SND.a = null; clearTimeout(SND.t); if (SND.on) { SND.on = false; applyMode(); } }
+/* Ausblenden statt hart abschneiden – sonst klingt der Übergang zur nächsten Frage ruppig */
+function sndFade(a, to, ms, done) {
+  if (!a) { if (done) done(); return; }
+  clearInterval(a._fi); var from = a.volume, t0 = Date.now();
+  a._fi = setInterval(function () {
+    var k = Math.min(1, (Date.now() - t0) / ms);
+    try { a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch (e) {}
+    if (k >= 1) { clearInterval(a._fi); if (done) done(); }
+  }, 40);
+}
+function sndStop(hard) {
+  var a = SND.a; SND.a = null; clearTimeout(SND.t);
+  if (a) { if (hard) { clearInterval(a._fi); try { a.pause(); } catch (e) {} } else sndFade(a, 0, 900, function () { try { a.pause(); } catch (e) {} }); }
+  if (SND.on) { SND.on = false; setTimeout(applyMode, hard ? 0 : 900); }
+}
 function sndPlay(u, ms) {
-  sndStop(); if (!u) return;
-  var a = new Audio(u); SND.a = a; SND.on = true; applyMode(); a.volume = 1;
+  var old = SND.a; if (old) { SND.a = null; clearTimeout(SND.t); sndFade(old, 0, 500, function () { try { old.pause(); } catch (e) {} }); }
+  if (!u) { sndStop(); return; }
+  var a = new Audio(u); SND.a = a; SND.on = true; applyMode(); a.volume = 0;
+  ms = ms || 30000;
+  /* kurz einblenden, gegen Ende sanft ausblenden */
   var done = function () { if (SND.a === a) sndStop(); };
-  a.onended = done; SND.t = setTimeout(done, ms || 30000);
+  a.onended = done; SND.t = setTimeout(done, Math.max(500, ms - 900));
   var pr = a.play();
+  sndFade(a, 1, 350);
   if (pr && pr.catch) pr.catch(function () {
     if (SND.a !== a) return; SND.on = false; applyMode(); SND.pend = [u, ms];
     G.ev = { id: ++toastId, t: 'Der Fernseher blockiert den Ton – einmal auf den Bildschirm klicken (OK-Taste)' }; push();
@@ -660,7 +678,7 @@ document.addEventListener('click', sndUnlock); document.addEventListener('keydow
 function onReplay(p) {
   if (!p || p.pid !== G.order[0] || !G.q || !G.q.snd || G.frz) return;
   if (G.phase === 'question') sndPlay(G.q.snd, Math.max(3000, G.deadline - Date.now()));
-  else if (G.phase === 'reveal') sndPlay(G.q.snd, 12000);
+  else if (G.phase === 'reveal') sndPlay(G.q.snd, 6000);
 }
 /* Verpixeln: kleines Canvas, groß gezogen (image-rendering: pixelated) */
 function pixApply(root) {
@@ -1139,7 +1157,7 @@ function voteDone(ok, why) {
   else { stopGame(); G.early = 1; podium(); }
 }
 function stopGame() {
-  sndStop();
+  sndStop(true);
   clearTimeout(G.tid); G.tfn = null; clearInterval(G.ht); clearInterval(G.fti); clearTimeout(G.vtid); G.cp = null; G.cpk = null; G.tl = null; G.fan = null;
   G.frz = 0; G.pz = 0; G.go = 0; G.vote = null; G.fh = {}; clearTimeout(G.fhT); G.hT0 = 0; G.pk = null;
   G.bs = null; G.q = null; G.list = null; G.rev = null; G.picker = null; G.pickCell = null; G.heim = null;
@@ -1992,7 +2010,7 @@ function reveal() {
   if (G.phase !== 'question') return;
   if (G.mode === 'final') { finReveal(); return; }
   clearInterval(G.ht); if (G.q.t === 'hint') G.hl = G.q.hints.length;
-  if (G.q.snd) sndPlay(G.q.snd, 12000);
+  if (G.q.snd) sndPlay(G.q.snd, 6800);
   var Q = G.q, base = G.base, start = G.deadline - G.dur, n = G.order.length, win = {}, half = {}, guesses = [], anyOk = false;
   G.countFrom = {};
   G.order.forEach(function (id) { G.countFrom[id] = G.players[id].score; });
