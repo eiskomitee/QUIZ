@@ -2181,9 +2181,11 @@ function podium() {
   rankSave();
   var show = function () { G.phase = 'podium'; push(); sfx('fanfare'); if (!HOST.on) confetti(); };
   if (!aw.length || G.quick) { show(); return; }
-  G.phase = 'awards'; G.awi = 0; push(); sfx('drum'); say('aw_start', 3); awSay(aw[0], 2600);
-  var step = function () { if (G.phase !== 'awards') return; if (G.awi + 1 >= aw.length) { show(); return; } G.awi++; push(); sfx('select'); awSay(aw[G.awi], 300); later(AW_MS, step); };
-  later(AW_MS, step);
+  G.phase = 'awards'; G.awi = -1; push(); sfx('drum'); say('aw_start', 3);
+  /* jede Auszeichnung bleibt mindestens AW_MS stehen und so lange, bis Axel ausgeredet hat */
+  var gap = function () { return Math.max(AW_MS, (VO.until || 0) - Date.now() + 900); };
+  var step = function () { if (G.phase !== 'awards') return; if (G.awi + 1 >= aw.length) { show(); return; } G.awi++; push(); sfx('select'); awSay(aw[G.awi], 300); later(gap(), step); };
+  later(Math.max(3500, gap()), step);
 }
 var AW_MS = 4200;
 /* Axel nennt die Auszeichnung (Clip-Gruppe aw_<name>, fehlt sie, bleibt er still) */
@@ -2292,6 +2294,7 @@ function renderTV() {
         break;
       case 'awards':
         var A = S.pod.aw[S.awi] || {};
+        if (S.awi < 0) { h = '<div class="awbig"><div class="awk">Siegerehrung</div><h1>Die Auszeichnungen des Abends</h1></div>'; break; }
         h = '<div class="awbig"><div class="awk">Auszeichnung ' + (S.awi + 1) + ' von ' + S.pod.aw.length + '</div><h1>' + esc(A.t || '') + '</h1>' +
           (A.id ? '<div class="awp">' + avOf(S, A.id) + '</div>' : '') + '<div class="awn">' + esc(A.n || '') + '</div><div class="awx">' + esc(A.x || '') + '</div></div>';
         break;
@@ -2747,8 +2750,8 @@ function renderPhone() {
       h = '<h2>' + (S.r < S.nr ? 'Zwischenstand' : 'Endstand') + '</h2>' + rankHtml();
       break;
     case 'awards':
-      var PA = S.pod.aw[S.awi] || {};
-      h = S.mob ? '<p class="mut">Auszeichnung ' + (S.awi + 1) + ' von ' + S.pod.aw.length + '</p><h1 style="font-size:40px;color:var(--mustard)">' + esc(PA.t || '') + '</h1>' + (PA.id ? '<div style="font-size:40px">' + avOf(S, PA.id) + '</div>' : '') + '<h2>' + esc(PA.n || '') + '</h2><p>' + esc(PA.x || '') + '</p>'
+      var PA = S.pod.aw[S.awi] || { t: 'Die Auszeichnungen des Abends' };
+      h = S.mob ? '<p class="mut">' + (S.awi < 0 ? 'Siegerehrung' : 'Auszeichnung ' + (S.awi + 1) + ' von ' + S.pod.aw.length) + '</p><h1 style="font-size:40px;color:var(--mustard)">' + esc(PA.t || '') + '</h1>' + (PA.id ? '<div style="font-size:40px">' + avOf(S, PA.id) + '</div>' : '') + '<h2>' + esc(PA.n || '') + '</h2><p>' + esc(PA.x || '') + '</p>'
         : '<h1 style="font-size:40px">Siegerehrung</h1><p>Schau auf den Fernseher!</p>';
       break;
     case 'podium':
@@ -3096,7 +3099,7 @@ function bindPhone() {
 }
 
 /* ---------- Start ---------- */
-var CQ_VER = '42';
+var CQ_VER = '53';
 $('bTv').onclick = function () {
   auInit(); if (LS.get('cq_lite', 0) === 1) liteSet(1);
   if (!loadData.done) $('bootMsg').textContent = 'Lade Fragen …';
