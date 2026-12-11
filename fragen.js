@@ -62,6 +62,8 @@ window.KATEGORIEN = {
   fussball: 'Fußball',
   simpsons: 'Die Simpsons',
   xmas: 'Weihnachten',
+  halloween: 'Halloween & Grusel',
+  ostern: 'Ostern',
   maerchen: 'Märchen & Sagen',
   de: 'Deutschland-Kurioses',
   horror: 'Horrorfilme',
@@ -75,7 +77,7 @@ window.KATEGORIEN = {
 };
 
 /* Spezialkategorien: tauchen NUR auf der Tafel auf – wenn jemand sie als Wunschkategorie wählt */
-window.SPEZIAL = ['hdr', 'hp', 'jp', 'marvel', 'sw', 'bond', 'm80', 'm90', 'm00', 'm10', 'fussball', 'simpsons', 'xmas', 'maerchen', 'de', 'horror', 'alien', 'disney', 'anime', 'katzen', 'beauty', 'baby', 'sterne'];
+window.SPEZIAL = ['hdr', 'hp', 'jp', 'marvel', 'sw', 'bond', 'm80', 'm90', 'm00', 'm10', 'fussball', 'simpsons', 'xmas', 'maerchen', 'de', 'horror', 'alien', 'disney', 'anime', 'katzen', 'beauty', 'baby', 'sterne', 'halloween', 'ostern'];
 
 window.FRAGEN = [];
 (function () {
@@ -92,8 +94,8 @@ window.FRAGEN = [];
   function nn(k, d, q, h, a, w) { F.push({ k: k, d: d, t: 'nn', q: q, h: h, a: a, w: w }); }
   function dd(k, d, l, a, b) { F.push({ k: k, d: d, t: 'dd', q: l[0] + ' oder ' + l[1] + '?', l: l, a: a, b: b }); }   /* Dis oder Dat: 2 Kategorien, je 5–6 Begriffe */
   function bf(k, d, q, a, w) { F.push({ k: k, d: d, t: 'bf', q: q, a: a, w: w }); }   /* Bluff: Satz mit ___, echte Antwort, 3 Fakes vom Spiel */   /* Der gemeinsame Nenner: 4 Hinweise, Lösung, 3 falsche */
-  function bi(k, d, a, ty, y, g, s) { F.push({ k: k, d: d, t: 'bild', q: a, a: a, ty: ty, y: y, g: g, s: s || a }); }   /* Bilderrätsel: Standbild kommt live von TMDB (ty 'm' Film / 't' Serie, y Jahr, g Gruppe für die falschen Antworten, s Suchtitel) */
-  function oh(k, d, a, s, g) { F.push({ k: k, d: d, t: 'ohr', q: a, a: a, s: s, g: g }); }   /* Ohrwurm: Hörprobe kommt live von iTunes/Deezer (s Suchbegriff) */
+  function bi(k, d, a, ty, y, g, s, sz) { F.push({ k: k, d: d, t: 'bild', q: a, a: a, ty: ty, y: y, g: g, s: s || a, sz: sz }); }   /* Bilderrätsel: Standbild kommt live von TMDB (ty 'm' Film / 't' Serie, y Jahr, g Gruppe für die falschen Antworten, s Suchtitel) */
+  function oh(k, d, a, s, g, sz) { F.push({ k: k, d: d, t: 'ohr', q: a, a: a, s: s, g: g, sz: sz }); }   /* Ohrwurm: Hörprobe kommt live von iTunes/Deezer (s Suchbegriff) */
 
   /* ---------------- ALLGEMEINWISSEN ---------------- */
   mc('allg', 1, 'Wie viele Bundesländer hat Deutschland?', ['16', '14', '15', '18']);
@@ -7624,6 +7626,50 @@ mc('simpsons', 1, 'Wie heißt die Nachbarfamilie der Simpsons mit Nachnamen?', [
   oh('musik', 2, 'Dschinghis Khan – Dschinghis Khan', 'Dschinghis Khan Dschinghis Khan', 'deutsch');
   oh('musik', 2, '1000 und 1 Nacht (Zoom!) – Klaus Lage', 'Klaus Lage 1000 und 1 Nacht', 'deutsch');
   oh('musik', 2, 'Theo, wir fahr’n nach Lodz – Vicky Leandros', 'Vicky Leandros Theo wir fahrn nach Lodz', 'deutsch');
+  /* ---------- Jahreszeiten-Specials (nur in der Saison) ---------- */
+  bi('film', 1, 'Drei Haselnüsse für Aschenbrödel', 'm', 1973, 'xmas', 'Tři oříšky pro Popelku', 'xmas');
+  bi('film', 1, 'Der Polarexpress', 'm', 2004, 'xmas', 'The Polar Express', 'xmas');
+  bi('film', 1, 'Buddy – Der Weihnachtself', 'm', 2003, 'xmas', 'Elf', 'xmas');
+  bi('film', 1, 'Nightmare Before Christmas', 'm', 1993, 'xmas', 'The Nightmare Before Christmas', 'xmas');
+  bi('film', 2, 'Die Muppets Weihnachtsgeschichte', 'm', 1992, 'xmas', 'The Muppet Christmas Carol', 'xmas');
+  bi('film', 2, 'Santa Clause – Eine schöne Bescherung', 'm', 1994, 'xmas', 'The Santa Clause', 'xmas');
+  bi('film', 2, 'Das Wunder von Manhattan', 'm', 1994, 'xmas', 'Miracle on 34th Street', 'xmas');
+  bi('film', 2, 'Klaus', 'm', 2019, 'xmas', 'Klaus', 'xmas');
+  bi('film', 2, 'Arthur Weihnachtsmann', 'm', 2011, 'xmas', 'Arthur Christmas', 'xmas');
+  bi('film', 2, 'Der kleine Lord', 'm', 1980, 'xmas', 'Little Lord Fauntleroy', 'xmas');
+  bi('film', 2, 'Ist das Leben nicht schön?', 'm', 1946, 'xmas', 'It’s a Wonderful Life', 'xmas');
+  bi('film', 2, 'Versprochen ist versprochen', 'm', 1996, 'xmas', 'Jingle All the Way', 'xmas');
+  bi('film', 2, 'Die Geister, die ich rief', 'm', 1988, 'xmas', 'Scrooged', 'xmas');
+  bi('film', 1, 'Die Addams Family', 'm', 1991, 'halloween', 'The Addams Family', 'halloween');
+  bi('film', 1, 'Beetlejuice', 'm', 1988, 'halloween', 'Beetlejuice', 'halloween');
+  bi('film', 2, 'Corpse Bride – Hochzeit mit einer Leiche', 'm', 2005, 'halloween', 'Corpse Bride', 'halloween');
+  bi('film', 2, 'Sleepy Hollow', 'm', 1999, 'halloween', 'Sleepy Hollow', 'halloween');
+  bi('film', 2, 'Coraline', 'm', 2009, 'halloween', 'Coraline', 'halloween');
+  bi('film', 2, 'Hotel Transsilvanien', 'm', 2012, 'halloween', 'Hotel Transylvania', 'halloween');
+  bi('film', 2, 'The Rocky Horror Picture Show', 'm', 1975, 'halloween', 'The Rocky Horror Picture Show', 'halloween');
+  bi('film', 2, 'Casper', 'm', 1995, 'halloween', 'Casper', 'halloween');
+  oh('musik', 1, 'Last Christmas – Wham!', 'Wham Last Christmas', 'xmas', 'xmas');
+  oh('musik', 1, 'All I Want for Christmas Is You – Mariah Carey', 'Mariah Carey All I Want for Christmas Is You', 'xmas', 'xmas');
+  oh('musik', 1, 'Driving Home for Christmas – Chris Rea', 'Chris Rea Driving Home for Christmas', 'xmas', 'xmas');
+  oh('musik', 1, 'Feliz Navidad – José Feliciano', 'Jose Feliciano Feliz Navidad', 'xmas', 'xmas');
+  oh('musik', 1, 'Jingle Bell Rock – Bobby Helms', 'Bobby Helms Jingle Bell Rock', 'xmas', 'xmas');
+  oh('musik', 1, 'In der Weihnachtsbäckerei – Rolf Zuckowski', 'Rolf Zuckowski In der Weihnachtsbäckerei', 'xmas', 'xmas');
+  oh('musik', 1, 'Do They Know It’s Christmas? – Band Aid', 'Band Aid Do They Know Its Christmas', 'xmas', 'xmas');
+  oh('musik', 2, 'Wonderful Christmastime – Paul McCartney', 'Paul McCartney Wonderful Christmastime', 'xmas', 'xmas');
+  oh('musik', 2, 'Rockin’ Around the Christmas Tree – Brenda Lee', 'Brenda Lee Rockin Around the Christmas Tree', 'xmas', 'xmas');
+  oh('musik', 2, 'It’s Beginning to Look a Lot Like Christmas – Michael Bublé', 'Michael Buble Its Beginning to Look a Lot Like Christmas', 'xmas', 'xmas');
+  oh('musik', 2, 'Happy Xmas (War Is Over) – John Lennon', 'John Lennon Happy Xmas War Is Over', 'xmas', 'xmas');
+  oh('musik', 2, 'Merry Xmas Everybody – Slade', 'Slade Merry Xmas Everybody', 'xmas', 'xmas');
+  oh('musik', 2, 'Santa Tell Me – Ariana Grande', 'Ariana Grande Santa Tell Me', 'xmas', 'xmas');
+  oh('musik', 2, 'Thank God It’s Christmas – Queen', 'Queen Thank God Its Christmas', 'xmas', 'xmas');
+  oh('musik', 2, 'Let It Snow! – Dean Martin', 'Dean Martin Let It Snow', 'xmas', 'xmas');
+  oh('musik', 2, 'White Christmas – Bing Crosby', 'Bing Crosby White Christmas', 'xmas', 'xmas');
+  oh('musik', 1, 'Monster Mash – Bobby „Boris“ Pickett', 'Bobby Boris Pickett Monster Mash', 'halloween', 'halloween');
+  oh('musik', 1, 'This Is Halloween – Nightmare Before Christmas', 'This Is Halloween Danny Elfman', 'halloween', 'halloween');
+  oh('musik', 2, 'Somebody’s Watching Me – Rockwell', 'Rockwell Somebodys Watching Me', 'halloween', 'halloween');
+  oh('musik', 2, 'Time Warp – Rocky Horror Picture Show', 'Time Warp Rocky Horror Picture Show', 'halloween', 'halloween');
+  oh('musik', 2, 'Halloween-Thema – John Carpenter', 'John Carpenter Halloween Theme', 'halloween', 'halloween');
+  oh('musik', 2, 'Tubular Bells (Der Exorzist) – Mike Oldfield', 'Mike Oldfield Tubular Bells Exorcist', 'halloween', 'halloween');
 })();
 /* Gemeldete Fragen, die nach Prüfung in Ordnung sind (Stamm-ID aus quiz_flags) – werden auf den Geräten wieder freigegeben */
 window.CQ_FREI = [];
