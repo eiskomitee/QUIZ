@@ -501,8 +501,8 @@ var ICON_KEYS = Object.keys(ICONS);
 var MODES = {
   warm: { t: 'Aufwärmen', s: '8 Fragen · je 100 Punkte', mus: 0, r: ['Multiple Choice und Wahr oder Falsch, quer durch alle Kategorien', 'Schnell antworten bringt bis zu 20 % Bonus', 'Joker gibt’s ab jetzt auf dem Handy'] },
   tafel: { t: 'Die Tafel', s: '12 Felder · 100 bis 300 Punkte', mus: 0, r: ['Eure Wunschkategorien liegen auf der Tafel', 'Wer hinten liegt, wählt zuerst – jeder kommt gleich oft dran', 'Der Wähler spielt Heimspiel: richtig +50 %, falsch −50 %'] },
-  bild: { t: 'Bilderrätsel', s: '6 Bilder · bis zu 300 Punkte', mus: 1, nj: 1, r: ['Ein Standbild – welcher Film, welche Serie?', 'Leichte Bilder starten verpixelt und werden schärfer: früh tippen bringt bis zu 300 Punkte', 'Schwere Bilder sind sofort scharf: 250 Punkte + Tempo'] },
-  ohr: { t: 'Ohrwurm', s: '6 Hörproben · 200 Punkte', mus: 0, nj: 1, r: ['Gut hinhören: Titellieder, Filmmusik, Hits der 80er und 90er', 'Welche Serie, welcher Film, welcher Song?', 'Der Spielleiter kann am Handy „Nochmal hören“ drücken'] },
+  bild: { t: 'Bilderrätsel', s: '8 Bilder · bis zu 300 Punkte', mus: 1, nj: 1, r: ['Ein Standbild – welcher Film, welche Serie?', 'Leichte Bilder starten verpixelt und werden schärfer: früh tippen bringt bis zu 300 Punkte', 'Schwere Bilder sind sofort scharf: 250 Punkte + Tempo'] },
+  ohr: { t: 'Ohrwurm', s: '8 Hörproben · 200 Punkte', mus: 0, nj: 1, r: ['Gut hinhören: Titellieder, Film- und Disney-Musik, Hits von den 80ern bis heute, deutsche Klassiker', 'Welche Serie, welcher Film, welcher Song?', 'Der Spielleiter kann am Handy „Nochmal hören“ drücken'] },
   hinweis: { t: 'Hinweis-Jagd', s: '6 Rätsel · bis zu 300 Punkte', mus: 1, r: ['Alle 6 Sekunden kommt ein neuer Hinweis – mal vom Schweren zum Leichten, mal vier Begriffe mit etwas gemeinsam', 'Je früher du richtig tippst, desto mehr Punkte: 300 – 250 – 200 – 150 – 100', 'Nur ein Versuch: Falsch getippt gibt 0'] },
   zeit: { t: 'Zeitstrahl', s: '3 Reihen · 100 bis 200 Punkte', mus: 1, r: ['Ein Begriff liegt schon in der Reihe – die anderen kommen einzeln dazu', 'Tippt, wo der neue hingehört: davor, dazwischen oder danach', 'Je voller die Reihe, desto mehr Punkte: 100, 150, 200 – schnell sein bringt Bonus'] },
   dis: { t: 'Dis oder Dat', s: '5 Runden · bis zu 310 Punkte', mus: 2, nj: 1, r: ['Zwei Kategorien, sieben Begriffe – im Eiltempo zuordnen', 'Die Begriffe kommen nacheinander auf dein Handy: links oder rechts?', 'Jeder Treffer 30 Punkte, alle 7 richtig: +40 und Tempobonus bis +60'] },
@@ -524,7 +524,7 @@ var OLD_MODE = { blitz: 'final', schaetz: 'zeit', nenner: 'hinweis', fan: 'stuhl
 var BLUFF_WRITE = 45000, BLUFF_VOTE = 20000;
 var DEF_PLAN = ['warm', 'zufall', 'zufall', 'final'];
 var PRESETS = { kurz: ['warm', 'zufall', 'final'], normal: ['warm', 'zufall', 'zufall', 'final'], gross: ['warm', 'zufall', 'zufall', 'zufall', 'zufall', 'final'] };
-var MINUTES = { warm: 4, tafel: 9, hinweis: 5, hoeher: 4, zeit: 5, leiter: 4, luege: 4, zuordnen: 5, brett: 6, poker: 5, dis: 3, stuhl: 5, wette: 5, bluff: 10, bild: 4, ohr: 4, final: 4, zufall: 5 };
+var MINUTES = { warm: 4, tafel: 9, hinweis: 5, hoeher: 4, zeit: 5, leiter: 4, luege: 4, zuordnen: 5, brett: 6, poker: 5, dis: 3, stuhl: 5, wette: 5, bluff: 10, bild: 5, ohr: 5, final: 4, zufall: 5 };
 /* Countdown-Finale: Startzeit aus dem Punkterückstand */
 var FIN_MAX = 60000, FIN_MIN = 25000, FIN_PER100 = 1000, FIN_WRONG = 5000, FIN_Q = 12;
 function finTime(lead, s) { return Math.max(FIN_MIN, FIN_MAX - Math.floor((lead - s) / 100) * FIN_PER100); }
@@ -1404,15 +1404,15 @@ function buildList(m, used, norm, avoid) {
   }
   if (m === 'bild') {
     /* abwechselnd leicht (verpixelt) und schwer (scharf) */
-    var b1 = pickN(3, function (q) { return q.t === 'bild' && q.d === 1; }, used), b2 = pickN(6 - b1.length, function (q) { return q.t === 'bild' && q.d >= 2; }, used), bo = [];
-    for (var bx = 0; bx < 6; bx++) { var bq = (bx % 2 ? b2 : b1).shift() || b1.shift() || b2.shift(); if (bq) bo.push(bq); }
+    var b1 = pickN(4, function (q) { return q.t === 'bild' && q.d === 1; }, used), b2 = pickN(8 - b1.length, function (q) { return q.t === 'bild' && q.d >= 2; }, used), bo = [];
+    for (var bx = 0; bx < 8; bx++) { var bq = (bx % 2 ? b2 : b1).shift() || b1.shift() || b2.shift(); if (bq) bo.push(bq); }
     return bo;
   }
   if (m === 'ohr') {
     /* bunt gemischt: höchstens 2 aus derselben Gruppe (Kinderserien, Film, 80er, 90er) */
     var op = pickN(9999, function (q) { return q.t === 'ohr' && !used[q.id]; }, {}), oo = [], og = {};
-    op.forEach(function (q) { if (oo.length < 6 && (og[q.g] || 0) < 2) { oo.push(q); og[q.g] = (og[q.g] || 0) + 1; } });
-    op.forEach(function (q) { if (oo.length < 6 && oo.indexOf(q) < 0) oo.push(q); });
+    op.forEach(function (q) { if (oo.length < 8 && (og[q.g] || 0) < 2) { oo.push(q); og[q.g] = (og[q.g] || 0) + 1; } });
+    op.forEach(function (q) { if (oo.length < 8 && oo.indexOf(q) < 0) oo.push(q); });
     oo.forEach(function (q) { used[q.id] = 1; });
     return oo;
   }
@@ -1620,7 +1620,7 @@ function ask(q, base, secs, heim, bl) {
       if (q.d === 1) { Q.t = 'hint'; Q.pix = 1; Q.hints = []; for (var px = 0; px <= PIX_W.length; px++) Q.hints.push(''); } else Q.t = 'mc';
     } else {
       Q.t = 'mc'; Q.snd = MD.url; Q.src = MD.src || '';
-      Q.q = q.g === 'kinder' ? 'Zu welcher Serie gehört dieses Titellied?' : q.g === 'film' ? 'Aus welchem Film stammt diese Musik?' : 'Welcher Song ist das?';
+      Q.q = q.g === 'kinder' ? 'Zu welcher Serie gehört dieses Titellied?' : q.g === 'film' ? 'Aus welchem Film stammt diese Musik?' : q.g === 'disney' ? 'Aus welchem Film stammt dieses Lied?' : 'Welcher Song ist das?';
     }
   }
   else Q.c = q.v;
