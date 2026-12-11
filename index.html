@@ -1519,7 +1519,12 @@ function roundIntro(r) {
   var rm = 'runde_' + G.mode;
   if (r === G.modes.length && r > 1) setTimeout(function () { say('runde_letzte', 3); say(rm, 2, 1, 4000); }, 700);
   else setTimeout(function () { say(rm, 3); }, r === 1 ? 2800 : 700);
-  later(G.mode === 'final' ? 14000 : 8000, function () { if (G.mode === 'tafel') nextPick(); else nextQ(); });
+  /* Erklärt Axel die Runde noch, warten wir, bis er fertig ist (höchstens 8 s extra) */
+  var t0 = Date.now(), go = function () {
+    if (VO.cur && Date.now() < VO.until - 300 && Date.now() - t0 < (G.mode === 'final' ? 14000 : 8000) + 8000) { later(Math.min(1500, VO.until - Date.now()), go); return; }
+    if (G.mode === 'tafel') nextPick(); else nextQ();
+  };
+  later(G.mode === 'final' ? 14000 : 8000, go);
 }
 
 function nextQ() {
@@ -3099,7 +3104,7 @@ function bindPhone() {
 }
 
 /* ---------- Start ---------- */
-var CQ_VER = '53';
+var CQ_VER = '54';
 $('bTv').onclick = function () {
   auInit(); if (LS.get('cq_lite', 0) === 1) liteSet(1);
   if (!loadData.done) $('bootMsg').textContent = 'Lade Fragen …';
