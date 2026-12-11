@@ -454,6 +454,8 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 .avpick label.selfie .av{font-size:22px}
 .avpick label.selfie small{font-size:10px;opacity:.85;line-height:1}
 .avpick label.selfie.on{border-color:var(--peach);background:var(--bg3)}
+.mtbar{height:10px;background:var(--bg2);border-radius:6px;overflow:hidden;margin:8px 0 14px}.mtbar i{display:block;height:100%;width:0;background:var(--mustard);transition:width .3s}
+.mtl div{padding:6px 8px;border-bottom:1px solid var(--line);font-size:14px;text-align:left}.mtl small{display:block;opacity:.75;font-size:12px}.mtl .bad b{color:#ff8a7a}.mtl .ok b{color:var(--okl)}
 </style>
 </head>
 <body>
@@ -604,18 +606,18 @@ function tmdbImgs(q, cb) {
     getJSON(base + ty + '/' + id + '/images?api_key=' + TMDB_KEY + '&include_image_language=null', function (d) {
       var b = ((d && d.backdrops) || []).filter(function (x) { return !x.iso_639_1 && x.aspect_ratio > 1.6; });
       b.sort(function (x, y) { return (y.vote_count - x.vote_count) || (y.vote_average - x.vote_average); });
-      cb(b.slice(0, 8).map(function (x) { return x.file_path; }), yr);
+      cb(b.slice(0, 8).map(function (x) { return x.file_path; }), yr, nm);
     });
   };
-  var yr = 0, got = function (r) { yr = parseInt(String(r.release_date || r.first_air_date || '').slice(0, 4), 10) || 0; imgs(r.id); };
+  var yr = 0, nm = '', got = function (r) { yr = parseInt(String(r.release_date || r.first_air_date || '').slice(0, 4), 10) || 0; nm = r.title || r.name || ''; imgs(r.id); };
   srch(true, function (r) { if (r) got(r); else srch(false, function (r2) { if (r2) got(r2); else cb([]); }); });
 }
 function songPrev(q, cb) {
   jsonp('https://itunes.apple.com/search?term=' + encodeURIComponent(q.s) + '&media=music&entity=song&country=DE&limit=5', function (d) {
     var r = d && d.results && d.results.filter(function (x) { return x.previewUrl; })[0];
-    if (r) { cb(r.previewUrl, 'iTunes'); return; }
+    if (r) { cb(r.previewUrl, 'iTunes', r.artistName + ' – ' + r.trackName); return; }
     jsonp('https://api.deezer.com/search?q=' + encodeURIComponent(q.s) + '&output=jsonp', function (d2) {
-      var r2 = d2 && d2.data && d2.data.filter(function (x) { return x.preview; })[0]; cb(r2 ? r2.preview : null, 'Deezer');
+      var r2 = d2 && d2.data && d2.data.filter(function (x) { return x.preview; })[0]; cb(r2 ? r2.preview : null, 'Deezer', r2 ? (r2.artist && r2.artist.name) + ' – ' + r2.title : '');
     });
   });
 }
@@ -3122,7 +3124,43 @@ function bindPhone() {
 }
 
 /* ---------- Start ---------- */
-var CQ_VER = '54';
+var CQ_VER = '55';
+/* ---------- Medien-Check (?medientest): lädt alle Bilder und Hörproben einmal und schickt das Ergebnis an Supabase (quiz_medientest) ---------- */
+function mediaTest() {
+  document.body.className = 'phone'; show('phone');
+  $('pMain').innerHTML = '<h1>Medien-Check</h1><p id="mtS">Lade Titelliste …</p><div class="mtbar"><i id="mtB"></i></div><div id="mtL" class="mtl"></div>';
+  var sc = document.createElement('script'); sc.src = 'fragen.js?v=' + CQ_VER;
+  sc.onerror = function () { $('mtS').textContent = 'fragen.js konnte nicht geladen werden.'; };
+  sc.onload = function () {
+    var L = (window.FRAGEN || []).filter(function (q) { return q.t === 'bild' || q.t === 'ohr'; }), i = 0, done = 0, bad = 0, buf = [];
+    var lauf = new Date().toISOString().slice(0, 16) + '-' + Math.random().toString(36).slice(2, 6), db = null;
+    try { db = client(); } catch (e) {}
+    var flush = function (cb) { if (!buf.length || !db) { if (cb) cb(); return; } var b = buf; buf = []; try { db.from('quiz_medientest').insert(b).then(function () { if (cb) cb(); }, function () { if (cb) cb(); }); } catch (e) { if (cb) cb(); } };
+    var row = function (q, ok, info) {
+      done++; if (!ok) bad++;
+      buf.push({ lauf: lauf, typ: q.t, titel: String(q.a).slice(0, 120), ok: ok, info: String(info || '').slice(0, 400) });
+      $('mtL').insertAdjacentHTML('afterbegin', '<div class="' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? '✓' : '✗') + ' ' + esc(q.a) + '</b><small>' + esc(info || '') + '</small></div>');
+      $('mtB').style.width = Math.round(100 * done / L.length) + '%';
+      $('mtS').textContent = done + ' von ' + L.length + ' geprüft · ' + bad + ' Probleme';
+      if (buf.length >= 25) flush();
+      if (done === L.length) flush(function () { $('mtS').innerHTML = '<b>Fertig!</b> ' + L.length + ' geprüft, ' + bad + ' Probleme. ' + (db ? 'Das Ergebnis ist gespeichert – sag einfach Claude Bescheid.' : 'Speichern ging nicht (keine Verbindung) – mach bitte einen Screenshot.'); });
+      next();
+    };
+    var next = function () {
+      if (i >= L.length) return; var q = L[i++];
+      var to = setTimeout(function () { to = 0; row(q, false, 'Zeitüberschreitung'); }, 20000), fin = function (ok, info) { if (!to) return; clearTimeout(to); to = 0; row(q, ok, info); };
+      if (q.t === 'bild') tmdbImgs(q, function (list, yr, nm) {
+        if (!nm) { fin(false, 'nicht gefunden'); return; }
+        if (!list.length) { fin(false, 'gefunden: ' + nm + ' (' + yr + '), aber keine Bilder ohne Schrift'); return; }
+        var im = new Image(); im.onload = function () { fin(true, nm + ' (' + yr + ') · ' + list.length + ' Bilder'); }; im.onerror = function () { fin(false, nm + ': Bild lädt nicht'); };
+        im.src = TMDB_IMG + 'w300' + list[0];
+      });
+      else songPrev(q, function (u, src, meta) { fin(!!u, u ? src + ': ' + meta : 'keine Hörprobe gefunden'); });
+    };
+    for (var k = 0; k < 4; k++) next();
+  };
+  document.head.appendChild(sc);
+}
 $('bTv').onclick = function () {
   auInit(); if (LS.get('cq_lite', 0) === 1) liteSet(1);
   if (!loadData.done) $('bootMsg').textContent = 'Lade Fragen …';
@@ -3131,6 +3169,7 @@ $('bTv').onclick = function () {
 $('bMob').onclick = function () { phoneBoot('', true); };
 $('bPh').onclick = function () { phoneBoot(''); };
 var mCode = location.search.match(/[?&]code=([A-Za-z]{4})/);
+if (/[?&]medientest/.test(location.search)) { mediaTest(); return; }
 if (!window.supabase) $('bootMsg').textContent = 'Verbindungsbibliothek konnte nicht geladen werden. Internet prüfen.';
 if (mCode) phoneBoot(mCode[1].toUpperCase()); else { $('bTv').focus(); loadData(function () {}); }
 })();
