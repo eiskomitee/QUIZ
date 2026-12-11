@@ -768,7 +768,7 @@ function avHtml(av, col, cls) {
 })();
 
 var sb = null, ch = null;
-function client() { if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY, { realtime: { params: { eventsPerSecond: 20 } } }); return sb; }
+function client() { if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY, { realtime: { params: { eventsPerSecond: 20 } }, auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'cq-quiz' } });  /* eigener Speicher: keine Anmeldung anderer Apps auf eiskomitee.github.io übernehmen */ return sb; }
 var HOST = { on: false, pid: null }, LOCALH = {};
 function send(ev, payload) {
   if (!ch) return;
