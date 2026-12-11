@@ -1734,7 +1734,7 @@ function ask(q, base, secs, heim, bl) {
       if (Q.t === 'hint') { Q.hints = []; for (var px = 0; px <= PIX_W.length; px++) Q.hints.push(''); }
     } else {
       Q.t = 'mc'; Q.snd = MD.url; Q.src = MD.src || '';
-      Q.q = q.g === 'kinder' ? 'Zu welcher Serie gehört dieses Titellied?' : q.g === 'film' ? 'Aus welchem Film stammt diese Musik?' : q.g === 'disney' ? 'Aus welchem Film stammt dieses Lied?' : 'Welcher Song ist das?';
+      Q.q = q.g === 'kinder' ? 'Zu welcher Serie gehört dieses Titellied?' : q.g === 'film' ? 'Aus welchem Film oder welcher Serie stammt diese Musik?' : q.g === 'disney' ? 'Aus welchem Film stammt dieses Lied?' : 'Welcher Song ist das?';
     }
   }
   else if (q.yr) { var MY = MEDIA[q.yr.id] || {}; Q.c = MY.year || q.yr.y; Q.img = TMDB_IMG + 'w1280' + MY.path; Q.yq = 1; }
@@ -3137,7 +3137,7 @@ function bindPhone() {
 }
 
 /* ---------- Start ---------- */
-var CQ_VER = '56';
+var CQ_VER = '57';
 /* ---------- Medien-Check (?medientest): lädt alle Bilder und Hörproben einmal und schickt das Ergebnis an Supabase (quiz_medientest) ---------- */
 function mediaTest() {
   document.body.className = 'phone'; show('phone');
