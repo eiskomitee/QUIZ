@@ -815,6 +815,7 @@ function voPick(g) {
 }
 function say(g, prio, chance, wait) {
   if (!VO.on || !AU.ctx || AU.ctx.state !== 'running' || AU.mode < 1 || !AU.voice || (chance !== undefined && Math.random() > chance)) return;
+  if (!(VO.groups[g] || []).length) return;
   prio = prio || 2; wait = wait === undefined ? 1500 : wait;
   var now = Date.now();
   if (VO.cur && now < VO.until) {
