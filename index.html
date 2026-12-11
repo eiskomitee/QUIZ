@@ -224,9 +224,9 @@ body.tv #tvOv.on{display:flex}
 #tvOv .vbar i{display:block;height:100%;background:var(--mustard);transform-origin:left;animation:vshrink linear forwards}
 @keyframes vshrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .pbtn.sec{background:var(--bg3);color:var(--ink);box-shadow:none;font-size:17px;padding:12px}
-.avpick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.avpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .avpick button{background:var(--bg2);border:3px solid transparent;border-radius:14px;padding:8px 0;display:flex;justify-content:center}
-.avpick button .av{font-size:17px}
+.avpick button .av{font-size:24px}
 .avpick button.on{border-color:var(--peach);background:var(--bg3)}
 .ptxt{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:22px;line-height:1.2;margin:10px 0 6px;color:var(--ink)}
 .pclu{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}.pclu div{background:var(--bg2);border-radius:12px;padding:8px 12px;font-weight:700;font-size:16px}.pclu div.nw{border:2px solid var(--peach)}
@@ -447,6 +447,13 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 .ewig button{margin-top:.4em}
 .estimg{width:46%;margin:0 auto .5em}
 .szn{margin-top:.6em;display:inline-block;background:var(--bg2);border:.12em solid var(--mustard);color:var(--mustard);border-radius:2em;padding:.25em .9em;font-weight:700}
+.av.fig,.av.pic{overflow:hidden;padding:0}
+.av.fig img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+.av.pic img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.avpick label.selfie{background:var(--bg2);border:3px solid transparent;border-radius:14px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.avpick label.selfie .av{font-size:22px}
+.avpick label.selfie small{font-size:10px;opacity:.85;line-height:1}
+.avpick label.selfie.on{border-color:var(--peach);background:var(--bg3)}
 </style>
 </head>
 <body>
@@ -480,6 +487,7 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="figuren.js?v=50"></script>
 <script>
 (function () {
 'use strict';
@@ -526,6 +534,10 @@ var ICONS = {
   mond: '<path d="M15 2a9 9 0 1 0 7 13A8 8 0 0 1 15 2z"/>'
 };
 var ICON_KEYS = Object.keys(ICONS);
+/* Neue Spielfiguren (figuren.js) und Selfies: av = Figurname oder '@' + Spieler-ID (Foto liegt in PHOTOS) */
+var FIGS = window.FIGUREN || {}, FIG_KEYS = Object.keys(FIGS), PHOTOS = {};
+if (!FIG_KEYS.length) FIG_KEYS = ICON_KEYS;
+function avOk(av, pid) { return !!(FIGS[av] || ICONS[av] || (pid && av === '@' + pid)); }
 var MODES = {
   warm: { t: 'Aufwärmen', s: '8 Fragen · je 100 Punkte', mus: 0, r: ['Multiple Choice und Wahr oder Falsch, quer durch alle Kategorien', 'Schnell antworten bringt bis zu 20 % Bonus', 'Joker gibt’s ab jetzt auf dem Handy'] },
   tafel: { t: 'Die Tafel', s: '12 Felder · 100 bis 300 Punkte', mus: 0, r: ['Eure Wunschkategorien liegen auf der Tafel', 'Wer hinten liegt, wählt zuerst – jeder kommt gleich oft dran', 'Der Wähler spielt Heimspiel: richtig +50 %, falsch −50 %'] },
@@ -716,7 +728,12 @@ function parseNum(s) {
   else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
   return Number(s);
 }
-function avHtml(av, col, cls) { return '<span class="av ' + (cls || '') + '" style="background:' + (col || '#ffb86b') + '"><svg viewBox="0 0 24 24">' + (ICONS[av] || ICONS.stern) + '</svg></span>'; }
+function avHtml(av, col, cls) {
+  var bg = 'background:' + (col || '#ffb86b');
+  if (av && av.charAt(0) === '@') { var ph = PHOTOS[av.slice(1)]; if (ph) return '<span class="av pic ' + (cls || '') + '" style="' + bg + '"><img src="' + ph + '" alt=""></span>'; av = FIG_KEYS[0]; }
+  if (FIGS[av]) return '<span class="av fig ' + (cls || '') + '" style="' + bg + '"><img src="' + FIGS[av] + '" alt=""></span>';
+  return '<span class="av ' + (cls || '') + '" style="' + bg + '"><svg viewBox="0 0 24 24">' + (ICONS[av] || ICONS.stern) + '</svg></span>';
+}
 
 /* Schwebende Lichter */
 (function () {
@@ -1053,7 +1070,7 @@ function hostBoot() {
 function hostBoot2() {
   tvBoot(); if (!G) return;
   ME.code = G.code;
-  send('hello', { pid: ME.pid, name: ME.name, av: ME.av, wish: ME.wish });
+  send('hello', { pid: ME.pid, name: ME.name, av: ME.av, wish: ME.wish, ph: ME.av === '@' + ME.pid ? ME.ph : undefined });
   wakeOn(); document.addEventListener('visibilitychange', function () { if (!document.hidden) { wakeOn(); if (G) push(); } });
 }
 function bcast() { send('st', snap()); }
@@ -1268,11 +1285,21 @@ function onCfg(p) {
   G.cfg = { off: off, plan: cleanPlan(p.plan) }; LS.set('cq_cfg', G.cfg); push();
 }
 
+/* Selfies einmal an alle Handys schicken (nicht in jedem Spielstand – zu groß) */
+function picsSend() {
+  clearTimeout(picsSend.t);
+  picsSend.t = setTimeout(function () { var d = {}; G.order.forEach(function (id) { if (PHOTOS[id]) d[id] = PHOTOS[id]; }); if (Object.keys(d).length && ch) ch.send({ type: 'broadcast', event: 'pics', payload: d }); }, 400);
+}
 function onHello(p) {
   if (!p || !p.pid) return;
   saverWake();
   var name = String(p.name || 'Spieler').trim().slice(0, 14) || 'Spieler';
-  var av = ICONS[p.av] ? p.av : ICON_KEYS[G.order.length % ICON_KEYS.length];
+  var av = avOk(p.av, p.pid) ? p.av : FIG_KEYS[G.order.length % FIG_KEYS.length];
+  if (av === '@' + p.pid) {
+    if (typeof p.ph === 'string' && p.ph.indexOf('data:image/jpeg;base64,') === 0 && p.ph.length < 40000) { if (PHOTOS[p.pid] !== p.ph) { PHOTOS[p.pid] = p.ph; tvKey = ''; } }
+    if (!PHOTOS[p.pid]) av = FIG_KEYS[G.order.length % FIG_KEYS.length];
+  }
+  picsSend();
   var P = G.players[p.pid];
   if (!P) {
     /* Während des Spiels nur bewusst als neuer Spieler (sonst wählt das Handy „Wer bist du?“) */
@@ -2523,23 +2550,50 @@ function questionHtml(S) {
    HANDY (Mitspieler)
    =================================================================== */
 var FLAG_WHY = ['Lösung steht in der Frage', 'Antwort ist falsch', 'Frage ist unklar / mehrdeutig', 'Zu leicht oder sinnlos'];
-var ME = { dd: [], flag: {}, flagOpen: null, lies: {}, lieDraft: '', pid: LS.get('cq_pid', null), name: LS.get('cq_name', ''), av: LS.get('cq_av', ''), wish: LS.get('cq_wish', ''), code: '', jt: null, sortSel: [], estDraft: '', set: false, alv: {}, bets: {} },
+var ME = { ph: LS.get('cq_ph', ''), dd: [], flag: {}, flagOpen: null, lies: {}, lieDraft: '', pid: LS.get('cq_pid', null), name: LS.get('cq_name', ''), av: LS.get('cq_av', ''), wish: LS.get('cq_wish', ''), code: '', jt: null, sortSel: [], estDraft: '', set: false, alv: {}, bets: {} },
   S = null, lastSt = 0, myAns = {}, viewKey = '';
 if (!ME.pid) { ME.pid = 'p' + Math.random().toString(36).slice(2, 10); LS.set('cq_pid', ME.pid); }
-if (!ICONS[ME.av]) ME.av = ICON_KEYS[Math.floor(Math.random() * ICON_KEYS.length)];
+if (ME.av === '@self') ME.av = ME.ph ? '@' + ME.pid : '';
+if (!avOk(ME.av, ME.pid) || (ME.av.charAt(0) === '@' && !ME.ph)) ME.av = FIG_KEYS[Math.floor(Math.random() * FIG_KEYS.length)];
+if (ME.ph) PHOTOS[ME.pid] = ME.ph;
 
+/* Selfie: quadratisch mittig zuschneiden, 128 px, JPEG – bleibt klein genug zum Verschicken */
+function selfieMake(file, cb) {
+  try {
+    var rd = new FileReader();
+    rd.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var S2 = Math.min(im.width, im.height), cv = document.createElement('canvas'); cv.width = cv.height = 128;
+        cv.getContext('2d').drawImage(im, (im.width - S2) / 2, (im.height - S2) / 2, S2, S2, 0, 0, 128, 128);
+        var u = cv.toDataURL('image/jpeg', 0.72); cb(u.indexOf('data:image/jpeg') === 0 ? u : null);
+      };
+      im.onerror = function () { cb(null); }; im.src = rd.result;
+    };
+    rd.onerror = function () { cb(null); }; rd.readAsDataURL(file);
+  } catch (e) { cb(null); }
+}
 function phoneBoot(code, host) {
   document.body.className = 'phone'; show('phone');
   $('pMe').innerHTML = '';
-  var grid = ICON_KEYS.map(function (k, i) { return '<button data-av="' + k + '" class="' + (k === ME.av ? 'on' : '') + '" aria-label="' + k + '">' + avHtml(k, PCOL[i % PCOL.length]) + '</button>'; }).join('');
+  var selfAv = '@' + ME.pid;
+  var grid = '<label class="selfie' + (ME.av === selfAv ? ' on' : '') + '" data-av="' + selfAv + '">' + (ME.ph ? avHtml(selfAv, '#ffb86b') : '<span class="av" style="background:#ffb86b;font-size:1em">📷</span>') + '<small>' + (ME.ph ? 'Neues Selfie' : 'Selfie') + '</small><input type="file" accept="image/*" capture="user" id="inSelfie" hidden></label>' +
+    FIG_KEYS.map(function (k, i) { return '<button data-av="' + k + '" class="' + (k === ME.av ? 'on' : '') + '" aria-label="' + k + '">' + avHtml(k, PCOL[i % PCOL.length]) + '</button>'; }).join('');
   $('pMain').innerHTML = (host ? '<h1>Unterwegs spielen</h1><p>Dein Handy leitet das Spiel und du spielst mit. Die anderen scannen danach deinen QR-Code.</p>' : '<h1>Mitspielen</h1>' +
     '<input id="inCode" maxlength="4" placeholder="Raumcode" autocomplete="off" style="text-transform:uppercase;letter-spacing:.25em" value="' + esc(code || '') + '">') +
     '<input id="inName" maxlength="14" placeholder="Dein Name" autocomplete="off" value="' + esc(ME.name) + '">' +
     '<p>Wähle deine Spielfigur</p><div class="avpick">' + grid + '</div>' +
     '<button class="pbtn" id="bJoin">' + (host ? 'Raum eröffnen' : 'Los geht’s') + '</button><div class="err" id="pErr"></div>';
-  Array.prototype.forEach.call(document.querySelectorAll('[data-av]'), function (b) {
-    b.onclick = function () { ME.av = b.getAttribute('data-av'); Array.prototype.forEach.call(document.querySelectorAll('[data-av]'), function (x) { x.classList.toggle('on', x === b); }); };
-  });
+  var pickAv = function (b) { ME.av = b.getAttribute('data-av'); Array.prototype.forEach.call(document.querySelectorAll('[data-av]'), function (x) { x.classList.toggle('on', x === b); }); };
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-av]'), function (b) { b.onclick = function () { pickAv(b); }; });
+  $('inSelfie').onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    selfieMake(f, function (url) {
+      if (!url) { $('pErr').textContent = 'Das Foto konnte nicht gelesen werden.'; return; }
+      ME.ph = url; LS.set('cq_ph', url); PHOTOS[ME.pid] = url;
+      var lb = document.querySelector('label.selfie'); lb.querySelector('.av').outerHTML = avHtml(selfAv, '#ffb86b'); lb.querySelector('small').textContent = 'Neues Selfie'; pickAv(lb);
+    });
+  };
   $('bJoin').onclick = function () {
     var c = host ? '' : $('inCode').value.trim().toUpperCase(), n = $('inName').value.trim();
     if (host) { if (!n) { $('pErr').textContent = 'Bitte gib deinen Namen ein.'; return; } ME.name = n.slice(0, 14); LS.set('cq_name', ME.name); LS.set('cq_av', ME.av); hostBoot(); return; }
@@ -2555,6 +2609,7 @@ function join(code) {
   if (ch) sb.removeChannel(ch);
   $('pMain').innerHTML = '<h2>Verbinde …</h2><p>Raum ' + esc(code) + '</p>';
   ch = sb.channel('couchquiz-' + code, { config: { broadcast: { self: false }, presence: { key: ME.pid } } });
+  ch.on('broadcast', { event: 'pics' }, function (m) { var d = m.payload || {}, ch2 = false; Object.keys(d).forEach(function (id) { if (PHOTOS[id] !== d[id]) { PHOTOS[id] = d[id]; ch2 = true; } }); if (ch2) { viewKey = ''; renderPhone(); } });
   ch.on('broadcast', { event: 'st' }, function (m) { S = m.payload; lastSt = Date.now(); if (S.cn) { CATS = S.cn; SPEZ = S.sp || SPEZ; } renderPhone(); });
   ch.on('broadcast', { event: 'seen' }, function (m) {
     if (!m.payload || !Array.isArray(m.payload.ids)) return;
@@ -2567,7 +2622,7 @@ function join(code) {
     if (Date.now() - lastSt > 8000) { hello(); if (S && Date.now() - lastSt > 15000) { viewKey = ''; $('pMain').innerHTML = '<h2>Warte auf den Fernseher …</h2><p>Ist das Spiel auf dem TV noch offen?</p>'; } }
   }, 4000);
 }
-function hello(late) { send('hello', { pid: ME.pid, name: ME.name, av: ME.av, wish: ME.wish, late: late ? 1 : 0 }); }
+function hello(late) { send('hello', { pid: ME.pid, name: ME.name, av: ME.av, wish: ME.wish, late: late ? 1 : 0, ph: ME.av === '@' + ME.pid ? ME.ph : undefined }); }
 document.addEventListener('visibilitychange', function () { if (!document.hidden && ch && ME.code) hello(); });
 /* Tippen auf dem Handy weckt den Bildschirmschoner am TV */
 var wakeT = 0;
