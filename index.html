@@ -1308,7 +1308,7 @@ function onHello(p) {
     if (inGame() && G.modes.length >= 5) P.j = 'ffkkpp';
     if (inGame()) G.ev = { id: ++toastId, t: name + ' steigt neu ein' };
     sfx('pop'); P.isNew = true;
-    if (!inGame()) { if (!VO.hi) { if (say('lobby_willkommen', 2)) VO.hi = 1; } else say('lobby_spieler', 1, 0.7); }
+    if (!inGame()) { if (!VO.hi) { if (say('lobby_willkommen', 2)) { VO.hi = 1; if (season()) say('lobby_' + season(), 1, 1, 4500); } } else say('lobby_spieler', 1, 0.7); }
   } else { if (!P.online) welcomeBack(P); P.name = name; P.av = av; }
   P.wish = CATS[p.wish] ? p.wish : '';
   P.online = true;
@@ -1715,7 +1715,7 @@ function ask(q, base, secs, heim, bl) {
   setDuck(true);
   if ((G.mode === 'poker' && Q.t === 'est') || (G.mode === 'wette' && isChoice(Q))) {
     G.pk = { st: 'bet', b: {}, sec: secs }; G.dur = POKER_BET; G.deadline = Date.now() + G.dur; push(); sfx('whoosh');
-    if (G.mode === 'poker') say('poker_setzen', 2, G.qn === 1 ? 1 : 0.4);
+    if (G.mode === 'poker') { if (Q.yq && say('jahr_frage', 2, 0.7)) {} else say('poker_setzen', 2, G.qn === 1 ? 1 : 0.4); }
     else say('wette_setzen', 2, G.qn === 1 ? 1 : 0.35);
     later(G.dur + 300, pokerGo);
     return;
@@ -2180,11 +2180,14 @@ function podium() {
   rankSave();
   var show = function () { G.phase = 'podium'; push(); sfx('fanfare'); if (!HOST.on) confetti(); };
   if (!aw.length || G.quick) { show(); return; }
-  G.phase = 'awards'; G.awi = 0; push(); sfx('drum');
-  var step = function () { if (G.phase !== 'awards') return; if (G.awi + 1 >= aw.length) { show(); return; } G.awi++; push(); sfx('select'); later(AW_MS, step); };
+  G.phase = 'awards'; G.awi = 0; push(); sfx('drum'); say('aw_start', 3); awSay(aw[0], 2600);
+  var step = function () { if (G.phase !== 'awards') return; if (G.awi + 1 >= aw.length) { show(); return; } G.awi++; push(); sfx('select'); awSay(aw[G.awi], 300); later(AW_MS, step); };
   later(AW_MS, step);
 }
 var AW_MS = 4200;
+/* Axel nennt die Auszeichnung (Clip-Gruppe aw_<name>, fehlt sie, bleibt er still) */
+var AW_VO = { 'Blitzmerker': 'blitz', 'Serienkiller': 'serie', 'Heimspiel-Held': 'heim', 'Schätzmeister': 'schaetz', 'Kletterkönig': 'kletter', 'Pokerface': 'poker', 'Stuhlprofi': 'stuhl', 'Zocker': 'zocker', 'Schubladen-Profi': 'schublade', 'Meisterdieb': 'dieb', 'Knappster Schätzer': 'knapp', 'Größter Absturz': 'absturz', 'Trefferquote': 'quote', 'Frage des Abends': 'frage' };
+function awSay(a, wait) { if (a && AW_VO[a.t]) say('aw_' + AW_VO[a.t], 2, 1, wait); }
 /* ---------- Ewige Bestenliste (Supabase: quiz_games, Ansicht quiz_rangliste) ---------- */
 var RANK = [], RANKV = 0, RANKALL = false;
 function rankLoad() {
