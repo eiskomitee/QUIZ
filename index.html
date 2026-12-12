@@ -1040,8 +1040,10 @@ var MENU_ACT = { pause: 'eine Pause machen', weiter: 'weiterspielen', neu: 'neu 
 function loadCfg() {
   var c = LS.get('cq_cfg', null) || {}, off = {};
   Object.keys(c.off || {}).forEach(function (k) { if (CATS[k]) off[k] = 1; });
-  return { off: off, plan: cleanPlan(c.plan) };
+  return { off: off, plan: cleanPlan(c.plan), mx: cleanMx(c.mx) };
 }
+/* Modi, die „Zufall“ nie ziehen soll (feste Wahl im Ablauf bleibt erlaubt); mindestens 3 bleiben im Topf */
+function cleanMx(a) { a = (Array.isArray(a) ? a : []).filter(function (k, i, x) { return POOL.indexOf(k) >= 0 && x.indexOf(k) === i; }); return POOL.length - a.length >= 3 ? a : []; }
 function freshStats() { return { ans: 0, ok: 0, best: 0, fast: null, cat: {}, heim: 0, est: 0, klau: 0, lad: 0, pk: 0 }; }
 function newPlayer(name, av, col) { return { name: name, av: av, col: col, score: 0, streak: 0, lad: 0, wish: '', online: true, last: null, st: freshStats(), j: 'fkp' }; }
 
@@ -1276,7 +1278,7 @@ function snap() {
     rem: G.frz ? G.frem : (G.deadline ? Math.max(0, G.deadline - Date.now()) : 0), dur: G.dur, fz: G.frz ? 1 : 0, pz: G.pz ? 1 : 0, go: G.go ? 1 : 0,
     vt: G.vote ? { id: G.vote.id, act: G.vote.act, by: G.vote.by, yes: Object.keys(G.vote.yes), rem: Math.max(0, G.vote.end - Date.now()) } : null,
     got: G.bf && G.bf.st === 'write' ? Object.keys(G.bf.lies) : G.q && G.q.t === 'dd' ? Object.keys(G.ans).filter(ddDone) : Object.keys(G.ans).filter(function (id) { return !G.ans[id].dead; }), fx: G.fx, sab: Object.keys(G.sab), ev: G.ev,
-    cfg: { off: Object.keys(G.cfg.off), plan: G.cfg.plan, vo: VO.on ? 1 : 0 },
+    cfg: { off: Object.keys(G.cfg.off), plan: G.cfg.plan, mx: G.cfg.mx || [], vo: VO.on ? 1 : 0 },
     fan: G.mode === 'stuhl' ? G.fan : null, fr: G.finRank || null, rs: G.rs || null, mob: G.mob ? 1 : 0, cq: G.phase === 'lobby' || G.phase === 'podium' ? CATQ() : null, cn: G.phase === 'lobby' || G.phase === 'podium' ? CATS : null, sp: G.phase === 'lobby' || G.phase === 'podium' ? SPEZ : null,
     pl: G.order.map(function (id) { var p = G.players[id]; return { id: id, n: p.name, av: p.av, c: p.col, s: p.score, o: p.online, l: p.last, j: p.j, w: p.wish || '', lad: p.lad || 0, cd: p.mcd && p.mcd > Date.now() ? 1 : 0 }; })
   };
@@ -1318,7 +1320,7 @@ function onCfg(p) {
   var off = {}; (p.off || []).forEach(function (k) { if (CATS[k]) off[k] = 1; });
   var on = Object.keys(CATS).filter(function (k) { return !isSpez(k) && !off[k]; });
   if (on.length < 4) return;
-  G.cfg = { off: off, plan: cleanPlan(p.plan) }; LS.set('cq_cfg', G.cfg); push();
+  G.cfg = { off: off, plan: cleanPlan(p.plan), mx: p.mx ? cleanMx(p.mx) : (G.cfg.mx || []) }; LS.set('cq_cfg', G.cfg); push();
 }
 
 /* Selfies einmal an alle Handys schicken (nicht in jedem Spielstand – zu groß) */
@@ -1392,7 +1394,9 @@ function startGame() {
   if (G.mob) modes = modes.map(function (m) { return m === 'ohr' ? 'zufall' : m; });
   for (var i = 0; i < modes.length; i++) if (modes[i] === 'zufall') {
     /* Zahlen-Poker nie als erste Runde: mit 0 Punkten kann man nichts verlieren */
-    var free = shuffle(POOL.filter(function (x) { return modes.indexOf(x) < 0 && !(i === 0 && (x === 'poker' || x === 'wette')) && (x !== 'bluff' || QS.filter(function (q) { return q.t === 'bf'; }).length >= 8) && (x !== 'dis' || QS.filter(function (q) { return q.t === 'dd'; }).length >= 5) && (x !== 'stuhl' || G.order.length >= 2) && !(G.mob && x === 'ohr'); }));
+    var mx = G.cfg.mx || [];
+    var free = shuffle(POOL.filter(function (x) { return modes.indexOf(x) < 0 && mx.indexOf(x) < 0 && !(i === 0 && (x === 'poker' || x === 'wette')) && (x !== 'bluff' || QS.filter(function (q) { return q.t === 'bf'; }).length >= 8) && (x !== 'dis' || QS.filter(function (q) { return q.t === 'dd'; }).length >= 5) && (x !== 'stuhl' || G.order.length >= 2) && !(G.mob && x === 'ohr'); }));
+    if (!free.length) free = shuffle(POOL.filter(function (x) { return x !== modes[i - 1] && mx.indexOf(x) < 0 && !(G.mob && x === 'ohr'); }));
     if (!free.length) free = shuffle(POOL.filter(function (x) { return x !== modes[i - 1]; }));
     modes[i] = free[0];
   }
@@ -3035,7 +3039,9 @@ function settingsHtml(S) {
       MODE_KEYS.map(function (k) { return '<option value="' + k + '"' + (m === k ? ' selected' : '') + '>' + esc(MODES[k].t) + '</option>'; }).join('') + '</select></div>';
   });
   h += '<div class="presets"><button data-rd="-"' + (S.cfg.plan.length <= 2 ? ' disabled style="opacity:.4"' : '') + '>– Runde</button><button data-rd="+"' + (S.cfg.plan.length >= 8 ? ' disabled style="opacity:.4"' : '') + '>+ Runde</button></div>' +
-    '<p style="font-size:13px">' + S.cfg.plan.length + ' Runden, ca. ' + planMin(S.cfg.plan) + ' Minuten. „Zufall“ nimmt einen Modus, der sonst nicht im Ablauf ist.</p><h3>Kategorien</h3><div class="catg">' +
+    '<p style="font-size:13px">' + S.cfg.plan.length + ' Runden, ca. ' + planMin(S.cfg.plan) + ' Minuten. „Zufall“ nimmt einen Modus, der sonst nicht im Ablauf ist.</p><h3>Bei Zufall nie</h3><div class="catg">' +
+    POOL.map(function (k) { return '<button data-mx="' + k + '" class="' + ((S.cfg.mx || []).indexOf(k) >= 0 ? 'off' : '') + '">' + esc(MODES[k].t) + '</button>'; }).join('') +
+    '</div><p style="font-size:13px">Durchgestrichene Modi zieht „Zufall“ nicht. Fest im Ablauf eingestellt werden sie trotzdem gespielt. Mindestens 3 bleiben drin.</p><div class="err" id="mxErr"></div><h3>Kategorien</h3><div class="catg">' +
     (function () { var o = catOrder(Object.keys(CATS)), b = function (k) { return '<button data-cat="' + k + '" class="' + (S.cfg.off.indexOf(k) >= 0 ? 'off' : '') + '">' + (isSpez(k) ? '★ ' : '') + esc(CATS[k]) + '</button>'; };
       return o.n.map(b).join('') + (o.s.length ? '<div class="catsep">★ Spezialkategorien</div>' + o.s.map(b).join('') : ''); })() +
     '</div><p style="font-size:13px">Antippen zum An- und Abwählen. Mindestens 4 normale Kategorien bleiben an.</p><div class="err" id="setErr"></div></div>';
@@ -3089,6 +3095,14 @@ function bindPhone() {
   each('[data-mt]', function (el) { el.onclick = function () { if (ME.sortSel.length < 4) { ME.sortSel.push(+el.getAttribute('data-mt')); viewKey = ''; renderPhone(); } }; });
   each('[data-plan]', function (el) {
     el.onchange = function () { var pl = S.cfg.plan.slice(); pl[+el.getAttribute('data-plan')] = el.value; send('cfg', { pid: ME.pid, plan: pl, off: S.cfg.off }); };
+  });
+  each('[data-mx]', function (el) {
+    el.onclick = function () {
+      var k = el.getAttribute('data-mx'), mx = (S.cfg.mx || []).slice(), i = mx.indexOf(k);
+      if (i >= 0) mx.splice(i, 1); else mx.push(k);
+      if (POOL.length - mx.length < 3) { $('mxErr').textContent = 'Mindestens 3 Modi müssen für Zufall drin bleiben.'; return; }
+      el.classList.toggle('off'); send('cfg', { pid: ME.pid, plan: S.cfg.plan, off: S.cfg.off, mx: mx });
+    };
   });
   each('[data-cat]', function (el) {
     el.onclick = function () {
