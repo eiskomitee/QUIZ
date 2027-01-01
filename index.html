@@ -338,6 +338,10 @@ body.tv #tvOv.on{display:flex}
 .bri.dim{opacity:.35}
 .brp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .brp button{background:var(--ink);font-size:16px;padding:12px 6px;min-height:58px;line-height:1.15}
+.brp button{position:relative}.brp button .av{position:absolute;right:3px;top:3px;font-size:9px}
+.pmain.fest{justify-content:flex-start}
+.pclu.one div{min-height:68px;display:flex;align-items:center;justify-content:center;line-height:1.3}.pclu.one div.lg{font-size:13px;line-height:1.2}
+.jbar button[disabled]{opacity:.45}
 .brp button.hit{background:var(--ok);color:#fff}.brp button.miss{background:var(--bad);color:#fff}
 .matchp{display:grid;gap:8px;text-align:left}
 .matchp .row{display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:12px;padding:10px;border:2px solid transparent;font-weight:700}
@@ -419,7 +423,7 @@ select{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:3px so
 .catsep{flex-basis:100%;font-size:13px;font-weight:800;color:var(--mustard);margin-top:6px;text-align:left}
 .lite #lights{display:none}
 .lite *,.lite *::before,.lite *::after{animation:none!important;transition:none!important}
-.mk{display:inline-block;width:1.1em;text-align:center;font-style:normal;font-weight:800}
+.mk{display:inline-block;width:1.1em;line-height:1;text-align:center;font-style:normal;font-weight:800}
 .mwrap{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center}
 .mbox{position:relative;width:100%;padding-top:56.25%;border-radius:.6em;overflow:hidden;background:var(--bg2);box-shadow:0 .3em 1.2em #0006}
 .mbox img,.mbox canvas{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
@@ -2714,15 +2718,15 @@ function renderPhone() {
   if (S.q && myAns[qid] !== undefined && S.got.indexOf(ME.pid) < 0 && S.ph === 'question') send('ans', { pid: ME.pid, qid: qid, v: myAns[qid] });
   if (ME.lastQ !== qid) { ME.lastQ = qid; ME.jt = null; ME.sortSel = []; ME.estDraft = ''; ME.lieDraft = ''; ME.dd = []; }
   var fx = (S.fx && S.fx[ME.pid]) || {};
-  var key = [S.ph, S.r, qid, answered ? 1 : 0, S.picker, S.host === ME.pid ? 1 : 0, m.j, JSON.stringify(fx), ME.jt, ME.sortSel.join(','), S.sab.join(','),
+  var key = [S.ph, S.r, qid, answered ? 1 : 0, S.picker, S.host === ME.pid ? 1 : 0, m.j, JSON.stringify(fx), ME.jt, ME.sortSel.join(','), ME.jt === 'k' ? S.sab.join(',') : '',
     S.ph === 'lobby' || S.ph === 'podium' ? S.pl.map(function (p) { return p.n + p.av + p.w; }).join(',') + JSON.stringify(S.cfg) + (ME.set ? 1 : 0) : '', S.hl || '',
-    S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : '', S.bs ? JSON.stringify(S.bs) + S.rem : '', S.pk ? JSON.stringify(S.pk) : '', S.bf ? S.bf.st + (S.bf.bad[ME.pid] || '') + (S.got.indexOf(ME.pid) >= 0 ? 'y' : '') : '', ME.menu ? 1 : 0, S.pz, S.go, m.cd, S.cp ? S.cp.v.join() : '', S.fin ? S.fin.out.join() + '/' + (S.fin.run.indexOf(ME.pid) >= 0 ? 1 : 0) : '', ME.dd.length, S.vt ? S.vt.id + S.vt.yes.join() + (ME.voted === S.vt.id ? 1 : 0) : ''].join('|');
+    S.bd ? S.bd.map(function (c) { return c.c.join(''); }).join('') : '', S.bs ? JSON.stringify(S.bs) + S.rem : '', S.pk ? S.pk.st + (S.pk.b.indexOf(ME.pid) >= 0 ? 1 : 0) : '', S.bf ? S.bf.st + (S.bf.bad[ME.pid] || '') + (S.got.indexOf(ME.pid) >= 0 ? 'y' : '') : '', ME.menu ? 1 : 0, S.pz, S.go, m.cd, S.cp ? (S.cp.v.indexOf(ME.pid) >= 0 ? 1 : 0) : '', S.fin ? S.fin.out.join() + '/' + (S.fin.run.indexOf(ME.pid) >= 0 ? 1 : 0) : '', ME.dd.length, S.vt ? S.vt.id + S.vt.yes.join() + (ME.voted === S.vt.id ? 1 : 0) : ''].join('|');
   if (key === viewKey) { phonePatch(S); return; }
   var inp = $('inEst'); if (inp) ME.estDraft = inp.value;
   var inl = $('inLie'); if (inl) ME.lieDraft = inl.value;
   viewKey = key;
   var h = '';
-  if (ig && (S.vt || S.pz || S.go || ME.menu)) { $('pMain').innerHTML = menuPhone(S, m); bindPhone(); return; }
+  if (ig && (S.vt || S.pz || S.go || ME.menu)) { phoneFest(''); $('pMain').innerHTML = menuPhone(S, m); bindPhone(); return; }
   switch (S.ph) {
     case 'lobby':
       h = (HOST.on && G ? '<h2>Die anderen scannen diesen Code</h2><div class="mqr">' + G.qr + '</div><p>oder Raumcode <b style="color:var(--peach);letter-spacing:.15em">' + G.code + '</b> eingeben</p><p class="mut" style="font-size:13px">Lass dein Handy während des Spiels an – es leitet die Runde.</p>' : '<div style="font-size:34px">' + avHtml(m.av, m.c, 'pop') + '</div><h1>Du bist dabei!</h1>') + wishHtml(S) + rankHtml(true) +
@@ -2806,8 +2810,10 @@ function renderPhone() {
       break;
   }
   if (S.mob && ['intro', 'pick', 'picked', 'cpick', 'question', 'reveal', 'scores'].indexOf(S.ph) >= 0) h = mobProg(S) + h;
-  var pB = S.ph + '|' + qid + '|' + (answered ? 1 : 0) + '|' + (S.hl || '');
-  $('pMain').innerHTML = h; pixApply($('pMain')); $('pMain').classList.toggle('noanim', pB === renderPhone.b); renderPhone.b = pB;
+  var pB = S.ph + '|' + qid + '|' + (answered ? 1 : 0);
+  var fk = S.ph === 'question' && !answered ? [qid, S.pk ? S.pk.st : '', S.bf ? S.bf.st : ''].join('|') : '';
+  if (fk !== phoneFest.k) phoneFest('');
+  $('pMain').innerHTML = h; if (fk) phoneFest(fk); pixApply($('pMain')); $('pMain').classList.toggle('noanim', pB === renderPhone.b); renderPhone.b = pB;
   if ($('inEst')) $('inEst').value = ME.estDraft || '';
   if ($('inLie')) $('inLie').value = ME.lieDraft || '';
   bindPhone();
@@ -2835,7 +2841,7 @@ function menuPhone(S, m) {
 function mobQ(q) {
   if (q.img) return '<div class="ptxt">' + esc(q.text) + '</div><div class="pmbox">' + mediaBox(q, null) + '</div>';
   var h = q.t === 'hint' ? '' : '<div class="ptxt">' + esc(q.text) + '</div>';
-  if (q.t === 'hint') h += '<div class="ptxt">' + esc(q.text) + '</div><div class="pclu">' + (q.h || []).map(function (x, i, a) { return '<div class="' + (i === a.length - 1 ? 'nw' : '') + '">' + (i + 1) + '. ' + esc(x) + '</div>'; }).join('') + '</div>';
+  if (q.t === 'hint') { var hn = (q.h || []).length, hx = hn ? q.h[hn - 1] : ''; h += '<div class="ptxt">' + esc(q.text) + '</div><div class="pclu one"><div class="nw' + (hx.length > 55 ? ' lg' : '') + '">' + hn + '. ' + esc(hx) + '</div></div>'; }
   if (q.clu) h += '<div class="pclu">' + q.clu.map(function (x) { return '<div>' + esc(x) + '</div>'; }).join('') + '</div>';
   return h;
 }
@@ -2846,24 +2852,25 @@ function questionPhone(S, m, answered, fx) {
     h = '<p>' + esc(q.k) + ' · ' + esc(q.bl) + '</p>' + (S.mob ? mobQ(q) : '<div><span class="lookup">Lies die Frage am Fernseher</span></div>');
     var view = '<div class="brp">' + q.o.map(function (o, i) { var c = B.h[i] !== undefined ? 'hit' : B.m[i] !== undefined ? 'miss' : ''; return '<button class="' + c + '" disabled>' + esc(o) + (c ? ' ' + avOf(S, c === 'hit' ? B.h[i] : B.m[i]) : '') + '</button>'; }).join('') + '</div>';
     if (out) return h + '<h2 style="color:#ff9a9a">Du bist raus für dieses Brett</h2><p>Schau den anderen zu …</p>' + (B.turn ? '<p>' + esc(nameOf(S, B.turn)) + ' ist dran</p>' : '') + view;
-    if (!mine && S.mob) return h + (B.turn ? '<h2>' + esc(nameOf(S, B.turn)) + ' ist dran …</h2>' : '<h2>Gleich geht’s los …</h2>') + view + '<div class="ptimer"><i data-timer></i></div>';
+    if (!mine && S.mob) return h + (B.turn ? '<h2>' + esc(nameOf(S, B.turn)) + ' ist dran …</h2>' : '<h2>Gleich geht’s los …</h2>') + '<p>Schau zu, gleich bist du dran</p>' + view + '<div class="ptimer"><i data-timer></i></div>';
     if (!mine) return h + (B.turn ? '<div style="font-size:30px">' + avOf(S, B.turn) + '</div><h2>' + esc(nameOf(S, B.turn)) + ' ist dran …</h2>' : '<h2>Gleich geht’s los …</h2>') + '<div class="ptimer"><i data-timer></i></div>';
     return h + '<h2 style="color:var(--peach)">Du bist dran!</h2><p>Tippe einen Begriff, der passt</p><div class="brp">' + q.o.map(function (o, i) {
       var c = B.h[i] !== undefined ? 'hit' : B.m[i] !== undefined ? 'miss' : '';
-      return c ? '<button class="' + c + '" disabled>' + esc(o) + '</button>' : '<button data-br="' + i + '">' + esc(o) + '</button>';
+      return c ? '<button class="' + c + '" disabled>' + esc(o) + ' ' + avOf(S, c === 'hit' ? B.h[i] : B.m[i]) + '</button>' : '<button data-br="' + i + '">' + esc(o) + '</button>';
     }).join('') + '</div><div class="ptimer"><i data-timer></i></div>';
   }
   h += (S.heim === ME.pid ? '<div><span class="badge">Heimspiel: +50 % / −50 %</span></div>' : '') +
     (S.md === 'leiter' ? '<div><span class="badge">Deine Stufe: ' + (m.lad || 0) + ' von 8 · richtig bringt ' + LEITER[Math.min(7, m.lad || 0)] + '</span></div>' : '') +
     '<p>' + esc(q.k) + ' · ' + esc(q.t === 'hint' ? 'Jetzt: ' + q.pts + ' Punkte' : q.bl) + '</p>' + (S.mob || q.t === 'bf' ? mobQ(q) : '<div><span class="lookup">' + (q.img ? 'Schau aufs Bild am Fernseher' : q.snd ? 'Hör genau hin!' : q.t === 'hint' ? 'Lies die Hinweise am Fernseher' : 'Lies die Frage am Fernseher') + '</span></div>') +
     (q.snd && S.host === ME.pid ? '<div><button class="s" id="bReplay" style="margin-top:8px">🔊 Nochmal hören</button></div>' : '');
+  var spy = '';
   if (fx.spy) {
     var sp = pl(S, fx.spy.id), sv = fx.spy.v, stxt;
     if (q.t === 'est') stxt = 'schätzt ' + fmtV(sv) + ' ' + esc(q.u);
     else if (q.t === 'sort') stxt = 'sortiert: ' + sv.map(function (i) { return esc(q.o[i]); }).join(' → ');
     else if (q.t === 'match') stxt = 'ordnet zu: ' + sv.map(function (r, i) { return esc(q.o[i]) + ' → ' + esc(q.o2[r]); }).join(' · ');
     else stxt = 'hat ' + esc(q.t === 'tf' || q.t === 'ho' ? q.o[sv] : LET[sv] + ': ' + q.o[sv]) + ' getippt';
-    h += '<div class="resbox ok" style="padding:12px;background:#8fb8de26;border-color:var(--sky)"><b>Spion: ' + esc(sp.n) + '</b> ' + stxt + '</div>';
+    spy = '<div class="resbox ok" style="padding:12px;background:#8fb8de26;border-color:var(--sky)"><b>Spion: ' + esc(sp.n) + '</b> ' + stxt + '</div>';
   }
   if (q.t === 'bf') return h + bfPhone(S, q, answered);
   if (S.fin) {
@@ -2898,7 +2905,7 @@ function questionPhone(S, m, answered, fx) {
       '<div class="ddp"><button data-dd="0" style="background:' + LCOL[0] + '">' + esc(q.dl[0]) + '</button><button data-dd="1" style="background:' + LCOL[2] + '">' + esc(q.dl[1]) + '</button></div><div class="ptimer"><i data-timer></i></div>';
   }
   if (answered) {
-    var v = myAns[q.id], txt = '';
+    h += spy; var v = myAns[q.id], txt = '';
     if (v !== undefined) {
       if (q.t === 'est') txt = 'Deine Schätzung: ' + fmtV(v) + ' ' + esc(q.u);
       else if (q.t === 'sort') txt = 'Deine Reihenfolge: ' + v.map(function (i) { return esc(q.o[i]); }).join(' → ');
@@ -2920,10 +2927,10 @@ function questionPhone(S, m, answered, fx) {
   var jn = function (c) { var n = m.j.split(c).length - 1; return n > 1 ? ' ×' + n : ''; };
   if (S.md && !MODES[S.md].nj && m.j) {
     if (m.j.indexOf('f') >= 0 && (q.t === 'mc' || q.t === 'hint' || q.t === 'lie') && !fx.h) jb += '<button class="f" data-j="f">50:50' + jn('f') + '</button>';
-    if (m.j.indexOf('k') >= 0 && S.pl.length > 1 && S.sab.length < S.pl.length - 1) jb += '<button class="k" data-j="k">Klauen' + jn('k') + '</button>';
+    if (m.j.indexOf('k') >= 0 && S.pl.length > 1) jb += '<button class="k" id="jKlau" data-j="k"' + (S.sab.length < S.pl.length - 1 ? '' : ' disabled') + '>Klauen' + jn('k') + '</button>';
     if (m.j.indexOf('p') >= 0 && S.pl.length > 1 && !fx.spy) {
       var spyable = S.got.some(function (id) { return id !== ME.pid; });
-      jb += '<button class="s" id="jSpy" data-j="p" data-n="' + jn('p') + '"' + (spyable ? '>Spion' + jn('p') : ' disabled style="opacity:.45">Spion (wartet, bis jemand antwortet)') + '</button>';
+      jb += '<button class="s" id="jSpy" data-j="p"' + (spyable ? '' : ' disabled') + '>Spion' + jn('p') + '</button>';
     }
   }
   if (q.t === 'tl') {
@@ -2959,16 +2966,31 @@ function questionPhone(S, m, answered, fx) {
       (ME.sortSel.length === 4 ? '<button class="pbtn" id="bSort">Reihenfolge abgeben</button>' : '') +
       (ME.sortSel.length ? '<button class="pbtn sec" id="bSortReset">Nochmal von vorn</button>' : '');
   }
+  /* Spion-Ergebnis und ältere Hinweise stehen unter den Antworten, damit die Antworten ihren Platz behalten */
+  h += spy;
   if (jb) h += '<div class="jbar">' + jb + '</div>';
   h += '<div class="ptimer"><i data-timer></i></div>';
+  if (S.mob && q.t === 'hint' && !q.img && q.h && q.h.length > 1) h += '<div class="pclu">' + q.h.slice(0, -1).map(function (x, i) { return '<div>' + (i + 1) + '. ' + esc(x) + '</div>'; }).reverse().join('') + '</div>';
   return h;
 }
 
 /* ---------- Unterwegs-Modus: was sonst der Fernseher zeigt ---------- */
 /* Kleine Änderungen (jemand hat geantwortet) direkt einsetzen statt die ganze Seite neu aufzubauen – sonst springen Knöpfe und Eingabefelder */
+/* Der Inhalt steht mittig. Solange eine Frage offen ist, wird die Oberkante festgehalten – sonst verschiebt jede Änderung unter den Antworten (Joker, Abgeben-Knopf) auch die Antworten */
+function phoneFest(k) {
+  var el = $('pMain'), f = el.firstElementChild;
+  if (!k || !f) { phoneFest.k = ''; el.classList.remove('fest'); el.style.paddingTop = ''; return; }
+  if (phoneFest.k === k) return;
+  phoneFest.k = k;
+  var top = f.getBoundingClientRect().top - el.getBoundingClientRect().top - (parseFloat(getComputedStyle(f).marginTop) || 0);
+  el.style.paddingTop = Math.max(18, top) + 'px'; el.classList.add('fest');
+}
+window.addEventListener('orientationchange', function () { phoneFest(''); });
 function phonePatch(S) {
+  var kl = $('jKlau'); if (kl) kl.disabled = S.sab.length >= S.pl.length - 1;
+
   var sp = $('jSpy');
-  if (sp && sp.disabled && S.got.some(function (id) { return id !== ME.pid; })) { sp.disabled = false; sp.style.opacity = ''; sp.textContent = 'Spion' + (sp.getAttribute('data-n') || ''); }
+  if (sp && sp.disabled && S.got.some(function (id) { return id !== ME.pid; })) { sp.disabled = false; }
   var pg = document.querySelector('.pgot');
   if (pg) Array.prototype.forEach.call(pg.querySelectorAll('span'), function (el, i) {
     var p = S.pl[i]; if (!p) return; var y = S.got.indexOf(p.id) >= 0, mk = el.querySelector('.mk');
@@ -3153,7 +3175,7 @@ function bindPhone() {
 }
 
 /* ---------- Start ---------- */
-var CQ_VER = '60';
+var CQ_VER = '61';
 /* ---------- Medien-Check (?medientest): lädt alle Bilder und Hörproben einmal und schickt das Ergebnis an Supabase (quiz_medientest) ---------- */
 function mediaTest() {
   document.body.className = 'phone'; show('phone');
